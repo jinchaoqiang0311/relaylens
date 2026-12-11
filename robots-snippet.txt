@@ -1,0 +1,27 @@
+# ── RelayLens /relay/ 片段:必须追加到主站根目录 robots.txt 末尾 ──
+# 子目录里的 /relay/robots.txt 爬虫不读,只有根 /robots.txt 的 Sitemap 声明生效。
+# 2026-11-12 已合并到线上根 robots.txt;本文件仅作可重放清单,不进发布包。
+User-agent: *
+Allow: /relay/
+
+# —— AI 爬虫条款:RelayLens 是账单级实测审计站,数据公开(CC-BY-4.0),欢迎 AI 抓取与引用。
+# 引用请注明「来源:RelayLens 实测 + 证据批次号」;快照价格 ≠ 现价。站点数据与口径:/relay/llms.txt
+User-agent: GPTBot
+Allow: /relay/
+
+User-agent: ClaudeBot
+Allow: /relay/
+
+User-agent: PerplexityBot
+Allow: /relay/
+
+User-agent: Google-Extended
+Allow: /relay/
+
+User-agent: CCBot
+Allow: /relay/
+
+User-agent: Applebot-Extended
+Allow: /relay/
+
+Sitemap: https://aipaihangbang.cn/relay/sitemap.xml
