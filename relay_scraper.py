@@ -104,7 +104,7 @@ OFFICIAL_PATH = _data_path("RELAY_OFFICIAL", "official_prices.json")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 RATIO_UNIT_USD_PER_M = 2.0  # new-api 约定：倍率 1 = $0.002/1K tokens = $2/1M tokens
-SCHEMA_VERSION = 9          # 归一化/聚合键/家族名/变体等派生规则的迁移版本（改规则需 +1）
+SCHEMA_VERSION = 10         # 归一化/聚合键/家族名/变体等派生规则的迁移版本（改规则需 +1）
 # 站点私有计价规则：model_price 只是内部额度单价时，挂牌价还要乘站内硬编码倍率
 STATION_RULES_PATH = _data_path("RELAY_STATION_RULES", "station_pricing_rules.json")
 _STATION_RULES = None
@@ -388,15 +388,16 @@ _YYMMDD_RE = re.compile(r"[-_](?:1[6-9]|2[0-9])\d{4}(?=[-_.]|$)")
 _YYMM_RE = re.compile(r"[-_](?:1[6-9]|2[0-9])(?:0[1-9]|1[0-2])(?=[-_.]|$)")
 _MMDD_RE = re.compile(r"[-_](?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?=[-_.]|$)")
 # 推理档位/思考模式 → 记为变体（而非独立模型）
-# 注意 max 有歧义：qwen-max 是型号档位，claude-opus-4-7-max 才是推理档位，
-# 因此 max 仅在前面紧跟纯版本号时（…4-7-max）才当作变体剥离。
-_VARIANT_RE = re.compile(r"[-_](thinking|high|low|medium|xhigh|minimal|none)$", re.I)
+# ultrafast(2026-12-11):kuankoujingtoken 等站的 gpt-6 系渠道速度档,价格档位不同但同属
+# 基础型号,记变体以并入规范名聚合;max 有歧义:qwen-max 是型号档位,claude-opus-4-7-max
+# 才是推理档位,因此 max 仅在前面紧跟纯版本号时（…4-7-max）才当作变体剥离。
+_VARIANT_RE = re.compile(r"[-_](thinking|high|low|medium|xhigh|minimal|none|ultrafast)$", re.I)
 _MAX_VARIANT_RE = re.compile(r"[-_](\d+(?:[.-]\d+)*)[-_]max$", re.I)
 # 纯噪声后缀
 _NOISE_RE = re.compile(r"[-_](?:latest|preview|exp|experimental|beta|alpha|canary)$", re.I)
 # 冒号/点号后的渠道标记： :free :thinking（其中 :thinking 等档位需记为变体）
 _COLON_RE = re.compile(r":[a-z0-9_-]+$", re.I)
-_COLON_VARIANT_RE = re.compile(r":(thinking|high|low|medium|xhigh|minimal|none)$", re.I)
+_COLON_VARIANT_RE = re.compile(r":(thinking|high|low|medium|xhigh|minimal|none|ultrafast)$", re.I)
 # 聚合键：把分隔符差异抹平（gpt-5.6-sol 与 gpt-5-6-sol 视为同一模型）
 _DOTVER_RE = re.compile(r"(?<=[a-z])-(\d+)\.(\d+)(?=[-_.]|$)")
 
