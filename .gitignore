@@ -25,6 +25,9 @@ relaylens/probe/tmp-*
 # SSH 私钥绝不可入库(2026-10-11 曾误提交一次,已从跟踪移除并吊销)
 deploy/aliyun_key*
 deploy/*.pub
+# 管理令牌、新站接入加密密钥等本地凭据文件
+deploy/*token*
+deploy/onboard.key
 
 # api-worker Node 自托管运行时数据(会话/评论库,含个人信息)
 api-worker/node/data/
@@ -34,3 +37,15 @@ build-err.txt
 dist-test-*/
 *.bak-2*
 dist-relay.tmp/
+
+# 本地运行产物与工具状态（2026-12-11 清理）
+/relay_data.db
+/relay_data_*.db
+/logs/
+/__pycache__/
+/.claude/
+/.playwright-cli/
+/cache.yaml
+/fx.yaml
+/fx2.yaml
+/*.bak-*
