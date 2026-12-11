@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>管理后台 · RelayLens</title>
+<link rel="stylesheet" href="assets/theme-relaypick.css">
+<link rel="stylesheet" href="assets/theme-relayindex.css">
+<style>
+.adm-wrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.adm-brand{font-weight:800;font-size:18px;letter-spacing:.02em}
+.adm-card{background:#fff;border:1px solid #e7e3dc;border-radius:8px;padding:22px;max-width:520px;margin:32px auto}
+.adm-card h1{font-size:20px;margin:0 0 8px}
+.adm-card p{color:#6b7280;font-size:13px;line-height:1.7;margin:0 0 14px}
+.adm-card input{width:100%;box-sizing:border-box;height:42px;padding:0 12px;border:1px solid #d8d4cb;border-radius:6px;font-size:14px;font-family:inherit;outline:none}
+.adm-card input:focus{border-color:var(--brand,#e8502e);box-shadow:0 0 0 3px rgba(232,80,46,.1)}
+.adm-btn{border:none;border-radius:5px;background:var(--brand,#e8502e);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;padding:10px 18px}
+.adm-btn:hover{background:var(--brand-deep,#c8431f)}
+.adm-btn.ghost{background:transparent;color:#374151;border:1px solid #d8d4cb}
+.adm-btn.ghost:hover{border-color:var(--brand,#e8502e);color:var(--brand,#e8502e);background:transparent}
+.adm-btn.sm{padding:6px 12px;font-size:12.5px}
+.adm-err{background:#fee4e2;color:#b42318;font-size:12.5px;padding:8px 12px;border-radius:6px;margin-top:12px;line-height:1.6}
+.adm-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.adm-stat{background:#fff;border:1px solid #e7e3dc;border-radius:7px;padding:10px 16px;font-size:12.5px;color:#6b7280}
+.adm-stat b{font-size:19px;color:#111827;margin-right:5px}
+.adm-tabs{display:flex;gap:4px;border-bottom:2px solid #e7e3dc;margin:18px 0 14px;flex-wrap:wrap}
+.adm-tab{border:none;background:none;padding:9px 13px;font-size:13.5px;color:#6b7280;cursor:pointer;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-2px}
+.adm-tab.is-on{color:#111827;font-weight:700;border-bottom-color:var(--brand,#e8502e)}
+.adm-bar{display:flex;align-items:center;gap:9px;margin-bottom:12px;flex-wrap:wrap}
+.adm-bar select,.adm-bar input{height:34px;border:1px solid #d8d4cb;border-radius:5px;padding:0 8px;font-family:inherit;font-size:13px;background:#fff}
+.adm-count{color:#6b7280;font-size:12.5px}
+.adm-table{width:100%;font-size:13px}
+.adm-table th{padding:8px 10px;border-bottom:2px solid #e7e3dc;white-space:nowrap}
+.adm-table td{padding:10px;vertical-align:top;line-height:1.6}
+.adm-actions{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.adm-chip{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid #e7e3dc;color:#374151;white-space:nowrap}
+.adm-chip.pending{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.adm-chip.published,.adm-chip.verified,.adm-chip.accepted,.adm-chip.g{background:#dcfce7;border-color:#86efac;color:#166534}
+.adm-chip.rejected,.adm-chip.r,.adm-chip.red,.adm-chip.failed{background:#fee4e2;border-color:#fca5a5;color:#b42318}
+.adm-chip.applied{background:#dcfce7;border-color:#86efac;color:#166534}
+.adm-chip.claimed{background:#eef2ff;border-color:#a5b4fc;color:#4338ca}
+.adm-mono{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#6b7280;word-break:break-all}
+.adm-note{background:#f7f5f1;border:1px solid #e7e3dc;border-radius:8px;padding:14px 16px;font-size:12.5px;color:#57534e;line-height:1.8;margin-top:22px}
+.adm-empty{color:#9ca3af;font-size:13px;padding:28px 0;text-align:center}
+.adm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.adm-fs{background:#fff;border:1px solid #e7e3dc;border-radius:8px;padding:16px}
+.adm-fs legend{font-weight:700;font-size:13.5px;padding:0 6px}
+.adm-fs .hint{font-size:11.5px;color:#9ca3af;margin:-4px 0 12px}
+.adm-field{margin-bottom:11px}
+.adm-field label{display:block;font-size:12.5px;font-weight:600;color:#374151;margin-bottom:4px}
+.adm-field input,.adm-field textarea,.adm-field select{width:100%;box-sizing:border-box;border:1px solid #d8d4cb;border-radius:5px;padding:7px 9px;font-size:12.5px;font-family:inherit;outline:none;background:#fff}
+.adm-field textarea{min-height:64px;resize:vertical}
+.adm-field input:focus,.adm-field textarea:focus,.adm-field select:focus{border-color:var(--brand,#e8502e)}
+.adm-field.check{display:flex;align-items:center;gap:8px}
+.adm-field.check input{width:auto}
+.adm-field.check label{margin:0;font-weight:500}
+.adm-readonly{background:#fff;border:1px solid #e7e3dc;border-radius:8px;padding:14px 16px;font-size:12.5px;color:#57534e;line-height:1.9;margin-bottom:14px}
+.adm-readonly b{color:#111827}
+.adm-detail td{background:#faf9f6}
+@media(max-width:640px){.adm-table{font-size:12px}.adm-table td,.adm-table th{padding:7px 6px}}
+</style>
+</head>
+<body>
+<div class="adm-wrap">
+  <div class="adm-head">
+    <span class="adm-brand">RelayLens 管理后台</span>
+    <button class="adm-btn ghost sm" id="admLogout" hidden>退出</button>
+  </div>
+
+  <div class="adm-card" id="admGate">
+    <h1>管理员登录</h1>
+    <p>输入服务器 <code>api.env</code> 里的 ADMIN_TOKEN。令牌仅保存在本浏览器会话(sessionStorage),关闭标签页即失效,不落盘、不进日志。</p>
+    <input id="admToken" type="password" placeholder="粘贴 ADMIN_TOKEN" autocomplete="off">
+    <div style="margin-top:14px"><button class="adm-btn" id="admEnter">进入后台</button></div>
+    <div class="adm-err" id="admGateErr" style="display:none"></div>
+    <p style="margin:14px 0 0;font-size:11.5px;color:#9ca3af">正式管控建议在 nginx 再叠一层 Basic Auth 或把本页路径改名;令牌本身是最长随机串,页面 noindex 只是不进搜索,不是访问控制。</p>
+  </div>
+
+  <div id="admApp" hidden>
+    <div class="adm-stats" id="admStats"></div>
+    <div class="adm-tabs" id="admTabs">
+      <button class="adm-tab is-on" data-pane="reviews">用户评论</button>
+      <button class="adm-tab" data-pane="submissions">站长入驻</button>
+      <button class="adm-tab" data-pane="claims">站点认领</button>
+      <button class="adm-tab" data-pane="settings">站点设置</button>
+      <button class="adm-tab" data-pane="onboard">新增站点</button>
+      <button class="adm-tab" data-pane="changes">变更记录</button>
+      <button class="adm-tab" data-pane="audit">审核历史</button>
+      <button class="adm-tab" data-pane="sites">站点清单</button>
+    </div>
+
+    <div id="pane-reviews">
+      <div class="adm-bar">
+        <select id="st-reviews"><option value="pending">待审</option><option value="published">已发布</option><option value="rejected">已驳回</option></select>
+        <button class="adm-btn ghost sm" data-load="reviews">刷新</button>
+        <span class="adm-count" id="cnt-reviews"></span>
+      </div>
+      <div class="adm-bar" id="batch-reviews"></div>
+      <table class="adm-table"><thead><tr><th></th><th>站点</th><th>评分</th><th>评论</th><th>时间</th><th>状态</th><th></th></tr></thead><tbody id="tb-reviews"></tbody></table>
+    </div>
+
+    <div id="pane-submissions" hidden>
+      <div class="adm-bar">
+        <select id="st-submissions"><option value="pending">待审</option><option value="accepted">已通过</option><option value="rejected">已驳回</option></select>
+        <button class="adm-btn ghost sm" data-load="submissions">刷新</button>
+        <span class="adm-count" id="cnt-submissions"></span>
+      </div>
+      <div class="adm-bar" id="batch-submissions"></div>
+      <table class="adm-table"><thead><tr><th></th><th>站点 / 域名</th><th>申请内容</th><th>时间</th><th>状态</th><th></th></tr></thead><tbody id="tb-submissions"></tbody></table>
+    </div>
+
+    <div id="pane-claims" hidden>
+      <div class="adm-bar">
+        <select id="st-claims"><option value="pending">待复核</option><option value="verified">域名已验证</option><option value="rejected">已驳回</option></select>
+        <button class="adm-btn ghost sm" data-load="claims">刷新</button>
+        <span class="adm-count" id="cnt-claims"></span>
+      </div>
+      <div class="adm-bar" id="batch-claims"></div>
+      <table class="adm-table"><thead><tr><th></th><th>站点 / 域名</th><th>验证文件 token</th><th>时间</th><th>状态</th><th></th></tr></thead><tbody id="tb-claims"></tbody></table>
+    </div>
+
+    <div id="pane-settings" hidden>
+      <div class="adm-bar">
+        <label for="setSite" style="font-size:12.5px;color:#6b7280">站点</label>
+        <select id="setSite"></select>
+        <button class="adm-btn sm" id="saveSettings">保存设置</button>
+        <button class="adm-btn ghost sm" id="reloadSettings">重载</button>
+        <button class="adm-btn ghost sm" id="exportYaml">导出 sites.yaml 草稿</button>
+        <button class="adm-btn ghost sm" id="exportJson">导出 site-settings.json</button>
+        <span class="adm-count" id="setHint"></span>
+      </div>
+      <div class="adm-readonly" id="readonlyCard"></div>
+      <div class="adm-grid" id="settingsForm"></div>
+      <div class="adm-note">
+        <b>实测字段一律只读。</b>评分、价格、延迟、掉包指纹等来自探针批次,后台没有写入口——改了会被下一轮调度覆盖,还会破坏「一个数字一个证据」的回溯链。
+        本页编辑的是独立的运营设置覆盖层,每次保存逐字段记录改前/改后(见「变更记录」)。
+        <br><b>探针采集设置只是草稿。</b>生产服务器上没有 probe 管线,点「导出 sites.yaml 草稿」后须放回本机
+        <code>relaylens/probe/config/sites.yaml</code>,杀掉并重启 <code>schedule</code> 再全量重采(调度器是长驻代码快照,不重启会用旧名单覆盖新数据)。
+        <code>key_env</code> 只写环境变量名,密钥仍只留本机 secrets,绝不进本页、草稿或发布目录。
+        <br><b>展示字段保存后即时生效</b>:前台脚本优先读同源公开只读端点 <code>/api/v1/site-settings</code>(不暴露写权限),按它应用置顶/隐藏/徽章/合作标/公告;排序微调只改展示顺序,不改评分数字。
+        「导出 site-settings.json」仅用于离线预览或 GitHub Pages 等无 API 的静态托管,把文件放进 <code>relaylens-home/data/</code> 即可。
+      </div>
+    </div>
+
+    <div id="pane-onboard" hidden>
+      <div class="adm-card" style="margin:0 0 16px;max-width:none">
+        <h1>新增中转站</h1>
+        <p>只填三项,提交后由本机 auto-onboard 代理自动写入探针配置、跑免费实测(health / price)、重建数据并发布,站点随即出现在榜单。</p>
+        <div class="adm-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+          <div class="adm-field"><label for="obWebsite">中转站网址(官网)</label><input id="obWebsite" type="url" placeholder="https://example.com"></div>
+          <div class="adm-field"><label for="obBase">Base URL(API 端点)</label><input id="obBase" type="url" placeholder="https://api.example.com/v1"></div>
+          <div class="adm-field"><label for="obKey">API Key</label><input id="obKey" type="password" autocomplete="off" placeholder="sk-..."></div>
+        </div>
+        <div style="margin-top:14px"><button class="adm-btn" id="obSubmit">提交并接入</button> <span class="adm-count" id="obHint"></span></div>
+        <div class="adm-err" id="obErr" style="display:none"></div>
+      </div>
+      <div class="adm-bar">
+        <button class="adm-btn ghost sm" data-load="onboard">刷新队列</button>
+        <span class="adm-count" id="cnt-onboard"></span>
+      </div>
+      <table class="adm-table"><thead><tr><th>时间</th><th>网址</th><th>Base URL</th><th>站点名</th><th>解析器</th><th>状态</th><th>错误</th><th></th></tr></thead><tbody id="tb-onboard"></tbody></table>
+      <div class="adm-note">
+        <b>API Key 怎么处理</b>:提交后在服务端立即 AES-256-GCM 加密,明文不落库、不进日志、不进 git、不进发布目录;本机代理领取密文解密后写进
+        <code>relaylens/probe/config/secrets/sites.env</code>。列表与页面都不含密钥。<br>
+        <b>自动流程</b>:自动识别定价形态(<code>/api/pricing</code> → newapi;识别不了标 pending,价格留空不猜)→ 只跑 health / price 免费探针(绝不跑真实扣费的 billing)
+        → <code>cli.ts sync</code> → <code>build-relay.js</code> → 发布。若本机有常驻 <code>schedule</code>,代理会拒绝执行并提示先重启(调度器是代码快照)。<br>
+        <b>队列停在「待处理」</b>通常表示本机代理没运行,在仓库根执行:<code>node relaylens/probe/scripts/auto-onboard.cjs --watch</code>。
+      </div>
+    </div>
+
+    <div id="pane-changes" hidden>
+      <div class="adm-bar">
+        <select id="chgSite"><option value="">全部站点</option></select>
+        <button class="adm-btn ghost sm" data-load="changes">刷新</button>
+        <span class="adm-count" id="cnt-changes"></span>
+      </div>
+      <table class="adm-table"><thead><tr><th>时间</th><th>站点</th><th>字段</th><th>改前</th><th>改后</th></tr></thead><tbody id="tb-changes"></tbody></table>
+    </div>
+
+    <div id="pane-audit" hidden>
+      <div class="adm-bar">
+        <button class="adm-btn ghost sm" data-load="audit">刷新</button>
+        <span class="adm-count" id="cnt-audit"></span>
+      </div>
+      <table class="adm-table"><thead><tr><th>时间</th><th>动作</th><th>对象</th><th>详情</th></tr></thead><tbody id="tb-audit"></tbody></table>
+    </div>
+
+    <div id="pane-sites" hidden>
+      <div class="adm-bar">
+        <input id="siteFilter" placeholder="按站点名过滤">
+        <button class="adm-btn ghost sm" data-load="sites">刷新</button>
+        <span class="adm-count" id="cnt-sites"></span>
+      </div>
+      <table class="adm-table"><thead><tr><th>站点</th><th>状态</th><th>综合分</th><th>数据层</th><th>核验等级</th></tr></thead><tbody id="tb-sites"></tbody></table>
+    </div>
+  </div>
+</div>
+<script>var RL_API_BASE="";</script>
+<script>
+(function () {
+"use strict";
+var $ = function (id) { return document.getElementById(id); };
+var TOKEN = sessionStorage.getItem("rl_admin_token") || "";
+var STATUS_CN = { pending: "待处理", published: "已发布", rejected: "已驳回", accepted: "已通过", verified: "已验证" };
+var SITE_STATUS_CN = { g: "正常", y: "观察", r: "风险复核", red: "风险复核", p: "监测中", passive: "监测中" };
+var QUEUES = ["reviews", "submissions", "claims"];
+
+/* 字段定义即白名单:后台能设置的全部项目都在这里,实测字段没有入口 */
+var FIELDS = [
+  { g: "profile", title: "运营档案 · 人工声明", hint: "标注来源与核实日期;不参与实测评分,前台与实测数据分开呈现", f: [
+    ["website", "官网", "text", "https://..."], ["summary", "简介", "textarea", "一句话说明站点定位"],
+    ["tags", "标签", "text", "relay, new-api(逗号分隔)"], ["pay_methods", "支付方式", "text", "微信, 支付宝(逗号分隔)"],
+    ["min_top_up", "起充金额", "text", "¥5"], ["recharge_ratio", "充值比例(公示文案)", "text", "¥1 = 1 美元额度"],
+    ["ratio_cny_per_usd", "¥ / 1 美元额度(数值)", "number", "1"],
+    ["source", "信息来源", "select", "manual=运营方人工核实|declared=站方入驻声明"],
+    ["verified", "核实日期", "date", ""], ["notes", "运营备注", "textarea", "价格页地址、导出方式等"],
+    ["notice", "避坑公告", "textarea", "展示在前台的提示,留空不显示"],
+  ]},
+  { g: "display", title: "展示与商业化", hint: "公开只读消费;排序微调只影响展示顺序,不改评分", f: [
+    ["featured", "置顶推荐", "checkbox", ""], ["partner", "合作 / 推广标记", "checkbox", ""],
+    ["hidden", "暂停展示 / 下架", "checkbox", ""], ["ad_slot", "广告位文案", "text", "留空不显示"],
+    ["rank_bias", "排序微调", "number", "-10 ~ 10,0 = 不改"], ["badge", "自定义徽章", "text", "如:编辑推荐"],
+  ]},
+  { g: "probe", title: "探针采集设置(草稿)", hint: "导出 YAML 后由本机管线应用;这里不会也不能重启调度器", f: [
+    ["base_url", "base_url", "text", "https://..."], ["parser", "parser", "text", "newapi / aicost / ..."],
+    ["enabled", "启用采集", "checkbox", ""], ["schedule_cron", "调度节拍", "text", "如 */30 * * * *"],
+    ["directions", "声明方向", "text", "text, image"],
+    ["declared_groups", "分组声明", "textarea", "每行: 组名|tier|模型1,模型2"],
+    ["key_env", "key 环境变量名(只写名字)", "text", "XXX_API_KEY"],
+  ]},
+];
+
+function api(method, path, body, extra) {
+  return fetch(RL_API_BASE + path, {
+    method: method,
+    headers: Object.assign({ "Content-Type": "application/json" }, TOKEN ? { "X-Admin-Token": TOKEN } : {}, extra || {}),
+    body: body === undefined ? undefined : (typeof body === "string" ? body : JSON.stringify(body)),
+  });
+}
+function gateErr(t) { var e = $("admGateErr"); e.textContent = t; e.style.display = "block"; }
+function esc(v) { return v == null || v === "" ? "—" : String(v); }
+function chip(status, text) {
+  var s = document.createElement("span");
+  s.className = "adm-chip " + String(status || "").toLowerCase();
+  s.textContent = text || STATUS_CN[status] || esc(status);
+  return s;
+}
+function cell(row, text, mono) {
+  var td = document.createElement("td");
+  if (mono) td.className = "adm-mono";
+  td.textContent = text;
+  row.appendChild(td);
+  return td;
+}
+function btn(label, ghost, onClick) {
+  var b = document.createElement("button");
+  b.className = "adm-btn sm" + (ghost ? " ghost" : "");
+  b.textContent = label;
+  b.onclick = onClick;
+  return b;
+}
+function emptyRow(tbody, cols, text) {
+  var tr = document.createElement("tr"), td = document.createElement("td");
+  td.colSpan = cols; td.className = "adm-empty"; td.textContent = text;
+  tr.appendChild(td); tbody.appendChild(tr);
+}
+function download(name, text, type) {
+  var u = URL.createObjectURL(new Blob([text], { type: type || "text/plain;charset=utf-8" }));
+  var a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(u); }, 3000);
+}
+
+/* ===== 审核:单条 / 批量 / 详情 / 模板 ===== */
+var TEMPLATES = [];
+async function loadTemplates() {
+  var r = await api("GET", "/admin/config/reject-templates");
+  var j = await r.json();
+  TEMPLATES = j.templates || [];
+  QUEUES.forEach(function (q) {
+    var sel = $("tpl-" + q); if (!sel) return;
+    sel.textContent = "";
+    var o = document.createElement("option"); o.value = ""; o.textContent = "驳回理由模板(可选)"; sel.appendChild(o);
+    TEMPLATES.forEach(function (t) { var x = document.createElement("option"); x.value = t; x.textContent = t; sel.appendChild(x); });
+  });
+}
+function buildBatchBar(q) {
+  var box = $("batch-" + q); box.textContent = "";
+  var sel = document.createElement("select"); sel.id = "tpl-" + q; box.appendChild(sel);
+  box.appendChild(btn("批量通过", false, function () { batch(q, true); }));
+  box.appendChild(btn("批量驳回", true, function () { batch(q, false); }));
+  box.appendChild(btn("全选", true, function () {
+    document.querySelectorAll("#tb-" + q + " .sel").forEach(function (c) { c.checked = true; });
+  }));
+  box.appendChild(btn("编辑模板", true, async function () {
+    var v = prompt("驳回理由模板,用英文逗号分隔(最多 20 条):", TEMPLATES.join(","));
+    if (v === null) return;
+    var arr = v.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    var r = await api("PUT", "/admin/config/reject-templates", { templates: arr });
+    if (!r.ok) { alert("保存模板失败"); return; }
+    loadTemplates();
+  }));
+  var hint = document.createElement("span"); hint.className = "adm-count"; hint.textContent = "勾选左侧复选框后可批量处理(单次最多 50 条)"; box.appendChild(hint);
+}
+async function batch(q, approve) {
+  var ids = [...document.querySelectorAll("#tb-" + q + " .sel:checked")].map(function (c) { return c.getAttribute("data-id"); });
+  if (!ids.length) { alert("请先勾选记录"); return; }
+  var reason = ($("tpl-" + q).value || "").trim() || (approve ? null : prompt("驳回理由:", "") || null);
+  if (!confirm("确认" + (approve ? "通过" : "驳回") + " " + ids.length + " 条?")) return;
+  var r = await api("POST", "/admin/batch-decision", { type: q, ids: ids, approve: approve, reason: reason });
+  var j = await r.json();
+  if (!r.ok) { alert("批量失败:" + (j.error || r.status)); return; }
+  alert("完成 " + j.done.length + " 条" + (j.failed.length ? ",失败 " + j.failed.length + " 条" : ""));
+  load(q); loadStats();
+}
+async function decide(type, id, approve, note, reload) {
+  if (!confirm(approve ? "确认通过 " + id.slice(0, 8) + " ?" : "确认驳回 " + id.slice(0, 8) + " ?")) return;
+  var r = await api("POST", "/admin/" + type + "/" + encodeURIComponent(id) + "/decision", { approve: approve, reason: note || null });
+  var j = null; try { j = await r.json(); } catch (e) {}
+  if (r.status === 403) { alert("令牌无效"); return; }
+  if (!r.ok) { alert("操作失败:" + (j && j.error ? j.error : r.status)); return; }
+  reload(); loadStats();
+}
+function detailToggle(tbody, tr, item) {
+  var opened = tr.nextElementSibling && tr.nextElementSibling.classList.contains("adm-detail");
+  if (opened) { tbody.removeChild(tr.nextElementSibling); return; }
+  var d = document.createElement("tr"); d.className = "adm-detail adm-detail-row";
+  var td = document.createElement("td"); td.colSpan = tr.children.length;
+  var pre = document.createElement("pre"); pre.className = "adm-mono"; pre.style.whiteSpace = "pre-wrap";
+  pre.textContent = JSON.stringify(item, null, 2);
+  td.appendChild(pre); d.appendChild(td);
+  tr.parentNode.insertBefore(d, tr.nextSibling);
+}
+function rowBase(tbody, item, reload) {
+  var tr = document.createElement("tr");
+  var pick = document.createElement("td");
+  var cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "sel"; cb.setAttribute("data-id", item.id);
+  pick.appendChild(cb); tr.appendChild(pick);
+  return { tr: tr, actions: [
+    btn("通过", false, function () { decide(tbody.getAttribute("data-q"), item.id, true, null, reload); }),
+    btn("驳回", true, function () { decide(tbody.getAttribute("data-q"), item.id, false, ($("tpl-" + tbody.getAttribute("data-q")) || {}).value || prompt("驳回理由:", "") || "", reload); }),
+    btn("详情", true, function () { detailToggle(tbody, tr, item); }),
+  ] };
+}
+function actCell(tr, buttons) {
+  var td = document.createElement("td"), box = document.createElement("div");
+  box.className = "adm-actions"; buttons.forEach(function (b) { box.appendChild(b); });
+  td.appendChild(box); tr.appendChild(td);
+}
+function renderReviews(items, reload) {
+  var tb = $("tb-reviews"); tb.textContent = ""; tb.setAttribute("data-q", "reviews");
+  $("cnt-reviews").textContent = items.length + " 条";
+  if (!items.length) return emptyRow(tb, 7, "没有待处理的记录");
+  items.forEach(function (it) {
+    var b = rowBase(tb, it, reload), tr = b.tr;
+    cell(tr, esc(it.site));
+    cell(tr, it.stars >= 1 && it.stars <= 5 ? "★".repeat(it.stars) + " (" + it.stars + "/5)" : "—");
+    var t = cell(tr, esc(it.text)); t.style.maxWidth = "320px";
+    cell(tr, esc(it.created_at), true);
+    cell(tr, "").appendChild(chip(it.status));
+    actCell(tr, b.actions); tb.appendChild(tr);
+  });
+}
+function renderSubmissions(items, reload) {
+  var tb = $("tb-submissions"); tb.textContent = ""; tb.setAttribute("data-q", "submissions");
+  $("cnt-submissions").textContent = items.length + " 条";
+  if (!items.length) return emptyRow(tb, 6, "没有待处理的记录");
+  items.forEach(function (it) {
+    var b = rowBase(tb, it, reload), tr = b.tr, p = {};
+    try { p = JSON.parse(it.payload) || {}; } catch (e) {}
+    var n = cell(tr, esc(p.site_name || p.name || "?"));
+    var d = document.createElement("div"); d.className = "adm-mono"; d.textContent = esc(p.domain); n.appendChild(d);
+    var pt = cell(tr, ""), pre = document.createElement("div");
+    pre.className = "adm-mono"; pre.style.maxWidth = "300px"; pre.textContent = JSON.stringify(p, null, 1); pt.appendChild(pre);
+    cell(tr, esc(it.created_at), true);
+    cell(tr, "").appendChild(chip(it.status));
+    actCell(tr, b.actions); tb.appendChild(tr);
+  });
+}
+function renderClaims(items, reload) {
+  var tb = $("tb-claims"); tb.textContent = ""; tb.setAttribute("data-q", "claims");
+  $("cnt-claims").textContent = items.length + " 条";
+  if (!items.length) return emptyRow(tb, 6, "没有待处理的记录");
+  items.forEach(function (it) {
+    var b = rowBase(tb, it, reload), tr = b.tr;
+    var n = cell(tr, esc(it.site));
+    var d = document.createElement("div"); d.className = "adm-mono";
+    d.textContent = "https://" + esc(it.domain) + "/.well-known/relaylens-claim.txt"; n.appendChild(d);
+    var t = cell(tr, esc(it.token), true); t.style.maxWidth = "260px";
+    cell(tr, esc(it.created_at), true);
+    cell(tr, "").appendChild(chip(it.status));
+    actCell(tr, b.actions); tb.appendChild(tr);
+  });
+}
+
+/* ===== 站点设置 ===== */
+var SITE_NAMES = [], SITE_META = {}, SETTINGS = {};
+function buildForm() {
+  var box = $("settingsForm"); box.textContent = "";
+  FIELDS.forEach(function (group) {
+    var fs = document.createElement("fieldset"); fs.className = "adm-fs";
+    var lg = document.createElement("legend"); lg.textContent = group.title; fs.appendChild(lg);
+    var hint = document.createElement("div"); hint.className = "hint"; hint.textContent = group.hint; fs.appendChild(hint);
+    group.f.forEach(function (f) {
+      var key = f[0], label = f[1], type = f[2], ph = f[3];
+      var wrap = document.createElement("div"); wrap.className = "adm-field" + (type === "checkbox" ? " check" : "");
+      var input;
+      if (type === "textarea") { input = document.createElement("textarea"); }
+      else if (type === "select") {
+        input = document.createElement("select");
+        [["", "未指定"], ["manual", "manual · 运营方人工核实"], ["declared", "declared · 站方入驻声明"]].forEach(function (o) {
+          var x = document.createElement("option"); x.value = o[0]; x.textContent = o[1]; input.appendChild(x);
+        });
+      } else { input = document.createElement("input"); input.type = type === "number" ? "number" : (type === "checkbox" ? "checkbox" : type); }
+      input.id = "f-" + group.g + "-" + key; input.setAttribute("data-g", group.g); input.setAttribute("data-k", key);
+      if (type === "checkbox") input.checked = key === "enabled";
+      if (ph && type !== "checkbox" && type !== "select") input.placeholder = ph;
+      var lab = document.createElement("label"); lab.setAttribute("for", input.id); lab.textContent = label;
+      if (type === "checkbox") { wrap.appendChild(input); wrap.appendChild(lab); } else { wrap.appendChild(lab); wrap.appendChild(input); }
+      fs.appendChild(wrap);
+    });
+    box.appendChild(fs);
+  });
+}
+function collectPayload() {
+  var out = {};
+  document.querySelectorAll("#settingsForm [data-g]").forEach(function (el) {
+    var g = el.getAttribute("data-g"), k = el.getAttribute("data-k");
+    (out[g] = out[g] || {})[k] = el.type === "checkbox" ? el.checked : el.value;
+  });
+  return out;
+}
+function fillForm(payload) {
+  document.querySelectorAll("#settingsForm [data-g]").forEach(function (el) {
+    var g = el.getAttribute("data-g"), k = el.getAttribute("data-k");
+    var v = payload && payload[g] ? payload[g][k] : undefined;
+    if (el.type === "checkbox") el.checked = v === true || v === "true";
+    else el.value = v == null ? "" : String(v);
+  });
+}
+function fillReadonly(name) {
+  var s = SITE_META[name] || {}, box = $("readonlyCard");
+  box.textContent = "";
+  var head = document.createElement("div"); head.innerHTML = "<b>实测字段(只读)</b> · 由探针批次生成,后台不可编辑"; box.appendChild(head);
+  var items = [
+    ["站点名", name], ["状态", SITE_STATUS_CN[s.status] || s.status], ["综合分", s.score && s.score.all != null ? s.score.all : null],
+    ["数据层", s.dataLayer], ["核验等级", s.level], ["覆盖率", s.coverage], ["模型数", s.modelsTotal],
+  ];
+  var line = document.createElement("div");
+  line.textContent = items.map(function (x) { return x[0] + ":" + esc(x[1]); }).join("  ·  ");
+  box.appendChild(line);
+}
+async function loadSiteNames() {
+  var data = await (await fetch("data/sites.json")).json();
+  SITE_META = {};
+  var names = [];
+  (data.realSites || []).concat(data.referenceSites || []).forEach(function (s) {
+    if (!s.name) return; names.push(s.name); SITE_META[s.name] = s;
+  });
+  Object.keys(SETTINGS).forEach(function (n) { if (names.indexOf(n) < 0) names.push(n); });
+  SITE_NAMES = names.sort();
+  ["setSite", "chgSite"].forEach(function (id) {
+    var sel = $(id), cur = sel.value; sel.textContent = "";
+    var o = document.createElement("option"); o.value = ""; o.textContent = id === "chgSite" ? "全部站点" : "选择站点"; sel.appendChild(o);
+    SITE_NAMES.forEach(function (n) { var x = document.createElement("option"); x.value = n; x.textContent = n; sel.appendChild(x); });
+    if (cur && (id === "chgSite" || SITE_NAMES.indexOf(cur) >= 0)) sel.value = cur;
+    if (id === "setSite" && !sel.value && SITE_NAMES.length) sel.value = SITE_NAMES[0];
+  });
+}
+async function loadSettings(keepSite) {
+  var r = await api("GET", "/admin/site-settings");
+  var j = await r.json();
+  if (!r.ok) { alert("读取设置失败:" + (j.error || r.status)); return; }
+  SETTINGS = j.settings || {};
+  var cur = keepSite ? $("setSite").value : "";
+  await loadSiteNames();
+  if (cur) $("setSite").value = cur;
+  fillForm(SETTINGS[$("setSite").value] || {});
+  fillReadonly($("setSite").value);
+  $("setHint").textContent = Object.keys(SETTINGS).length + " 个站点已有设置";
+}
+async function saveSettings() {
+  var site = $("setSite").value;
+  if (!site) { alert("请先选择站点"); return; }
+  var r = await api("PUT", "/admin/site-settings", { site: site, payload: collectPayload() });
+  var j = await r.json();
+  if (!r.ok) { alert("保存失败:" + (j.error || r.status)); return; }
+  $("setHint").textContent = "已保存,本次变更 " + j.changed + " 个字段";
+  loadSettings(true);
+}
+
+/* ===== 变更记录 / 审核历史 / 站点清单 / 待办 ===== */
+var ONBOARD_STATUS = { pending: "待处理", claimed: "领取中", applied: "已接入", failed: "失败" };
+var ONBOARD_ERR = {
+  invalid_website: "中转站网址格式不对(需 https://)", invalid_base_url: "Base URL 格式不对(需 https://)",
+  invalid_api_key: "API Key 至少 8 位", already_queued: "该 Base URL 已在队列中",
+  onboard_key_not_configured: "服务端未配置接入密钥", invalid_json: "请求格式错误",
+};
+async function loadOnboard() {
+  var j = await (await api("GET", "/admin/onboard/site")).json();
+  var tb = $("tb-onboard"); tb.textContent = "";
+  $("cnt-onboard").textContent = j.count + " 条";
+  if (!j.items || !j.items.length) return emptyRow(tb, 8, "队列为空");
+  j.items.forEach(function (it) {
+    var tr = document.createElement("tr");
+    cell(tr, esc(it.created_at), true);
+    cell(tr, esc(it.website));
+    var b = cell(tr, esc(it.base_url)); b.className = "adm-mono"; b.style.maxWidth = "240px";
+    cell(tr, esc(it.site_name));
+    cell(tr, esc(it.parser));
+    cell(tr, "").appendChild(chip(it.status, ONBOARD_STATUS[it.status] || it.status));
+    var er = cell(tr, esc(it.last_error)); er.style.maxWidth = "220px";
+    actCell(tr, [btn("删除", true, async function () {
+      if (!confirm("确认删除该接入记录?")) return;
+      var r = await api("DELETE", "/admin/onboard/site/" + encodeURIComponent(it.id));
+      if (!r.ok) { alert("删除失败"); return; }
+      load("onboard");
+    })]);
+    tb.appendChild(tr);
+  });
+}
+async function loadChanges() {
+  var q = $("chgSite").value ? "?site=" + encodeURIComponent($("chgSite").value) : "";
+  var j = await (await api("GET", "/admin/site-settings/history" + q)).json();
+  var tb = $("tb-changes"); tb.textContent = "";
+  $("cnt-changes").textContent = j.count + " 条";
+  if (!j.items || !j.items.length) return emptyRow(tb, 5, "暂无变更记录");
+  j.items.forEach(function (it) {
+    var tr = document.createElement("tr");
+    cell(tr, esc(it.changed_at), true); cell(tr, esc(it.site));
+    cell(tr, esc(it.field), true); cell(tr, esc(it.old_value)); cell(tr, esc(it.new_value));
+    tb.appendChild(tr);
+  });
+}
+async function loadAudit() {
+  var j = await (await api("GET", "/admin/audit-log")).json();
+  var tb = $("tb-audit"); tb.textContent = "";
+  $("cnt-audit").textContent = j.count + " 条";
+  if (!j.items || !j.items.length) return emptyRow(tb, 4, "暂无审核动作");
+  j.items.forEach(function (it) {
+    var tr = document.createElement("tr");
+    cell(tr, esc(it.created_at), true); cell(tr, esc(it.kind), true);
+    cell(tr, esc(it.target_type) + " / " + esc(it.target_id), true);
+    cell(tr, esc(it.detail), true); tb.appendChild(tr);
+  });
+}
+async function loadSites() {
+  var data = await (await fetch("data/sites.json")).json();
+  var q = ($("siteFilter").value || "").trim().toLowerCase();
+  var rows = (data.realSites || []).filter(function (s) { return !q || String(s.name || "").toLowerCase().indexOf(q) >= 0; });
+  var tb = $("tb-sites"); tb.textContent = "";
+  $("cnt-sites").textContent = rows.length + " / " + (data.realSites || []).length + " 站 · 数据更新于 " + (data.meta && data.meta.updated ? data.meta.updated.slice(0, 10) : "?");
+  rows.forEach(function (s) {
+    var tr = document.createElement("tr");
+    var n = cell(tr, esc(s.name));
+    var a = document.createElement("a"); a.href = "detail.html?site=" + encodeURIComponent(s.name); a.textContent = "详情";
+    a.style.cssText = "color:var(--brand,#e8502e);font-size:12px;margin-left:8px"; n.appendChild(a);
+    var td = cell(tr, ""); td.appendChild(chip(s.status, SITE_STATUS_CN[s.status] || esc(s.status)));
+    cell(tr, s.score && s.score.all != null ? s.score.all : "—");
+    cell(tr, esc(s.dataLayer), true); cell(tr, esc(s.level), true);
+    tb.appendChild(tr);
+  });
+}
+async function loadStats() {
+  var r = await api("GET", "/admin/stats");
+  if (!r.ok) return;
+  var j = await r.json(), box = $("admStats"); box.textContent = "";
+  [["待审评论", j.pending.reviews], ["待审入驻", j.pending.submissions], ["待复核认领", j.pending.claims],
+   ["已配置站点", j.site_settings]].forEach(function (x) {
+    var d = document.createElement("div"); d.className = "adm-stat";
+    var b = document.createElement("b"); b.textContent = x[1]; d.appendChild(b);
+    d.appendChild(document.createTextNode(x[0])); box.appendChild(d);
+  });
+}
+
+var LOADERS = {
+  reviews: function () { return api("GET", "/admin/queue?type=reviews&status=" + $("st-reviews").value).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; renderReviews(j.items || [], LOADERS.reviews); }); }); },
+  submissions: function () { return api("GET", "/admin/queue?type=submissions&status=" + $("st-submissions").value).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; renderSubmissions(j.items || [], LOADERS.submissions); }); }); },
+  claims: function () { return api("GET", "/admin/queue?type=claims&status=" + $("st-claims").value).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; renderClaims(j.items || [], LOADERS.claims); }); }); },
+  settings: function () { return loadSettings(true); },
+  onboard: loadOnboard, changes: loadChanges, audit: loadAudit, sites: loadSites,
+};
+function load(pane) {
+  LOADERS[pane]().catch(function (e) {
+    if (pane === "sites") { $("cnt-sites").textContent = "加载失败:" + e; return; }
+    if (e && e.error === "admin_only") { sessionStorage.removeItem("rl_admin_token"); location.reload(); return; }
+    alert("加载失败:" + (e && e.error ? e.error : (e && e.message) || e));
+  });
+}
+
+/* ===== 登录 / Tab / 事件 ===== */
+async function enter(t) {
+  if (!t) { gateErr("请输入 ADMIN_TOKEN"); return; }
+  TOKEN = t;
+  try {
+    var r = await api("GET", "/admin/queue?type=reviews&status=pending");
+    if (r.status === 403) { gateErr("令牌无效(与服务器 api.env 的 ADMIN_TOKEN 不一致)"); return; }
+    if (!r.ok) { gateErr("服务异常 HTTP " + r.status); return; }
+  } catch (e) { gateErr("网络错误:" + e.message); return; }
+  sessionStorage.setItem("rl_admin_token", t);
+  $("admGate").hidden = true; $("admApp").hidden = false; $("admLogout").hidden = false;
+  QUEUES.forEach(buildBatchBar);
+  buildForm();
+  loadTemplates(); loadStats(); load("reviews");
+}
+$("admEnter").onclick = function () { enter($("admToken").value.trim()); };
+$("admToken").addEventListener("keydown", function (e) { if (e.key === "Enter") enter(this.value.trim()); });
+$("admLogout").onclick = function () { sessionStorage.removeItem("rl_admin_token"); location.reload(); };
+$("obSubmit").onclick = async function () {
+  var website = $("obWebsite").value.trim(), base = $("obBase").value.trim(), key = $("obKey").value.trim();
+  var e = $("obErr"); e.style.display = "none";
+  var fail = function (t) { e.textContent = t; e.style.display = "block"; };
+  if (!/^https:\/\/\S+\.\S+/.test(website)) return fail(ONBOARD_ERR.invalid_website);
+  if (!/^https:\/\/\S+\.\S+/.test(base)) return fail(ONBOARD_ERR.invalid_base_url);
+  if (key.length < 8) return fail(ONBOARD_ERR.invalid_api_key);
+  var btn = this; busy(btn, true);
+  try {
+    var r = await api("POST", "/admin/onboard/site", { website: website, base_url: base, api_key: key });
+    var j = await r.json();
+    if (!r.ok) return fail(ONBOARD_ERR[j.error] || j.error || "提交失败");
+    $("obKey").value = "";   // 明文 key 提交后立即从 DOM 清掉
+    $("obHint").textContent = "已提交 " + j.id + " · 等待本机代理接入";
+    load("onboard");
+  } catch (err) { fail("网络错误:" + err.message); }
+  finally { busy(btn, false); }
+};
+$("admTabs").addEventListener("click", function (e) {
+  var b = e.target.closest(".adm-tab"); if (!b) return;
+  var pane = b.getAttribute("data-pane");
+  document.querySelectorAll(".adm-tab").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+  ["reviews", "submissions", "claims", "settings", "onboard", "changes", "audit", "sites"].forEach(function (p) { $("pane-" + p).hidden = p !== pane; });
+  load(pane);
+});
+document.querySelectorAll("[data-load]").forEach(function (b) { b.onclick = function () { load(b.getAttribute("data-load")); }; });
+["reviews", "submissions", "claims"].forEach(function (q) { $("st-" + q).onchange = function () { load(q); }; });
+$("siteFilter").oninput = function () { load("sites"); };
+$("chgSite").onchange = function () { load("changes"); };
+$("setSite").onchange = function () { fillForm(SETTINGS[this.value] || {}); fillReadonly(this.value); };
+$("saveSettings").onclick = saveSettings;
+$("reloadSettings").onclick = function () { loadSettings(true); };
+$("exportYaml").onclick = async function () {
+  var r = await api("GET", "/admin/probe-draft");
+  if (!r.ok) { alert("导出失败"); return; }
+  download("sites.draft.yaml", await r.text(), "text/plain;charset=utf-8");
+};
+$("exportJson").onclick = async function () {
+  var r = await fetch(RL_API_BASE + "/v1/site-settings");
+  if (!r.ok) { alert("导出失败"); return; }
+  var j = await r.json();
+  download("site-settings.json", JSON.stringify({ settings: j.settings || {}, note: "运营声明覆盖层;由管理后台导出,放进 relaylens-home/data/ 后随构建进包" }, null, 2), "application/json");
+};
+if (TOKEN) enter(TOKEN);
+})();
+</script>
+</body>
+</html>

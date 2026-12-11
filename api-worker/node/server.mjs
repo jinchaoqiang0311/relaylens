@@ -78,12 +78,24 @@ const DB = {
 };
 
 // ---- caches.default 垫片(内存,按 URL 键;免费端点只缓存 sites.json 一个条目) ----
+// 存 body 文本而非 Response 对象:worker 每次都会消费 payload.json(),
+// 复用同一个 Response 第二次会抛 "Body is unusable"(实测);同时按 5 分钟 TTL 过期,
+// 与 freeEndpoint 声明的 max-age=300 对齐,避免进程内永久缓存旧数据。
 const cacheStore = new Map();
+const CACHE_TTL_MS = 300_000;
 globalThis.caches = {
   default: {
-    async match(req) { return cacheStore.get(req.url); },
+    async match(req) {
+      const hit = cacheStore.get(req.url);
+      if (!hit) return undefined;
+      if (Date.now() > hit.exp) { cacheStore.delete(req.url); return undefined; }
+      return new Response(hit.body, {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300" },
+      });
+    },
     async put(req, res) {
-      cacheStore.set(req.url, res);
+      cacheStore.set(req.url, { body: await res.clone().text(), exp: Date.now() + CACHE_TTL_MS });
       if (cacheStore.size > 32) cacheStore.delete(cacheStore.keys().next().value);
     },
   },
@@ -96,10 +108,12 @@ const env = {
   SITE_ORIGIN: process.env.SITE_ORIGIN || "",
   FRONTEND_ORIGIN: process.env.FRONTEND_ORIGIN || "",
   RESEND_API_KEY: process.env.RESEND_API_KEY || "",
+  RESEND_API_URL: process.env.RESEND_API_URL || "",
   MAIL_FROM: process.env.MAIL_FROM || "",
   GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID || "",
   GITHUB_CLIENT_SECRET: process.env.GITHUB_CLIENT_SECRET || "",
   ADMIN_TOKEN: process.env.ADMIN_TOKEN || "",
+  ONBOARD_KEY: process.env.ONBOARD_KEY || "",
 };
 
 // ---- HTTP ↔ Request/Response 适配 ----
@@ -108,10 +122,26 @@ const server = http.createServer(async (req, res) => {
     const proto = String(req.headers["x-forwarded-proto"] || "http").split(",")[0].trim();
     const host = String(req.headers["x-forwarded-host"] || req.headers.host || `${HOST}:${PORT}`).split(",")[0].trim();
     const url = new URL(req.url, `${proto}://${host}`);
+    /* 匿名端点(收录/认领/评论)无请求体上限会直接打爆内存:限 1MB。 */
+    const MAX_BODY = 1_000_000;
     const chunks = [];
-    for await (const c of req) chunks.push(c);
+    let size = 0;
+    for await (const c of req) {
+      size += c.length;
+      if (size > MAX_BODY) {
+        res.writeHead(413, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: "payload_too_large" }));
+        return;
+      }
+      chunks.push(c);
+    }
     const body = chunks.length ? Buffer.concat(chunks) : undefined;
-    const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket.remoteAddress || "?";
+    /* x-forwarded-for 首段客户端可控(nginx 用 $proxy_add_x_forwarded_for 追加,不是覆盖),
+       不能作为限流依据。X-Real-IP 由 nginx 用 $remote_addr 覆盖,可信;
+       回退时取 x-forwarded-for 的**最后一段**(nginx 追加的真实 IP),再回退 socket。 */
+    const ip = String(req.headers["x-real-ip"] || "").split(",")[0].trim()
+      || String(req.headers["x-forwarded-for"] || "").split(",").pop().trim()
+      || req.socket.remoteAddress || "?";
     const request = new Request(url, {
       method: req.method,
       headers: { ...req.headers, "cf-connecting-ip": ip },

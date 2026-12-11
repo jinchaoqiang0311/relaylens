@@ -117,7 +117,11 @@ if (opt.to.startsWith("ssh:")) {
   const excludes = [...EXCLUDE].map(f => "--exclude=" + f).join(" ");
   const cmd = `tar -C dist-relay -czf - ${excludes} . | ssh -p ${opt.port} ${keyArg}${target} "mkdir -p '${remotePath}' && tar -xzf - -C '${remotePath}'"`;
   console.log(`[${++step}] 上传(tar over ssh)…\n  ${cmd}`);
-  const r = spawnSync("bash", ["-c", cmd], { stdio: "inherit", shell: process.platform === "win32" });
+  // Windows 上 `bash` 常被解析为 WSL（可能没有 /bin/bash），直接交给 cmd.exe 执行管道，
+  // 二进制 tar|ssh 也由 cmd 保证不被文本转换破坏。
+  const r = process.platform === "win32"
+    ? spawnSync(cmd, { stdio: "inherit", shell: true })
+    : spawnSync("bash", ["-c", cmd], { stdio: "inherit" });
   if (r.status !== 0) { console.error(`上传失败(exit ${r.status})`); process.exit(1); }
   console.log(`[${++step}] 完成。建议校验(任意可联网环境):
   curl -s ${cfg.base}/llms.txt | head -3

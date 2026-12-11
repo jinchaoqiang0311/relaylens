@@ -1,4 +1,8 @@
 "use strict";
+/* ⚠ 已弃用(2026-11-05):账号/API 服务统一由 api-worker/node/server.mjs 提供。
+ * 本文件是早期的第三份 Node 实现,直接读探针库 relaylens.sqlite 且不含建表语句
+ * (该库没有 users/sessions 等表),直接启动会在首次登录时报 no such table。
+ * 保留仅为历史参考,请勿启动或作为部署依据。 */
 /* RelayLens API Server (Aliyun edition) - Node port of api-worker.
  * Same routes; D1 replaced by local relaylens.sqlite (same DB as the probe).
  * Env: RL_DB, RL_PORT, ADMIN_TOKEN, RESEND_API_KEY or SMTP_*, GITHUB_CLIENT_ID/SECRET, FRONTEND_ORIGIN */
