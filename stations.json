@@ -1,0 +1,341 @@
+[
+  {
+    "name": "Xcode",
+    "domains": [
+      "https://xcode.best"
+    ],
+    "recharge_rate": 1,
+    "api_key": "${RELAY_KEY_XCODE}",
+    "notes": "已验证 /api/pricing 公开；起充 0￥；价格页 https://xcode.best/pricing"
+  },
+  {
+    "name": "PackyCode",
+    "domains": [
+      "https://www.packyapi.ai"
+    ],
+    "notes": "已验证"
+  },
+  {
+    "name": "Modelflare",
+    "domains": [
+      "https://modelflare.dev"
+    ],
+    "page_prices": true,
+    "recharge_rate": 6.72,
+    "notes": "已验证，billing v2 直定价；价格页 /pricing/{model} 含自定义组权威价；充值比例=人民币对美元真实汇率(API price=1 不反映真实充值，2026-10-19 中间价6.7208)"
+  },
+  {
+    "name": "Kapibala",
+    "domains": [
+      "https://kapibala.asia"
+    ],
+    "notes": "已验证"
+  },
+  {
+    "name": "ApiNebula",
+    "domains": [
+      "https://apinebula.ai"
+    ],
+    "recharge_rate": 1,
+    "api_key": "${RELAY_KEY_APINEBULA}",
+    "notes": "已验证；起充 20￥；价格页 https://apinebula.ai/zh/pricing"
+  },
+  {
+    "name": "RunApi",
+    "domains": [
+      "https://runapi.host"
+    ],
+    "notes": "已验证"
+  },
+  {
+    "name": "LinksApi",
+    "domains": [
+      "https://linksapi.cn"
+    ],
+    "notes": "已验证"
+  },
+  {
+    "name": "RelayApiApp",
+    "domains": [
+      "https://relayapi.app"
+    ],
+    "notes": "已验证"
+  },
+  {
+    "name": "SssAiApi",
+    "domains": [
+      "https://sssaiapi.com"
+    ],
+    "api_base": "https://api.sssaiapi.com",
+    "mode": "direct",
+    "notes": "SPA站；API在api子域，/api/config/models 直定价(input_price $/M)+channels分组"
+  },
+  {
+    "name": "Cubence",
+    "domains": [
+      "https://cubence.ai"
+    ],
+    "mode": "html_rsc",
+    "notes": "Next.js站；解析 /pricing HTML 内嵌 RSC 的 input_price/output_price"
+  },
+  {
+    "name": "ByteCat",
+    "domains": [
+      "https://bytecatcode.org"
+    ],
+    "notes": "定价接口 requireAuth：已配站长提供的访问令牌(Authorization: Bearer + New-Api-User)；该站前置校验拒 requests TLS 指纹，需 X-Relay-NoSession=1 走 urllib",
+    "headers": {
+      "Authorization": "Bearer 0OXZJ4QwuN/yggosc/NAuBcya2KNK8JY",
+      "New-Api-User": "20361",
+      "X-Relay-NoSession": "1"
+    }
+  },
+  {
+    "name": "UUAPI",
+    "domains": [
+      "https://uuapi.io"
+    ],
+    "mode": "model_plaza",
+    "recharge_rate": 1,
+    "api_key": "${RELAY_KEY_UUAPI}",
+    "notes": "起充 0￥；价格页 https://uuapi.io/model-plaza；Vue SPA；定价接口 /api/v1/model-plaza?timezone=Asia/Shanghai（分组→模型→每token单价，group.rate_multiplier 为分组倍率）；站点明示「充值¥1=$1」，故充值比例=1"
+  },
+  {
+    "name": "Aixoras",
+    "domains": [
+      "https://aixoras.com"
+    ],
+    "recharge_rate": 1,
+    "api_key": "${RELAY_KEY_AIXORAS}",
+    "notes": "起充 5￥；价格页 https://api.aixoras.com/pricing；验证于 2026-10-20：/api/pricing 公开（newapi 倍率格式）；status price=1、usd_exchange_rate=1 → 充值比例=1（¥1=$1）",
+    "headers": {
+      "Authorization": "Bearer 8MoWCVqAJ0sQZ0Gtmftn66B8EnNXqFbu",
+      "New-Api-User": "5899"
+    }
+  },
+  {
+    "name": "MemeCode",
+    "domains": [
+      "https://memecode.de"
+    ],
+    "recharge_rate": 1,
+    "api_key": "${RELAY_KEY_MEMECODE}",
+    "notes": "起充 5￥；价格页 https://memecode.de/pricing；验证于 2026-10-20：/api/pricing 公开；价格在 billing_mode=tiered_expr 的 billing_expr 里（model_ratio=37.5 是占位值）。充值比例=1：官网「标准」视图(¥)与「充值」视图($) 相差 7.3 倍（0.12 vs 0.016438），说明内部$就是人民币，status.usd_exchange_rate=7.3 只是 USD→CNY 显示汇率，不是充值比例"
+  },
+  {
+    "name": "HapiOpen",
+    "domains": [
+      "https://hapiopen.cc"
+    ],
+    "notes": "价格页 https://hapiopen.cc/model-plaza 免登录；接口 GET /api/v1/model-plaza（group.rate_multiplier 组倍率 + models[].pricing 每token单价）；站方明示「官方价格是美元，实际价格是人民币」，故充值比例=1",
+    "mode": "model_plaza",
+    "recharge_rate": 1
+  },
+  {
+    "name": "Codex2Api",
+    "domains": [
+      "https://codex2api.com"
+    ],
+    "notes": "定价接口 GET /api/v1/marketplace/models?timezone=Asia/Shanghai；公开无需鉴权；27 组/147 模型；context_intervals 单价已含分组倍率，解析按 price/rate 反推基准价",
+    "mode": "marketplace_models",
+    "models_path": "/api/v1/marketplace/models"
+  },
+  {
+    "name": "Kuafushe",
+    "domains": [
+      "https://kuafushe.cc"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "Zhima",
+    "domains": [
+      "https://next.zhima.world"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "Zhishu",
+    "domains": [
+      "https://zhishu.dev"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "Jianzhile",
+    "domains": [
+      "https://jianzhile.vip"
+    ],
+    "notes": "公益站；新增2026-10-19"
+  },
+  {
+    "name": "ErgouziLife",
+    "domains": [
+      "https://ergouzi.life"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "Diegeai",
+    "domains": [
+      "https://diegeai.com"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "Haoyongai",
+    "domains": [
+      "https://www.haoyongai.xyz"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "Tokenwork",
+    "domains": [
+      "https://tokenwork.app"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "Nexus",
+    "domains": [
+      "https://nexus.1982video.cn"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "WanmoAPI",
+    "domains": [
+      "https://www.wanmoapi.com"
+    ],
+    "recharge_rate": 1,
+    "api_key": "${RELAY_KEY_WANMOAPI}",
+    "notes": "新增2026-10-19；起充 10￥；价格页 https://www.wanmoapi.com/pricing"
+  },
+  {
+    "name": "Fushengyunsuan",
+    "domains": [
+      "https://fushengyunsuan.com"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "GIOT",
+    "domains": [
+      "https://code.giot.edu.kg"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "SharedChat",
+    "domains": [
+      "https://new.sharedchat.cc"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "AINexahubOne",
+    "domains": [
+      "https://ai.nexahub.one"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "Brivionix",
+    "domains": [
+      "https://brivionix.com"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "Apiwarrior",
+    "domains": [
+      "https://api.apiwarrior.xyz"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "FengAPI",
+    "domains": [
+      "https://api.feng.cx"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "Tokenxia",
+    "domains": [
+      "https://tokenxia.xyz"
+    ],
+    "notes": "新增2026-10-19"
+  },
+  {
+    "name": "fluxionai",
+    "domains": [
+      "https://sidrune.ai"
+    ],
+    "notes": "新域名 https://sidrune.ai；公开接口 /api/v1/model-plaza/public?timezone=Asia/Shanghai；sidrune 型布局 groups/pricing + recharge_multiplier；2026-12-11 实测 30 组/163 模型",
+    "api_key": "${RELAY_KEY_FLUXIONAI}",
+    "mode": "model_plaza",
+    "recharge_rate": 1,
+    "api_base": "https://sidrune.ai",
+    "plaza_path": "/api/v1/model-plaza/public"
+  },
+  {
+    "name": "hahacode",
+    "domains": [
+      "https://hahacode.com"
+    ],
+    "notes": "起充 5￥；价格页 https://hahacode.com/model-plaza?embedded=1",
+    "api_key": "${RELAY_KEY_HAHACODE}",
+    "mode": "model_plaza",
+    "recharge_rate": 1
+  },
+  {
+    "name": "aicost",
+    "domains": [
+      "https://www.aicost.me"
+    ],
+    "notes": "起充 2￥；价格页 https://www.aicost.me/pricing；/api/pricing 与 /api/models 均 401 需登录，API key 不被当作 access token → 需登录后 add --cookie 'session=...'",
+    "api_key": "${RELAY_KEY_AICOST}",
+    "recharge_rate": 1,
+    "headers": {
+      "Authorization": "Bearer yrYcueIHV/axbuk59pGR2NSep20YDTR+",
+      "New-Api-User": "6289"
+    }
+  },
+  {
+    "name": "uptoken",
+    "domains": [
+      "https://uptoken.top"
+    ],
+    "notes": "起充 0￥；价格页 https://uptoken.top/dashboard/models；公开直定价接口 GET /api/public/models（$/M，无分组）",
+    "api_key": "${RELAY_KEY_UPTOKEN}",
+    "recharge_rate": 1,
+    "mode": "public_models"
+  },
+  {
+    "name": "heyroute",
+    "domains": [
+      "https://heyroute.ai"
+    ],
+    "notes": "起充 0￥；充值比例 1¥=4$（recharge_rate=0.25）；价格页 https://heyroute.ai/pricing；用户 jinchaoqiang (id 23827)；需带 session cookie + HeyRoute-User 请求头",
+    "api_key": "${RELAY_KEY_HEYROUTE}",
+    "recharge_rate": 0.25,
+    "cookie": "${RELAY_COOKIE_HEYROUTE}",
+    "headers": {
+      "HeyRoute-User": "23827"
+    },
+    "proxy": "http://127.0.0.1:17888"
+  },
+  {
+    "name": "TokenShop",
+    "domains": [
+      "https://tokenshop.homes"
+    ],
+    "api_base": "https://sub2.tststs.shop",
+    "mode": "tokenshop_market",
+    "api_key": "${RELAY_TOKENSHOP_JWT}",
+    "recharge_rate": 1,
+    "notes": "2026-11-13 用户新增;价格经 sub2.tststs.shop/market 公开目录 SSR 页(带 JWT query),¥ CNY 到手价,充值 1:1;user_id 从 JWT 解码;token 24h 过期需刷新 RELAY_TOKENSHOP_JWT"
+  }
+]
