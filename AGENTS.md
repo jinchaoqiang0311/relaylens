@@ -74,13 +74,14 @@ node test_compare_render.js                        # 逐个跑 17 套件,发布�
 - 缓存命中率只能来自消费日志对账（aicost/aixoras 有，其余站待导出）；
 - aicost 定价接口需登录 session（用 store/manual-imports/ 的导出文件，README-export.md 有脚本）；toonflow 价格页有登录墙；ricktoken 源站 522。
 
-## 未竟事项（按优先级）
+## 未竟事项（按优先级，2026-12-11 校订）
 
-1. 5 家测试账户充值后跑实扣校准（api75/memecode/thinkai + fluxionai/uuapi/chatfire/toonflow/jiuqingyun 无余额）；
-2. WordPress 部署到 aipaihangbang.cn/relay/（DEPLOY.md 已生成在 dist-relay，sitemap 提交）；
-3. thinkai 起充金额、toonflow 充值比例两个 commerce 字段待补；
+1. 在册站充值后跑实扣校准（billing 已进常驻调度，需有余额的 key 才出角标）；
+2. ~~WordPress 部署 aipaihangbang.cn/relay/~~ → 已被阿里云自托管取代（主站/看板/API 全在 47.102.222.19，`publish-only.ps1` 发布）；
+3. ~~thinkai 起充金额、toonflow 充值比例~~ → 两站已于 2026-10-17 下架出册，事项作废；
 4. 汇率 7.1 口径待用户确认（现用常量+生效日期，人工维护）；
-5. 桌面遗留的明文 key txt 文件建议移入回收站并轮换全部 key（聊天中出现过）。
+5. 桌面明文 key 待清理：`中转站点名称：.txt`（密钥样式 18 处）、`阿里云百炼.txt`（7 处）→ 建议移入回收站并轮换相关 key；
+6. RunApi 入册待用户拍板：runapi.host 为标准 new-api 站（直连被阻断，可复用 HeyRoute 隧道 + 站点级 proxy 采集，服务器已验证 /api/pricing 可取）；api.runify.cn 走代理也不可达（疑似下线）。
 
 ## 深度文档
 
