@@ -1,6 +1,6 @@
 /**
  * 探针 A:健康检查 —— 可用率与状态看板的数据源
- * 两个请求:① GET {base}/models ② 最小 chat 请求(max_tokens=1)
+ * 请求:① GET {base}/models ② 最小 chat 请求(max_tokens=1,仅首模型) ③ 全模型探活(对 /models 列表每个模型发 1-token ping,见 ②b)
  * 判定(与 method.html 一致):
  *   up       = 服务响应 2xx 且响应结构完整(真 OpenAI 兼容)
  *   degraded = 服务在线但被鉴权门拦截(401/403 无 key 时能确认的极限)或响应结构不完整
@@ -38,6 +38,47 @@ function classifyError(e: unknown): string {
   if (/ENOTFOUND|EAI_AGAIN|getaddrinfo/i.test(msg)) return "dns_error";
   if (/ECONNREFUSED|ECONNRESET|fetch failed|network/i.test(msg)) return "conn_error";
   return "error";
+}
+
+// ---------- 模型级探活(②b 全模型 ping) ----------
+
+interface ModelPing { model: string; ok: boolean; httpStatus: number | null; complete: boolean; error?: string }
+
+/** 单个模型 1-token ping:与 ② 首模型检查一致的判定口径 */
+async function pingModel(base: string, authHeaders: Record<string, string>, model: string): Promise<ModelPing> {
+  try {
+    const res = await fetchWithTimeout(`${base}/chat/completions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...authHeaders },
+      body: JSON.stringify({ model, messages: [{ role: "user", content: "ping" }], max_tokens: 1, stream: false }),
+    });
+    let complete = false, authGate = false, modelMissing = false;
+    try {
+      const body = (await res.json()) as { choices?: unknown[]; error?: { message?: string; type?: string; code?: string } };
+      complete = Array.isArray(body.choices) && body.choices.length > 0 && !body.error;
+      if (!complete && isAuthGate(res.status, body.error)) authGate = true;
+      if (body.error && /model_not_found|no available channel|invalid model/i.test(`${body.error.code ?? ""} ${body.error.message ?? ""}`)) modelMissing = true;
+    } catch { /* body 解析失败 → 不完整 */ }
+    return { model, ok: (res.ok && !modelMissing) || authGate, httpStatus: res.status, complete, error: modelMissing ? "model_not_found" : undefined };
+  } catch (e) {
+    return { model, ok: false, httpStatus: null, complete: false, error: `[${classifyError(e)}] ${(e as Error).message}` };
+  }
+}
+
+/** 全模型探活(并发上限避免大目录站拖垮整轮);列表为空时返回 [] */
+async function probeAllModels(base: string, authHeaders: Record<string, string>, ids: string[] | undefined, concurrency = 6): Promise<ModelPing[]> {
+  if (!ids || !ids.length) return [];
+  const list = ids; // 收窄,避免闭包内被 TS 重新放宽成 string[] | undefined
+  const out: ModelPing[] = new Array(list.length);
+  let cursor = 0;
+  async function worker() {
+    while (cursor < list.length) {
+      const idx = cursor++;
+      out[idx] = await pingModel(base, authHeaders, list[idx]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, list.length) }, () => worker()));
+  return out;
 }
 
 // ---------- TLS 证书证据(确定性事实,不参与评分) ----------
@@ -144,7 +185,7 @@ export async function runHealth(site: SiteConfig): Promise<HealthResult> {
   const modelsUrl = `${base}/models`;
   // 配置了 key_env 时携带鉴权头(真实中转站需要)
   const apiKey = site.key_env ? process.env[site.key_env] : undefined;
-  const authHeaders = apiKey ? { Authorization: `Bearer ${apiKey}` } : {};
+  const authHeaders: Record<string, string> = apiKey ? { Authorization: `Bearer ${apiKey}` } : {};
 
   // ---- ① models 列表 ----
   const modelsCheck = await (async () => {
@@ -157,7 +198,7 @@ export async function runHealth(site: SiteConfig): Promise<HealthResult> {
       let authGate = false;
       let errObj: { message?: string; type?: string } | undefined;
       try {
-        const body = (await res.json()) as { data?: Array<{ id?: string }> };
+        const body = (await res.json()) as { data?: Array<{ id?: string }>; error?: { message?: string; type?: string; code?: string | number } };
         if (Array.isArray(body.data)) {
           modelCount = body.data.length;
           modelIds = body.data.map(m => m.id).filter((x): x is string => !!x);
@@ -206,6 +247,16 @@ export async function runHealth(site: SiteConfig): Promise<HealthResult> {
     }
   })();
 
+  // ---- ②b 全模型探活(对 /models 列表每个模型发 1-token ping,发现个别模型不可用) ----
+  // 与 ② 首模型检查口径一致;站点级 overall 仍只看服务是否可达,单模型失败不拉垮整站状态。
+  // 目录过大(如 infistar 205 个模型)时逐模型 ping 会超过编排 60s 上限,导致整轮 health 被 kill、零落库;
+  // ②b 仅作单模型排查、不参与 overall/评分,故对超大目录抽样前 60 个即可,保留排查能力又不拖垮整轮。
+  const MAX_PING_MODELS = 60;
+  const pingIds = modelsCheck.modelIds && modelsCheck.modelIds.length > MAX_PING_MODELS
+    ? modelsCheck.modelIds.slice(0, MAX_PING_MODELS)
+    : modelsCheck.modelIds;
+  const perModelChecks = await probeAllModels(base, authHeaders, pingIds);
+
   // ---- 综合判定 ----
   const served = modelsCheck.ok || chatCheck.ok;                       // 服务响应(含鉴权门)
   const fullyCompatible = (modelsCheck.ok && (modelsCheck.modelCount !== null || chatCheck.complete));
@@ -227,6 +278,7 @@ export async function runHealth(site: SiteConfig): Promise<HealthResult> {
     startedAt,
     modelsCheck,
     chatCheck,
+    perModelChecks,
     overall: { ok: served, status },
     tls: tlsInfo,
   };

@@ -88,11 +88,12 @@ sites:
     key_env: "RL_MEMECODE_DE_API_KEY"
     directions: []
     commerce:
+      pay_methods: ["支付宝"]                    # 用户 2026-11-03 补充:支付方式=支付宝
       min_top_up: "¥5"                          # 用户 2026-10-17 表格:5¥(原记录 ¥10 已更正)
       recharge_ratio: "¥1 = 1 美元额度"
       ratio_cny_per_usd: 1
       source: "manual"
-      verified: "2026-10-17"
+      verified: "2026-11-03"                    # 支付方式 2026-11-03 用户补充
     notes: "2026-10-02 入册;价格页 https://memecode.de/pricing;/api/pricing 公开 JSON;2026-10-17 用户裁定保留"
 
   - name: "uuapi"
@@ -101,6 +102,13 @@ sites:
     tags: ["relay", "new-api"]
     parser: "modelplaza"
     key_env: "RL_UUAPI_IO_API_KEY"
+    # 2026-11-04 用户提供会话 JWT:uuapi 是 Sub2API,用户账单接口在
+    # /api/v1/usage/dashboard/stats(不在 /v1/dashboard/billing/usage),且要登录令牌;
+    # total_actual_cost 为美元。详见 shared/types.ts SiteConfig 的 billing_usage_* 说明。
+    billing_usage_path: "/api/v1/usage/dashboard/stats"
+    billing_token_env: "RL_UUAPI_IO_DASHBOARD_TOKEN"
+    billing_usage_field: "data.total_actual_cost"
+    billing_usage_unit: "usd"
     directions: []
     commerce:
       min_top_up: "¥0"
@@ -111,7 +119,7 @@ sites:
     notes: "2026-10-02 入册;价格页 https://uuapi.io/model-plaza;/api/pricing 404,报价未公开;2026-10-17 用户裁定保留"
 
   - name: "fluxionai"
-    base_url: "https://fluxionai.space"
+    base_url: "https://sidrune.ai"
     enabled: true
     tags: ["relay", "new-api"]
     parser: "modelplaza"
@@ -123,7 +131,7 @@ sites:
       ratio_cny_per_usd: 1
       source: "manual"
       verified: "2026-10-17"
-    notes: "2026-10-02 入册;价格页 https://fluxionai.space/model-plaza;/api/pricing 404;⚠ 与演示数据里同名虚构站重名,演示站已改名避让;2026-10-17 用户裁定保留"
+    notes: "2026-10-02 入册;价格页 https://sidrune.ai/model-plaza;公开定价接口 /api/v1/model-plaza/public?timezone=Asia/Shanghai（30 组/163 模型，sidrune 型 groups+pricing）;2026-12-11 用户裁定保留"
 
   - name: "hahacode"
     base_url: "https://hahacode.com"
@@ -171,20 +179,20 @@ sites:
       verified: "2026-10-21"
     notes: "2026-10-17 新入册(用户提供 key);2026-10-21 复核:价格页 https://heyroute.ai/pricing 需登录态(补 HeyRoute-User 头),切 ¥ CNY 后页面明示人民币单价,用户钉死以该 CNY 价为模型价格口径,充值比例(¥10→$40 灵活充值 ¥0.25/$1、周包 ¥0.22-0.24、月卡 ¥0.187-0.20)只作成本参考不参与折算;图片/视频按张/秒计价不进 token 口径"
 
-  - name: "infistar"
-    base_url: "https://infistar.cc"           # 无限星河
+  # ---------- 2026-11-13 用户新增:TokenShop(claude / gpt 两个分组 key) ----------
+  - name: "tokenshop"
+    base_url: "https://vvvvvip.tststs.shop"   # 用户提供的 API 端点(官网 https://tokenshop.homes/)
     enabled: true
     tags: ["relay", "new-api"]
-    parser: "newapi"
-    key_env: "RL_INFISTAR_CC_API_KEY"
-    directions: []
-    commerce:
-      min_top_up: "¥1"
-      recharge_ratio: "¥1 = 1 美元额度"
-      ratio_cny_per_usd: 1
-      source: "manual"
-      verified: "2026-10-17"
-    notes: "2026-10-17 新入册(用户提供 key);站名「无限星河」,slug 用 infistar;价格页 https://infistar.cc/pricing"
+    parser: "newapi"                          # /api/pricing 与 /api/status 实测 403,价格暂未采
+    key_env: "RL_TOKENSHOP_CLAUDE_API_KEY"    # claude 分组 key(可见 10 个 Claude 模型)
+    referral_url: "https://tokenshop.homes/register?aff=2NPAN2WFLQDN"   # 邀请链接(用户 2026-11-16 提供):前端「访问站点」跳此页并标「含推广链接」
+    alt_key_env: "RL_TOKENSHOP_GPT_API_KEY"   # gpt 分组 key(可见 4 个 GPT 模型);探针当前单 key,留作分组扩展
+    directions: ["text"]
+    declared_groups:                          # 来源:两个分组 key 各自 /v1/models 实测可见清单,非站方公示
+        - { name: "claude分组", models: ["claude-opus-4-6", "claude-opus-4-7", "claude-opus-4-8", "claude-opus-5", "claude-sonnet-5", "claude-sonnet-4-6", "claude-opus-5-5", "claude-fable-5-1", "claude-fable-5", "claude-sonnet-5-5"], tier: primary, billing: "unknown" }
+        - { name: "gpt分组", models: ["gpt-5.6-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6.1-sol"], tier: primary, billing: "unknown" }
+    notes: "官网 https://tokenshop.homes/;API 端点 https://vvvvvip.tststs.shop/;/api/pricing 与 /api/status 带 key 仍返回 403(nginx),价格与充值比例均未声明,不给人民币价;两个分组 key 分别可见 10 个 Claude / 4 个 GPT 模型"
 
 # 标准测试模型组合(P2 付费对账时启用)
 models:
@@ -201,7 +209,7 @@ schedules:
   price: "0 */6 * * *"
   # billing 自动对账(2026-10-15 用户授权接通,P2):每轮从有 key 的站轮转 2 站,真实扣费分/厘级;
   # 轮后自动刷新 ops 看板并推企微摘要。删掉本行即停用自动对账(回退 CLI 手动模式)。
-  billing: "30 */12 * * *"
+  billing: "30 12 */2 * *"
   # perf 双窗口(2026-10-10.1 口径):忙时/闲时各一轮,PF 取两桶较差值;有余额的站才产生费用(厘级/天)
   perf_work: "30 10 * * 1-5"
   perf_off:  "30 22 * * *"

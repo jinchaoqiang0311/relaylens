@@ -50,9 +50,9 @@ function latestSummary(site: string, task?: string): { at: string; id: string; s
 }
 
 /**
- * 按 summary 标记找最近批次。对账与指纹批次历史上都挂在 task='billing' 下
- * (persistReconcile / persistFingerprint 复用了 billing 批次号段),
- * 所以必须按 summary 找,不能按 task 找 —— 否则会把「已测过」误报成「无数据」。
+ * 按 summary 标记找最近批次。历史批次里对账(task='reconcile')与指纹(task='fingerprint')
+ * 复用过 billing 批次号段,现已各自独立 task;但仍一律按 summary 标记找,
+ * 不依赖 task 列 —— 这样即便旧数据 task 标错也不会把「已测过」误报成「无数据」。
  */
 function latestByMarker(site: string, marker: string): { at: string; id: string; s: any } | null {
   const row = getDb().prepare(`SELECT id, started_at, summary FROM batches
@@ -93,7 +93,7 @@ function unfundedReason(site: string): string | null {
     }
     return null;
   };
-  const rows = getDb().prepare(`SELECT summary, raw_path FROM batches WHERE site=? AND task IN ('perf','billing','fingerprint')
+  const rows = getDb().prepare(`SELECT summary, raw_path FROM batches WHERE site=? AND task IN ('perf','billing','fingerprint','reconcile')
                                 ORDER BY started_at DESC LIMIT 4`).all(site) as Array<{ summary: string | null; raw_path: string | null }>;
   for (const r of rows) {
     try {
@@ -124,7 +124,7 @@ function bucketCoverage(site: string, w: Weights): BucketCov[] {
   return [
     push("BH", "计费诚实", m.BH.entries, conf.min_reconcile_entries ?? 20),
     push("MA", "模型真实", m.MA.similarity === null ? 0 : 1, conf.min_fingerprint_runs ?? 1),
-    push("ST", "稳定性", m.ST.checks, conf.min_health_checks ?? 12),
+    push("ST", "稳定性", m.ST.checks, conf.min_health_checks ?? 6),
     push("PF", "性能", m.PF.samples, conf.min_ttft_samples ?? 6),
     push("SR", "流式真实", m.SR.samples, 3),
     push("EP", "有效价格", m.EP.models.length, 1),

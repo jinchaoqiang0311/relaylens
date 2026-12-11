@@ -8,10 +8,11 @@ const MODELS_URL = "https://openrouter.ai/api/v1/models";
 const TIMEOUT_MS = 30_000;
 /** 只采集关注的模型(官方锚基准;2026-10-03 换代:对齐 17 个主力模型)。前缀匹配,故含日期/预览后缀变体也能命中 */
 const WATCHED = [
-  "openai/gpt-5.6-sol", "openai/gpt-5.6-terra", "openai/gpt-6-astra", "openai/gpt-6-sol", "openai/gpt-6.1-sol",
-  "anthropic/claude-sonnet-5.5", "anthropic/claude-opus-5.5", "anthropic/claude-fable-5.1", "anthropic/claude-sonnet-5",
-  "google/gemini-3.1-pro", "google/gemini-3.7-flash", "google/gemini-3.5-flash",
-  "x-ai/grok-4.7", "deepseek/deepseek-v4-pro", "deepseek/deepseek-v4.1-flash", "moonshotai/kimi-k3", "z-ai/glm-5.3",
+  "openai/gpt-5.6-sol", "openai/gpt-5.6-terra", "openai/gpt-6-astra", "openai/gpt-6-sol", "openai/gpt-6.1-sol", "openai/gpt-6.1-terra",
+  "anthropic/claude-sonnet-5.5", "anthropic/claude-opus-5.5", "anthropic/claude-fable-5.1", "anthropic/claude-sonnet-5", "anthropic/claude-haiku-5.5",
+  "google/gemini-3.1-pro", "google/gemini-3.7-flash", "google/gemini-3.5-flash", "google/gemini-3.8-flash", "google/gemini-3.6-flash", "google/gemini-4-argon",
+  "x-ai/grok-4.7", "x-ai/grok-4.6", "deepseek/deepseek-v4-pro", "deepseek/deepseek-v4.1-flash", "moonshotai/kimi-k3",
+  "z-ai/glm-5.3", "z-ai/glm-5.3-flash", "z-ai/glm-5.3-flashx",
 ];
 
 interface ORModel {

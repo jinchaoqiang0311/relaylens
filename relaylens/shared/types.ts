@@ -14,11 +14,23 @@ export interface SiteConfig {
   parser?: string;
   /** API key 环境变量名(读取 config/secrets/sites.env);健康检查将携带鉴权头 */
   key_env?: string;
+  /** billing 对账用的用量端点覆盖(从站点 origin 起算,如 /api/v1/usage/dashboard/stats);
+   *  不设则用默认 `${base}/dashboard/billing/usage`。用于 Sub2API 等非标准部署(new-api 变体)。 */
+  billing_usage_path?: string;
+  /** 该用量端点使用的凭证环境变量名(用户会话 JWT);不设则沿用 key_env 的 API key */
+  billing_token_env?: string;
+  /** 累计费用字段的 dot-path,默认 total_usage(美分);如 data.total_actual_cost */
+  billing_usage_field?: string;
+  /** 该字段单位:cents(默认) | usd(如 uuapi 的 total_actual_cost 为美元) */
+  billing_usage_unit?: "cents" | "usd";
   /** 站方声明的主攻方向(声明-检测-验证体系:未声明方向标「未承诺,未检测」) */
   directions?: string[];
   /** 站方声明的分组(primary=主力进主榜;special=特价进特价榜小样本侦察) */
   declared_groups?: Array<{ name: string; models: string[]; tier: "primary" | "special"; billing: "ratio" | "tiered" | "unknown" }>;
   contact_email?: string;
+  /** 推广跳转链接(带 aff 参数的注册页)。设置后前端「访问站点」优先用它,
+   *  且必须显示「含推广链接」标识 —— 推广关系不改变实测指标与排序。 */
+  referral_url?: string;
 }
 
 export interface ProbeConfig {
@@ -71,8 +83,10 @@ export interface HealthResult {
   startedAt: string;
   /** /v1/models 列表请求 */
   modelsCheck: { ok: boolean; httpStatus: number | null; latencyMs: number | null; modelCount: number | null; error?: string };
-  /** 最小 chat 请求(max_tokens=1) */
+  /** 最小 chat 请求(max_tokens=1),仅测列表首模型;供 overall 状态与 degraded 判定 */
   chatCheck: { ok: boolean; httpStatus: number | null; ttftMs: number | null; complete: boolean; error?: string };
+  /** 全模型探活:对 /models 列表内每个模型发 1-token ping,用于发现"站点 up 但个别模型不可用" */
+  perModelChecks?: Array<{ model: string; ok: boolean; httpStatus: number | null; complete: boolean; error?: string }>;
   /** 综合判定:HTTP 2xx 且响应完整 */
   overall: { ok: boolean; status: "up" | "degraded" | "down" };
   /** 证书证据:http 站点或握手被跳过时为 { skipped, reason } */
@@ -192,6 +206,9 @@ export interface DistRankingSite {
   name: string;
   status: "g" | "y" | "r";
   avail7d: number | null;   // % · P1 由 health 探针滚动计算
+  /** 全模型探活:可调用模型数 / /models 列表模型总数(health ②b) */
+  modelsAvailable?: number | null;
+  modelsTotal?: number | null;
   lastCheckAt: string;
   batches: number;          // 完整批次数(置信度 = min(1, batches/12))
   score: number | null;     // P1 未满 12 批次时为 null(展示"数据不足")

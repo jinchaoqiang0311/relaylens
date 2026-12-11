@@ -69,11 +69,22 @@ async function fetchJson(url: string, apiKey: string, init: RequestInit = {}): P
   }
 }
 
-/** 读取账号累计用量(美分);不可用返回 null */
-async function readUsageCents(base: string, apiKey: string): Promise<number | null> {
+/** 读取账号累计用量(美分);不可用返回 null。
+ *  支持每站覆盖端点/凭证/字段(见 SiteConfig.billing_usage_*):Sub2API 等 new-api 变体的
+ *  用户账单接口不在 /v1/dashboard/billing/usage,且要用户会话 JWT 而非 API key。 */
+async function readUsageCents(site: SiteConfig, base: string, apiKey: string): Promise<number | null> {
+  const override = !!site.billing_usage_path;
+  const url = override
+    ? new URL(site.billing_usage_path!, new URL(base).origin).toString()
+    : `${base}/dashboard/billing/usage`;
+  const token = site.billing_token_env ? (process.env[site.billing_token_env] || apiKey) : apiKey;
   try {
-    const { status, body } = await fetchJson(`${base}/dashboard/billing/usage`, apiKey);
-    if (status === 200 && typeof body?.total_usage === "number") return body.total_usage;
+    const { status, body } = await fetchJson(url, token);
+    if (status !== 200) return null;
+    const path = site.billing_usage_field || "total_usage";
+    const v = path.split(".").reduce((o: any, k) => (o == null ? o : o[k]), body);
+    if (typeof v !== "number") return null;
+    return site.billing_usage_unit === "usd" ? Math.round(v * 100 * 100) / 100 : v;
   } catch { /* ignore */ }
   return null;
 }
@@ -188,7 +199,7 @@ export async function runBilling(site: SiteConfig, cfg: ProbeConfig, opts: { rou
   const priceMap = publishedPrices(site.name);
   if (priceMap.size === 0) { empty.errors.push("无价格快照,先跑 price 任务"); return empty; }
 
-  const before = await readUsageCents(base, apiKey);
+  const before = await readUsageCents(site, base, apiKey);
   if (before === null) errors.push("用量端点不可用,无法对账");
 
   const models = await availableModels(base, apiKey);
@@ -212,7 +223,7 @@ export async function runBilling(site: SiteConfig, cfg: ProbeConfig, opts: { rou
     await new Promise(res => setTimeout(res, 1200));
   }
 
-  const after = await readUsageCents(base, apiKey);
+  const after = await readUsageCents(site, base, apiKey);
   const actual = (before !== null && after !== null) ? after - before : null;
   const expected = expectedCents(rounds.filter(r => r.ok), priceMap);
   const deviation = (actual !== null && expected !== null && expected > 0)

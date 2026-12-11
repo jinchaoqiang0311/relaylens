@@ -56,6 +56,49 @@ export function loadEntries(file: string): LogEntry[] {
   return Array.isArray(data) ? data.filter((x: LogEntry) => x.type === 2 && x.quota) : [];
 }
 
+/** Sub2API(new-api 变体)逐笔对账:条目为 input_tokens/output_tokens/total_cost/actual_cost/rate_multiplier,
+ *  无 new-api 的 type/quota/other 系数。用「实扣 = 标价 × 倍率」做自洽校验(与 new-api 用站点自报系数同精神)。 */
+function reconcileSub2API(site: string, src: string, items: any[], opts: { thresholdPct?: number }): ReconcileResult {
+  const notes: string[] = [];
+  const result: ReconcileResult = {
+    site, batchId: nextBatchId(), ranAt: new Date().toISOString(), source: src,
+    total: 0, matched: 0, mismatched: 0, unverifiable: 0, maxAbsDiffPct: 0,
+    totalActualQuota: 0, totalExpectedQuota: 0, rows: [], notes,
+  };
+  const thr = opts.thresholdPct ?? 1;
+  const toMs = (v: any): number => {
+    if (typeof v === "number") return v < 1e12 ? v * 1000 : v;
+    const m = Date.parse(String(v ?? "").replace(/(\.\d{3})\d+/, "$1"));
+    return Number.isFinite(m) ? m : 0;
+  };
+  for (const it of items) {
+    const actual = Number(it.actual_cost);
+    const list = Number(it.total_cost);
+    const mult = Number(it.rate_multiplier);
+    // 免费/订阅覆盖/异常值无可比对,计入不可验证
+    if (!Number.isFinite(actual) || !Number.isFinite(list) || !Number.isFinite(mult) || actual <= 0 || list <= 0) {
+      result.unverifiable++; continue;
+    }
+    const expected = list * mult;                 // 期望实扣 = 标价 × 倍率
+    const diffPct = Math.round(((expected - actual) / actual) * 10000) / 100;
+    const withinTol = Math.abs(expected - actual) <= Math.max(1e-9, actual * (thr / 100));
+    if (withinTol) result.matched++; else result.mismatched++;
+    result.maxAbsDiffPct = Math.max(result.maxAbsDiffPct, Math.abs(diffPct));
+    result.totalActualQuota += actual * 500000;
+    result.totalExpectedQuota += expected * 500000;
+    result.rows.push({
+      model: String(it.model ?? "?"), at: new Date(toMs(it.created_at)).toISOString(),
+      inTok: (Number(it.input_tokens) || 0) + (Number(it.cache_read_tokens) || 0),
+      cacheTok: Number(it.cache_read_tokens) || 0, outTok: Number(it.output_tokens) || 0,
+      actualQuota: Math.round(actual * 500000 * 100) / 100,
+      expectedQuota: Math.round(expected * 500000 * 100) / 100,
+      diffPct, mode: "sub2api", groupRatio: mult,
+    });
+  }
+  result.total = items.length;
+  return result;
+}
+
 export function reconcile(site: string, opts: { file?: string; thresholdPct?: number } = {}): ReconcileResult {
   const src = opts.file ?? latestLogImport(site)?.file;
   const notes: string[] = [];
@@ -65,6 +108,20 @@ export function reconcile(site: string, opts: { file?: string; thresholdPct?: nu
     totalActualQuota: 0, totalExpectedQuota: 0, rows: [], notes,
   };
   if (!src) { notes.push(`无日志导入文件 —— 在已登录浏览器 Console 导出后放入 ${IMPORT_DIR}/${site}-logs-*.json`); return result; }
+
+  // Sub2API 分支:读原始条目,检测到 input_tokens/output_tokens + actual_cost/total_cost 即走专用对账
+  const rawArr = (() => {
+    try {
+      const raw = JSON.parse(fs.readFileSync(src, "utf8"));
+      const arr = raw?.data?.items ?? raw?.data ?? raw;
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  })();
+  const f0 = rawArr[0];
+  if (rawArr.length && f0 && (typeof f0.actual_cost === "number" || typeof f0.total_cost === "number")
+      && (f0.input_tokens !== undefined || f0.output_tokens !== undefined)) {
+    return reconcileSub2API(site, src, rawArr, opts);
+  }
 
   const entries = loadEntries(src);
   result.total = entries.length;
@@ -107,15 +164,15 @@ export function reconcile(site: string, opts: { file?: string; thresholdPct?: nu
   return result;
 }
 
-/** 落库(作为 billing 类批次,raw 存完整结果) */
+/** 落库(raw 存完整结果;task 用独立 'reconcile',不再复用 billing 号段) */
 export function persistReconcile(res: ReconcileResult): void {
-  const batch: Batch = {
-    batchId: res.batchId, site: res.site, task: "billing", startedAt: res.ranAt,
+  const batch = {
+    batchId: res.batchId, site: res.site, task: "reconcile" as const, startedAt: res.ranAt,
     ok: res.mismatched === 0, result: res,
   };
-  const rawPath = saveRaw(batch);
+  const rawPath = saveRaw(batch as any);
   getDb().prepare(`INSERT INTO batches(id, site, task, started_at, ok, raw_path, summary) VALUES(?,?,?,?,?,?,?)`)
-    .run(res.batchId, res.site, "billing", res.ranAt, res.mismatched === 0 ? 1 : 0, rawPath,
+    .run(res.batchId, res.site, "reconcile", res.ranAt, res.mismatched === 0 ? 1 : 0, rawPath,
       JSON.stringify({ reconcile: true, total: res.total, matched: res.matched, mismatched: res.mismatched, unverifiable: res.unverifiable, maxAbsDiffPct: res.maxAbsDiffPct, source: res.source }));
   if (res.mismatched > 0) {
     logEvent(res.site, "billing_mismatch", { batchId: res.batchId, mismatched: res.mismatched, total: res.total });

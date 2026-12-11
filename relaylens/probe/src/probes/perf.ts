@@ -10,6 +10,7 @@
 import type { SiteConfig } from "../../../shared/types.js";
 import { getDb, nextBatchId, saveRaw, logEvent } from "../store.js";
 import { modelCategory } from "../parsers/models.js";
+import { cjkText } from "./tokenprobe.js";
 
 const UA = "RelayLens-Probe/0.1";
 const PERF_PROMPT = "只回复两个字:收到";
@@ -98,6 +99,8 @@ export interface PerfResult {
   bufferedRate: number | null;
   /** 流式真伪专项(一次长输出请求)的结论,是 bufferedRate 之外更可靠的判定 */
   streamCheck: StreamCheckResult | null;
+  /** 缓存命中率(同 prompt 重复请求,cached_tokens 占 prompt_tokens 的中位比例) */
+  cacheHit?: CacheHitResult | null;
   iters: number; timeoutMs: number; notes: string[];
 }
 
@@ -118,6 +121,30 @@ export interface StreamCheckResult {
   bufferedPct: number | null;
   verdict: "stream" | "buffered" | "mixed" | "unknown";
   lastError: string | null;
+}
+
+/**
+ * 缓存命中探针(2026-11-02,方案 A):测「同 prompt 重复请求时,prompt_tokens 里被标记为 cached 的占比」。
+ * 方法:用固定长中文文本(≥触发缓存的 token 量)连发 N 次,每次解析 usage.prompt_tokens_details.cached_tokens。
+ *   第 1 轮是冷请求(缓存尚未建立),自第 2 轮起若站点/上游支持 prompt 缓存,cached 会跳升到接近 prompt_tokens;
+ *   命中率 = 第 2~N 轮 median(cached_i / prompt_i)。
+ * 诚实边界:若响应体根本不含 cached_tokens 字段(站点/上游不支持或未启用 prompt 缓存)→ rate=null(前端显示「未测」,不臆测 0%);
+ *   若每轮都返回恒定小值(部分站把 system 脚手架当 cached 计价),那不是跨请求命中,rate 也会如实偏低,不强行抹平。
+ */
+const CACHE_HIT_TRIALS = 6;   // 2026-11-03 由 4 提到 6:站点存在多路渠道时(注入/直连),少轮次中位数会在 0/78% 间跳
+const CACHE_HIT_CHARS = 1000;
+const CACHE_HIT_TIMEOUT_MS = 60_000;
+const CACHE_HIT_SALT = 17; // 固定 salt → 固定文本 → 重复请求可命中同一份缓存
+
+export interface CacheHitResult {
+  /** 第2~N轮 median(cached/prompt),0~1;不支持缓存或全冷时为 null */
+  rate: number | null;
+  /** 响应是否含 cached_tokens 且至少一轮 >0(真有缓存语义) */
+  supported: boolean;
+  trials: number;
+  promptTokens: number[];
+  cachedTokens: number[];
+  note: string;
 }
 
 function classify(e: unknown): string {
@@ -292,6 +319,65 @@ function median(xs: number[]): number | null {
   return s[Math.floor(s.length / 2)];
 }
 
+/** 单次缓存命中探测:固定长文本重复提问,看响应里被标记为 cached 的 prompt token 数 */
+async function cacheHitOnce(base: string, key: string, model: string): Promise<{ prompt: number; cached: number; hasDetail: boolean } | null> {
+  const text = cjkText(CACHE_HIT_CHARS, CACHE_HIT_SALT);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), CACHE_HIT_TIMEOUT_MS);
+  try {
+    const res = await fetch(`${base}/chat/completions`, {
+      method: "POST", signal: ctrl.signal,
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}`, "User-Agent": UA },
+      body: JSON.stringify({
+        model,
+        messages: [{ role: "user", content: `请仅回复"收到"二字。资料：${text}` }],
+        max_tokens: 8, stream: false,
+        stream_options: { include_usage: true },
+      }),
+    });
+    const body: any = await res.json().catch(() => ({}));
+    const u = body?.usage ?? {};
+    const prompt = typeof u.prompt_tokens === "number" ? u.prompt_tokens : 0;
+    const detail = u.prompt_tokens_details;
+    const cached = typeof detail?.cached_tokens === "number" ? detail.cached_tokens
+      : (typeof u.cached_tokens === "number" ? u.cached_tokens : 0);
+    const hasDetail = !!(detail && typeof detail.cached_tokens === "number");
+    return { prompt, cached, hasDetail };
+  } catch { return null; }
+  finally { clearTimeout(timer); }
+}
+
+/** 缓存命中率 = 第2~N轮 median(cached_i / prompt_i)。冷首轮剔除,只看"命中后"状态 */
+export async function cacheHitProbe(base: string, key: string, model: string): Promise<CacheHitResult> {
+  const out: CacheHitResult = { rate: null, supported: false, trials: CACHE_HIT_TRIALS, promptTokens: [], cachedTokens: [], note: "" };
+  for (let i = 0; i < CACHE_HIT_TRIALS; i++) {
+    const r = await cacheHitOnce(base, key, model);
+    if (r) {
+      out.promptTokens.push(r.prompt); out.cachedTokens.push(r.cached);
+      if (r.hasDetail && r.cached > 0) out.supported = true;
+    } else { out.promptTokens.push(0); out.cachedTokens.push(0); }
+    if (i < CACHE_HIT_TRIALS - 1) await new Promise(r => setTimeout(r, 1200));
+  }
+  /* 口径(2026-11-03 修正):从「中位数」改为「token 加权」sum(cached)/sum(prompt)。
+     起因:aixoras 的 gpt-5.6-sol 有注入渠道(5394 tok,缓存热)与直连渠道(1014 tok,缓存冷)两路,
+     请求随机路由 → 4 轮中位会在 0% / 78% 之间跳,单值不可信。加权口径对渠道顺序不敏感,
+     且天然按各渠道实际 token 占比加权(小渠道不会以一票否决中位)。
+     同时检测多渠道(第2~N轮 prompt_tokens 去重 >1)并在 note 里如实披露,不把两路混成一个"站方能力"。 */
+  let sumC = 0, sumP = 0;
+  const promptSet = new Set<number>();
+  for (let i = 1; i < out.promptTokens.length; i++) {
+    const p = out.promptTokens[i];
+    if (p > 0) { sumP += p; sumC += out.cachedTokens[i]; promptSet.add(p); }
+  }
+  if (sumP <= 0) { out.note = "缓存命中探测无可用轮次"; return out; }
+  if (!out.supported) { out.note = "响应未返回 cached_tokens(站点/上游未启用 prompt 缓存)"; return out; }
+  out.rate = sumC / sumP;
+  const multi = promptSet.size > 1;
+  out.note = `同 prompt 重复请求命中率 ${Math.round(out.rate! * 1000) / 10}%(第2~${out.promptTokens.length}轮,token 加权)`
+    + (multi ? ` · 检测到 ${promptSet.size} 路渠道(prompt 长度不同),命中率因路由而异,此值为各渠道按 token 占比加权` : "");
+  return out;
+}
+
 export async function runPerf(
   site: SiteConfig, model: string,
   opts: { iters?: number; timeoutMs?: number; category?: "normal" | "reasoning" } = {}
@@ -341,6 +427,11 @@ export async function runPerf(
     return result;
   }
   result.streamCheck = await streamCheck(base, key, model);
+  // 缓存命中:同 prompt 重复请求,cached_tokens 占 prompt_tokens 的比例(仅主模型批次测;推理档加测跳过)
+  if (category !== "reasoning") {
+    result.cacheHit = await cacheHitProbe(base, key, model);
+    if (result.cacheHit?.note) notes.push(result.cacheHit.note);
+  }
   const sc = result.streamCheck;
   if (sc.verdict === "stream") notes.push(`流式真伪专项(${sc.trials} 次):全部真流式`);
   else if (sc.verdict === "buffered") notes.push(`流式真伪专项(${sc.trials} 次):全部伪流式(整段缓冲后一次性下发)`);
@@ -363,7 +454,7 @@ export function persistPerf(res: PerfResult): void {
   const d = getDb();
   d.prepare(`INSERT INTO batches(id, site, task, started_at, ok, raw_path, summary) VALUES(?,?,?,?,?,?,?)`)
     .run(res.batchId, res.site, task, res.startedAt, batch.ok ? 1 : 0, rawPath,
-      JSON.stringify({ perf: true, category: res.category ?? "normal", model: res.model, medianTtftMs: res.medianTtftMs, successRate: res.successRate, timeoutRate: res.timeoutRate, medianThroughput: res.medianThroughput, bufferedRate: res.bufferedRate, streamVerdict: res.streamCheck?.verdict ?? null, streamCheck: res.streamCheck, iters: res.iters }));
+      JSON.stringify({ perf: true, category: res.category ?? "normal", model: res.model, medianTtftMs: res.medianTtftMs, successRate: res.successRate, timeoutRate: res.timeoutRate, medianThroughput: res.medianThroughput, bufferedRate: res.bufferedRate, streamVerdict: res.streamCheck?.verdict ?? null, streamCheck: res.streamCheck, cacheHit: res.cacheHit ?? null, iters: res.iters }));
   const ins = d.prepare(`INSERT OR REPLACE INTO rounds(batch_id, seq, model, in_tok, cached_tok, out_tok, should_cost, actual_cost, ttft_ms) VALUES(?,?,?,?,?,?,?,?,?)`);
   for (const s of res.samples) ins.run(res.batchId, s.seq, res.model, s.inTok, null, s.outTok, null, null, s.ttftMs);
   if ((res.timeoutRate ?? 0) > 20) logEvent(res.site, "high_timeout_rate", { batchId: res.batchId, timeoutRate: res.timeoutRate, model: res.model });

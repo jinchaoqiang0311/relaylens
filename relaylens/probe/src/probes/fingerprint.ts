@@ -237,10 +237,10 @@ export async function runFingerprint(
 }
 
 export function persistFingerprint(res: FpResult): void {
-  const batch = { batchId: res.batchId, site: res.site, task: "billing" as const, startedAt: res.ranAt, ok: res.similarity !== null, result: res };
+  const batch = { batchId: res.batchId, site: res.site, task: "fingerprint" as const, startedAt: res.ranAt, ok: res.similarity !== null, result: res };
   const rawPath = saveRaw(batch as any);
   getDb().prepare(`INSERT INTO batches(id, site, task, started_at, ok, raw_path, summary) VALUES(?,?,?,?,?,?,?)`)
-    .run(res.batchId, res.site, "billing", res.ranAt, res.similarity !== null ? 1 : 0, rawPath,
+    .run(res.batchId, res.site, "fingerprint", res.ranAt, res.similarity !== null ? 1 : 0, rawPath,
       JSON.stringify({ fingerprint: true, model: res.model, baseline: res.baseline, similarity: res.similarity, verdict: res.verdict, validProbes: res.validProbes, bankVersion: res.bankVersion }));
   if (res.verdict === "fail") logEvent(res.site, "fingerprint_fail", { batchId: res.batchId, model: res.model, similarity: res.similarity, baseline: res.baseline });
   else if (res.verdict === "suspect") logEvent(res.site, "fingerprint_suspect", { batchId: res.batchId, model: res.model, similarity: res.similarity });

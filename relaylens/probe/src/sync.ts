@@ -66,6 +66,9 @@ export interface FrontendSite {
   /** billing = 做过账单级逐笔对账(前端可标「实测」);passive = 只有免成本监测(只能标「监测中」) */
   level: "billing" | "passive";
   status: "g" | "y" | "r";
+  /** 全模型探活:可调用模型数 / /models 列表模型总数(health ②b;null=尚未跑过新版健康探针) */
+  modelsAvailable?: number | null;
+  modelsTotal?: number | null;
   score: Record<string, number | null>;   // 六桶场景分 + 覆盖率/置信度
   coverage: Record<string, number>;
   confidence: Record<string, number>;
@@ -75,6 +78,10 @@ export interface FrontendSite {
   tier: Record<string, "L2" | "L1">;
   /** 观察榜信号卡的样本进度:每项 n=真实累计样本,need=weights.json 官方阈值(前端只渲染) */
   signal: Array<{ key: string; label: string; n: number; need: number; ok: boolean }>;
+  /** 每场景评分的分项构成:signalKey → {value=归一化分(null=未测), weightUsed=该场景权重}。
+   *  评分弹卡(2026-11-03)用:向用户摊开"这个分怎么来的"——未测项如实标出并注明权重重归一化,
+   *  公式本体只在 method.html 维护一份,页面不重写第二份(score.ts 注释里有 ranking.html 脱节教训) */
+  scoreComponents?: Record<string, Record<string, { value: number | null; weightUsed: number }>>;
   dev: number | null; avail: number | null; ttft: number | null;
   /** 首字延迟原始毫秒数:48ms 这种值用秒显示会变成"0 秒",页面必须拿毫秒自己排版 */
   ttftMs?: number | null;
@@ -130,6 +137,9 @@ export interface FrontendSite {
   commerce?: CommerceInfo | null;
   /** 测速直达:浏览器探测用的 origin + 我们探针的最近一次流式实测(档案,非实时) */
   probe?: ProbePayload | null;
+  /** 推广跳转(带 aff 的注册页):有值时前端「访问站点」用它并标「含推广链接」,
+   *  不影响任何实测指标与排序(promo.yaml 的中立性规则同样适用) */
+  referral?: string | null;
   /** 行内富信息:近 72 小时(6h/格)可用率走势、流式探针详情、指纹详情、健康检查次数 */
   slaSeries?: Array<{ h: string; pct: number | null; n: number }>;
   perf?: { successRate: number | null; timeoutRate: number | null; bufferedRate: number | null; streamVerdict: string | null; streamCheck: any | null; iters: number | null; model: string | null; at: string | null };
@@ -272,21 +282,27 @@ function priceSnapshot(site: string): { models: any[]; currency: string | null; 
   } catch { return { models: [], currency: null, at: null }; }
 }
 
-/** 最近一次健康检查的原始探针值:探活 RTT 与 /models 可见模型数(参照系行只有这两项性能数据是真的) */
-function healthLatest(site: string): { latencyMs: number | null; httpStatus: number | null; modelCount: number | null; at: string | null } {
+/** 最近一次健康检查的原始探针值:探活 RTT、/models 可见模型数、以及全模型探活命中数(perModelChecks) */
+function healthLatest(site: string): { latencyMs: number | null; httpStatus: number | null; modelCount: number | null; modelsAvailable: number | null; modelsTotal: number | null; at: string | null } {
   const row = getDb().prepare(`SELECT started_at, summary FROM batches WHERE site=? AND task='health' ORDER BY started_at DESC LIMIT 1`)
     .get(site) as { started_at: string; summary: string | null } | undefined;
-  if (!row?.summary) return { latencyMs: null, httpStatus: null, modelCount: null, at: null };
+  if (!row?.summary) return { latencyMs: null, httpStatus: null, modelCount: null, modelsAvailable: null, modelsTotal: null, at: null };
   try {
     const j = JSON.parse(row.summary) as any;
     const mc = j.modelsCheck ?? j.check ?? {};
+    const pm = Array.isArray(j.perModelChecks) ? j.perModelChecks : null;
+    // 全模型探活(health ②b):对每个 /models 列表模型发 1-token ping。ok=true 即该模型可调用。
+    const modelsTotal = pm ? pm.length : (typeof mc.modelCount === "number" ? mc.modelCount : null);
+    const modelsAvailable = pm ? pm.filter((p: any) => p && p.ok === true).length : null;
     return {
       latencyMs: typeof mc.latencyMs === "number" ? mc.latencyMs : null,
       httpStatus: typeof mc.httpStatus === "number" ? mc.httpStatus : null,
       modelCount: typeof mc.modelCount === "number" ? mc.modelCount : null,
+      modelsAvailable,
+      modelsTotal,
       at: row.started_at,
     };
-  } catch { return { latencyMs: null, httpStatus: null, modelCount: null, at: null }; }
+  } catch { return { latencyMs: null, httpStatus: null, modelCount: null, modelsAvailable: null, modelsTotal: null, at: null }; }
 }
 
 /** 最近一次健康检查随行采集的 TLS 证书证据(老批次没有这个字段 → null,页面显示未采集) */
@@ -325,13 +341,16 @@ function buildRealSite(site: string, opts: { inject?: number | null }): Frontend
   const confidence: Record<string, number> = {};
   const lowConfidence: Record<string, boolean> = {};
   const tier: Record<string, "L2" | "L1"> = {};
+  const scoreComponents: Record<string, Record<string, { value: number | null; weightUsed: number }>> = {};
   for (const scene of allScenes()) {
     const r = computeSceneScore(m, scene);
     score[scene] = r.score; coverage[scene] = r.coverage; confidence[scene] = r.confidence; lowConfidence[scene] = r.lowConfidence;
     tier[scene] = tierOf(r);
+    scoreComponents[scene] = r.components;   // 评分弹卡:分项得分×权重(data 不足时 value=null 如实保留)
   }
   // 指标
   const h = siteHealth(site);
+  const hl = healthLatest(site);   // 全模型探活:可调用模型数 / 列表模型总数
   const rec = latestSummary(site, "%reconcile%");
   const fp = latestSummary(site, "%fingerprint%");
   const perf = latestSummary(site, "%\"perf\"%");
@@ -383,19 +402,26 @@ function buildRealSite(site: string, opts: { inject?: number | null }): Frontend
     name: site, real: true, dataLayer: "p2", status,
     /** billing = 做过账单级逐笔对账(可称"实测");passive = 只有免成本的健康与价格监测(只能称"监测中") */
     level: (latestSummary(site, "%reconcile%") ? "billing" : "passive") as "billing" | "passive",
-    score, coverage, confidence, lowConfidence, tier, signal: sampleProgress(m),
+    score, scoreComponents, coverage, confidence, lowConfidence, tier, signal: sampleProgress(m),
     dev: m.BH.match,
     avail: h.avail7d, ttft: m.PF.ttftMs !== null ? Math.round(m.PF.ttftMs / 100) / 10 : null,
+    /** 全模型探活:可调用模型数 / 列表模型总数(health ②b;null=该站尚未跑过新版健康探针) */
+    modelsAvailable: hl.modelsAvailable,
+    modelsTotal: hl.modelsTotal,
     ttftMs: m.PF.ttftMs,
     ttftWorkMs: m.PF.workMs ?? null, ttftOffMs: m.PF.offMs ?? null,
     ttftPartialBucket: m.PF.partialBucket ?? null,
     ttftReasoningMs, ttftReasoningModel,
-    cache: null,                                     // 缓存命中率来自对账日志另算,暂 null
+    cache: (() => {
+      // perf 已是解析后的 summary 对象(latestSummary 把 JSON 展开返回),cacheHit 直接是其字段;老批次无该字段则为 null
+      if (!perf || !perf.cacheHit || typeof perf.cacheHit.rate !== "number") return null;
+      return Math.round(perf.cacheHit.rate * 1000) / 10;
+    })(),                                     // 缓存命中率:同 prompt 重复请求时 cached_tokens 占 prompt_tokens 的中位(perf 探针测量)
     inject: opts.inject ?? null,
     injectSplit: m.injectSplit ?? null,
     timeout: m.ST.timeoutPct, stream: m.SR.bufferedRate,
     tls: latestTls(site),                            // 证书证据:只展示不评分(见 types.ts 的 TlsInfo 注释)
-    tlsVerdict: judgeTls(latestTls(site)),
+    tlsVerdict: judgeTls(latestTls(site) ?? undefined),
     context: latestContext(site),
     contextVerdict: judgeContextLabel(latestContext(site)),
     fp: fp ? (fp.verdict === "pass" ? "pass" : fp.verdict === "suspect" ? "suspect" : "fail") : "pending",
@@ -569,8 +595,10 @@ export interface CompareRow {
   baseIn?: number | null; baseOut?: number | null; baseCr?: number | null; grpRatio?: number | null;
   /** 低于主口径的特价组(门槛透明展示用);inP/effIn 同为该组「官方价×该组倍率(×充值比例)」 */
   special?: { group: string; ratio: number; inP: number; outP: number; effIn?: number | null } | null;
-  /** 同模型全部在售渠道价(站方定价页口径,页面价=官方价×该组倍率;head=本行主渠道,calibHead=该行是否实测校准过) */
-  channels?: Array<{ group: string; grpRatio: number; inP: number; outP: number; cacheP: number | null; head: boolean }> | null;
+  /** 同模型全部在售渠道价(站方定价页口径,页面价=官方价×该组倍率;head=本行主渠道,calibHead=该行是否实测校准过)
+   *  2026-11-04 起全组并列展示:head 只用于排序,不再当作唯一主价呈现;
+   *  effIn/effOut = 该组折算后的人民币到手价(未声明充值比例时为 null,前端须改标额度价而非 ¥)。 */
+  channels?: Array<{ group: string; grpRatio: number; inP: number; outP: number; cacheP: number | null; head: boolean; effIn?: number | null; effOut?: number | null }> | null;
   /** 实扣验证:measured=已用真金白银账单核对 / page=仅页面价未实测;calibStatus 表实测是否与标价公式相符 */
   calib?: "measured" | "page" | null;
   calibStatus?: "match" | "mismatch" | null;   // measured 时:实扣≈标价公式 / 实扣≠标价(站方做手脚信号)
@@ -758,13 +786,18 @@ export function buildCompare(sites: string[], injectOf: (site: string) => number
       }
       /* 渠道全览:同模型该站所有声明组的页面价(主渠道行用校准后价格,与主行一致) */
       const channels = Array.isArray(m.groups) && m.groups.length
-        ? m.groups.map(g => ({
-            group: g.group, grpRatio: g.ratio,
-            inP: g.group === finalGroup ? r2(quotaIn) : r2(g.input),
-            outP: g.group === finalGroup ? r2(quotaOut) : r2(g.output),
-            cacheP: g.group === finalGroup ? (quotaCr == null ? null : r2(quotaCr)) : (g.cacheRead == null ? null : r2(g.cacheRead)),
-            head: g.group === finalGroup,
-          })).sort((a, b) => (b.head ? 1 : 0) - (a.head ? 1 : 0) || a.inP - b.inP)
+        ? m.groups.map(g => {
+            const cin = g.group === finalGroup ? r2(quotaIn) : r2(g.input);
+            const cout = g.group === finalGroup ? r2(quotaOut) : r2(g.output);
+            const ccr = g.group === finalGroup ? (quotaCr == null ? null : r2(quotaCr)) : (g.cacheRead == null ? null : r2(g.cacheRead));
+            return {
+              group: g.group, grpRatio: g.ratio,
+              inP: cin, outP: cout, cacheP: ccr,
+              head: g.group === finalGroup,
+              effIn: rc === "CNY" ? r2(cin) : (rc === "USD" && rn != null) ? r2(cin * rn) : null,
+              effOut: rc === "CNY" ? r2(cout) : (rc === "USD" && rn != null) ? r2(cout * rn) : null,
+            };
+          }).sort((a, b) => (b.head ? 1 : 0) - (a.head ? 1 : 0) || a.inP - b.inP)
         : null;
       tab.rows.push({
         site, group: finalGroup, groupKind: gKind,
@@ -777,8 +810,15 @@ export function buildCompare(sites: string[], injectOf: (site: string) => number
       });
     }
   }
-  // 双站可比的模型排前,同数按名称
-  const tabs = [...byModel.values()].sort((a, b) => b.rows.length - a.rows.length || a.key.localeCompare(b.key));
+  /* 模型筛选器顺序(2026-11-12 用户定稿):GPT 系列最上 → Claude 系列其次 → 其余按名称字母序。
+     组内同样按名称(数字感知),避免同系列版本交错显得乱;
+     旧规则按可比站数降序会让 GPT / Claude / 国产模型混排,选模型时不好找。 */
+  const seriesRank = (t: CompareTab): number =>
+    /^gpt/i.test(t.key) ? 0 : /^claude/i.test(t.key) ? 1 : 2;
+  const byName = (a: CompareTab, b: CompareTab): number =>
+    a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" });
+  const tabs = [...byModel.values()].sort((a, b) =>
+    seriesRank(a) - seriesRank(b) || byName(a, b) || a.key.localeCompare(b.key));
   /**
    * 展示层换算:数据库与评分永远按源货币原样记账,下发前统一折算成人民币。
    * OpenRouter / new-api 系是 USD,智谱官方定价页是 CNY —— 对 CNY 再乘一次汇率会把 ¥2/M 报成 ¥14.2/M。
@@ -935,6 +975,8 @@ export interface ReferenceSite {
   authGateChecks: number | null;     // 近 7 日有多少次探活撞在 401/403 鉴权门上
   slaSeries: Array<{ h: string; pct: number | null; n: number }>;
   probeLatencyMs: number | null; probeHttpStatus: number | null; modelCount: number | null; probeNote: string;
+  /** 参照系站无 key,只给列表总数,不给虚假可用数(perModelChecks 全为鉴权门) */
+  modelsTotal?: number | null; modelsAvailable?: null;
   price: string | null; priceV: number | null; priceModel: string | null; priceSrc: string | null; priceAt: string | null;
   modelsPriced: number;
   na: Record<string, string>;               // 列 → 不适用原因
@@ -989,6 +1031,8 @@ function buildReferenceSite(site: string, cfg: any): ReferenceSite | null {
     timeout: m.ST.timeoutPct,
     slaSeries: slaSeries(site, "alive"),
     probeLatencyMs: hl.latencyMs, probeHttpStatus: hl.httpStatus, modelCount: hl.modelCount,
+    /** 参照系站无 key,perModelChecks 全为鉴权门(ok=true 但不代表真能调),故只给列表总数、不给虚假可用数 */
+    modelsTotal: hl.modelCount, modelsAvailable: null,
     probeNote: ra.authGate > 0
       ? `可达率口径:近 7 日 ${ra.n} 次免鉴权探活中 ${ra.authGate} 次返回 401/403 鉴权门 —— 我们按「DNS/TLS/路由全通」计为可达,不代表可直接调用,也不与中转榜的「可用率」横向比较`
       : `可达率口径:近 7 日 ${ra.n} 次免鉴权探活返回 2xx 计为可达`,
@@ -1035,6 +1079,7 @@ export function syncData(sites: string[], opts: { inject?: Record<string, number
       r.groups = groupsOut(s, cfg?.declared_groups);
       r.measuredGroup = measuredGroup(s);
       r.probe = probePayload(s, cfg?.base_url);
+      r.referral = cfg?.referral_url || null;
       r.slaSeries = slaSeries(s);
       r.perf = perfDetail(s);
       r.fpDetail = fpDetail(s);
@@ -1114,6 +1159,7 @@ export function syncData(sites: string[], opts: { inject?: Record<string, number
       const rec = latestSummary(s, "%reconcile%");
       const perf = latestSummary(s, '%\"perf\"%');
       const h = siteHealth(s);
+      const hl = healthLatest(s);   // 全模型探活:可调用模型数 / 列表模型总数
       return [s, (() => {
         const freshAudit = {
           matchPct: rec && (rec.matched + rec.mismatched) > 0 ? Math.round(rec.matched / (rec.matched + rec.mismatched) * 1000) / 10 : null,
@@ -1123,10 +1169,30 @@ export function syncData(sites: string[], opts: { inject?: Record<string, number
           consistency: null,
           lastAt: rec ? rec._at.slice(0, 10) : "",
         };
+        /* 缓存命中批次序列(2026-11-03):detail 页柱状图与指标条消费。
+           取近 30 个 perf 批次的 cacheHit.rate(0-100,升序输出);无 cacheHit 字段的批次跳过,不臆造 0。
+           cacheDetail = 最新一条的明细(轮次 tokens/渠道 note/实测模型),供页面摊开口径。 */
+        const cacheBars: number[] = [];
+        let cacheDetail: any = null;
+        {
+          const rows = getDb().prepare("SELECT started_at, summary FROM batches WHERE site=? AND task='perf' ORDER BY started_at DESC LIMIT 30").all(s) as { started_at: string; summary: string }[];
+          for (const row of rows) {
+            let p: any;
+            try { p = JSON.parse(row.summary); } catch { continue; }
+            const ch = p.cacheHit;
+            if (!ch || typeof ch.rate !== "number") continue;
+            const pct = Math.round(ch.rate * 1000) / 10;
+            cacheBars.push(pct);
+            if (!cacheDetail) cacheDetail = { rate: pct, trials: ch.trials, promptTokens: ch.promptTokens, cachedTokens: ch.cachedTokens, note: ch.note, model: p.model, at: row.started_at };
+          }
+          cacheBars.reverse(); // 旧→新,与柱状图方向一致
+        }
         const block: Record<string, unknown> = {
           score: sc, coverage: cov, confidence: con, lowConfidence: low,
           promo: pubPromo(promo[s]),
           commerce: commerceInfo(cfgMap.get(s)),
+          cacheBars,
+          cacheDetail,
           audit: prev.audit && prev.audit.note ? prev.audit : freshAudit,
           metrics: {
             avail7d: h.avail7d, checks: h.checks,
@@ -1135,6 +1201,8 @@ export function syncData(sites: string[], opts: { inject?: Record<string, number
             fingerprint: fp ? { similarity: fp.similarity, baseline: fp.baseline, verdict: fp.verdict } : null,
             inject: inj(s),
             measuredGroup: measuredGroup(s),
+            modelsAvailable: hl.modelsAvailable,   // 全模型探活:可调用模型数
+            modelsTotal: hl.modelsTotal,           // /models 列表模型总数
           },
         };
         for (const k of HAND_KEYS) if ((prev as Record<string, unknown>)[k] !== undefined) block[k] = (prev as Record<string, unknown>)[k];

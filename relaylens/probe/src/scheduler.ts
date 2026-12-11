@@ -67,7 +67,9 @@ export async function runTask(site: SiteConfig, task: TaskName, cfg: ProbeConfig
   const batchId = nextBatchId();
   const startedAt = new Date().toISOString();
   try {
-    const probe = task === "health" ? runHealth(site) : runPrice(site);
+    /* 显式映射:非 health/price 一律拒绝,不能默认落到 runPrice(会按错误 task 落库)。 */
+    const probe = task === "health" ? runHealth(site) : task === "price" ? runPrice(site) : null;
+    if (!probe) throw new Error(`runRound 不支持任务 ${task}(仅 health/price)`);
     const result = await withTimeout(probe as Promise<unknown>, TIMEOUT_DEFAULT[task], `${task}:${site.name}`);
     const batch: Batch = { batchId, site: site.name, task, startedAt, ok: true, result };
 

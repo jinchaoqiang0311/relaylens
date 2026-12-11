@@ -28,6 +28,15 @@ export const CANON: CanonModel[] = [
   { canon: "qwen3-8-max",           disp: "Qwen3.8 Max",          fam: "Qwen" },
   { canon: "kimi-k3",           disp: "Kimi K3",            fam: "Moonshot" },
   { canon: "glm-5-3",           disp: "GLM-5.3",            fam: "Zhipu" },
+  /* 2026-12-11 补录:多家站已实测、OpenRouter 有官方锚的最新前沿模型 */
+  { canon: "gpt-6-1-terra",     disp: "GPT-6.1 Terra",      fam: "OpenAI" },
+  { canon: "claude-haiku-5-5",  disp: "Claude Haiku 5.5",   fam: "Anthropic" },
+  { canon: "gemini-4-argon",    disp: "Gemini 4 Argon",     fam: "Google" },
+  { canon: "gemini-3-8-flash",  disp: "Gemini 3.8 Flash",   fam: "Google" },
+  { canon: "gemini-3-6-flash",  disp: "Gemini 3.6 Flash",   fam: "Google" },
+  { canon: "grok-4-6",          disp: "Grok 4.6",           fam: "xAI" },
+  { canon: "glm-5-3-flash",     disp: "GLM-5.3 Flash",      fam: "Zhipu" },
+  { canon: "glm-5-3-flashx",    disp: "GLM-5.3 FlashX",     fam: "Zhipu" },
 ];
 
 /** 归一化匹配键:vendor/、:batch、点号、-preview/-customtools/-latest 全部收敛(后缀可叠加,循环剥离) */

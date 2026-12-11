@@ -55,11 +55,21 @@ function loadConfig(): ProbeConfig {
 }
 
 // ---------- 解析参数 ----------
+/* 只有 health/price/billing 能走 once 的单轮探针轮。
+   perf / tokens / context 各有专用子命令;旧代码对任意 --task 都执行 runPrice
+   却按该 task 落库,会伪造 perf 批次、污染 PF/ST/EP 的批次查询。 */
+const ONCE_TASKS = new Set<TaskName>(["health", "price", "billing"]);
 function parseArgs() {
   const args = { task: undefined as TaskName | undefined, site: undefined as string | undefined, rounds: undefined as number | undefined };
   for (const a of process.argv.slice(2)) {
     const m = a.match(/^--task=(\w+)$/);
-    if (m) args.task = m[1] as TaskName;
+    if (m) {
+      const t = m[1] as TaskName;
+      if (!ONCE_TASKS.has(t)) {
+        throw new Error(`--task=${t} 不支持 once;请用专用子命令: perf / tokens / context / fingerprint`);
+      }
+      args.task = t;
+    }
     const s = a.match(/^--site=(.+)$/);
     if (s) args.site = s[1];
     const r = a.match(/^--rounds=(\d+)$/);

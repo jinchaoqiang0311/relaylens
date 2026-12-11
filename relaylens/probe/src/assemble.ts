@@ -13,7 +13,13 @@ import path from "node:path";
 
 const PROBE_ROOT = path.resolve(import.meta.dirname, "..");
 
-interface PriceSnap { models: Array<{ model: string; input: number; output: number; cacheRead: number | null; group: string }> }
+interface PriceSnap {
+  models: Array<{
+    model: string; input: number; output: number; cacheRead: number | null; group: string;
+    /** 站方定价接口里该模型的全部分组价(2026-11-05.1 起 EP 按全组中位数取价) */
+    groups?: Array<{ group: string; ratio: number; input: number; output: number; cacheRead: number | null }> | null;
+  }>;
+}
 
 function latestPriceSnap(site: string): PriceSnap | null {
   const row = getDb().prepare(`SELECT summary FROM batches WHERE site=? AND task='price' ORDER BY started_at DESC LIMIT 1`).get(site) as { summary: string } | undefined;
@@ -119,11 +125,24 @@ export function assembleMetrics(site: string, opts: { inject?: number } = {}): S
   const offMap = new Map<string, { i: number; o: number; c: number | null }>();
   if (offSnap) for (const m of offSnap.models) offMap.set(bareName(m.model), { i: m.input, o: m.output, c: m.cacheRead });
   const models: SiteMetrics["EP"]["models"] = [];
+  /** EP 取价口径(2026-11-05.1):与展示层「全组并列、不选单一主价」配套。
+   *  同一模型挂多个分组时取全组价的中位数,不再用解析器挑出的单一「主口径组」——
+   *  中位组曾把 aixoras gpt-5.6-sol 错取成 GPT-企业级 ×0.6=3/18,而站方公示的是
+   *  GPT 优质 ×0.35=¥1.75/¥10.5。单组模型原值不变;中位数抗极端渠道价,
+   *  且绝不取最低组(VIP/号池特价会污染跨站可比性,铁律#3)。 */
+  const medianGroupPrice = (m: PriceSnap["models"][number]) => {
+    const gs = (m.groups ?? []).filter(g => Number.isFinite(g.input) && g.input > 0);
+    if (!gs.length) return { inP: m.input, outP: m.output, cacheP: m.cacheRead };
+    const sorted = [...gs].sort((a, b) => a.input - b.input);
+    const g = sorted[Math.floor(sorted.length / 2)];
+    return { inP: g.input, outP: g.output, cacheP: g.cacheRead ?? null };
+  };
   if (siteSnap) {
     for (const m of siteSnap.models) {
       const off = offMap.get(m.model);
       if (!off) continue; // 官方无锚的模型不计 EP
-      models.push({ model: m.model, inP: m.input, outP: m.output, cacheP: m.cacheRead, offIn: off.i, offOut: off.o, offCache: off.c, inject });
+      const p = medianGroupPrice(m);
+      models.push({ model: m.model, inP: p.inP, outP: p.outP, cacheP: p.cacheP, offIn: off.i, offOut: off.o, offCache: off.c, inject });
     }
   }
   const EP: SiteMetrics["EP"] = { models };
