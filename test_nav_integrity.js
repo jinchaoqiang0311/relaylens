@@ -21,7 +21,7 @@ const injLine = 'html = html.replace(/<nav\\b[^>]*>[\\s\\S]*?<\\/nav>/, nav);';
 ok(build.includes(injLine), "注入正则未变(改了注入方式请同步本测试的重建逻辑)");
 
 ok(Array.isArray(NAV) && NAV.length > 0, "NAV 非空");
-ok(NAV.length === 8, "导航 8 项(2026-10-28 起「模型比价」「比价矩阵」合并为一项外链看板,原 price/compare 两页变重定向壳;改项数前先确认没有页面被孤立)");
+ok(NAV.length === 7, "导航 7 项(2026-10-28 price/compare 合并为一项外链看板、2026-11-05 ranking 并入首页;改项数前先确认没有页面被孤立)");
 ok(NAV.length === new Set(NAV.map(x => x[0])).size, "NAV 无重复项");
 
 /* —— 逐项校验:站内项目标文件必须存在,否则注入的是死链;比价挂载路径 /price/ 跳过 —— */
@@ -39,7 +39,7 @@ const navFor = (file) => '<nav class="nav-links" aria-label="主导航">' + NAV.
 /* 构建脚本的排除项:内部看板不进对外包 */
 const INTERNAL = ["ops.html"];
 const pages = fs.readdirSync(SRC).filter(f => f.endsWith(".html") && !INTERNAL.includes(f));
-ok(pages.length >= 14, "进包页面数合理(" + pages.length + ",2026-10-28 起 price/compare 已删,比价走外链看板)");
+ok(pages.length >= 13, "进包页面数合理(" + pages.length + ",price/compare/ranking 已删,比价走外链看板)");
 
 const injected = {};
 for (const file of pages) {
@@ -51,7 +51,9 @@ for (const file of pages) {
    404/auth 是 noindex 兜底页,本就不该被链;detail.html 由 location.href 带参数跳转
    (ranking/compare 的行点击),静态入链统计看不到它,故单独豁免。
    price/compare 两页已于 2026-10-28 彻底删除(比价走外链看板,老链接落 404)。 */
-const ORPHAN_OK = new Set(["404.html", "auth.html", "detail.html"]);
+/*   admin.html(2026-11-09)是 noindex 内部管理页:入口靠管理员直输 URL + 令牌登录,
+     刻意不做任何公开入链(不进 NAV、不进 sitemap),故与 404/auth 同列豁免。 */
+const ORPHAN_OK = new Set(["404.html", "auth.html", "detail.html", "admin.html"]);
 
 const inbound = {};
 for (const f of pages) {
@@ -81,7 +83,7 @@ const navHrefs = new Set(NAV.map(x => x[0]));
 /* 无顶部导航的页面是既定设计(404/auth 是 noindex 兜底页,不挂导航)。
    把它们钉死在这里:哪天某页的 nav 被误删,这项会红,而不是悄悄变成"注入空操作"。
    (price/compare 已删除,不再在此列。) */
-const NO_NAV_OK = new Set(["404.html", "auth.html"]);
+const NO_NAV_OK = new Set(["404.html", "auth.html", "admin.html"]);
 let noNav = pages.filter(f => !/<nav\b/.test(fs.readFileSync(SRC + "/" + f, "utf8")));
 ok(noNav.length === NO_NAV_OK.size && noNav.every(f => NO_NAV_OK.has(f)),
    "无顶部导航的页面 = 既定集合(" + (noNav.join(", ") || "无") + ")");

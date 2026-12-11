@@ -170,8 +170,14 @@ footer .fine{padding-top:18px;font-size:12px;line-height:1.9;color:#5d6f92}
  <div class="wrap nav" style="max-width:1160px">
  <a class="logo" href="index.html"><span class="mark">◎</span>RelayLens</a>
  <nav class="nav-links" aria-label="主导航"><a href="index.html">选站比价</a><a href="/price/">模型比价</a><a href="selector.html">选型顾问</a><a href="blacklist.html">避雷黑名单</a><a href="pitfalls.html">避坑指南</a><a href="method.html">方法论</a><a href="tools.html">自测工具箱</a></nav>
- <a class="btn btn-ghost btn-sm" href="#">登录</a>
- <a class="btn btn-primary btn-sm" href="#">注册</a>
+<!-- global-actions -->
+<div class="rl-actions" role="group" aria-label="全站快捷入口">
+ <a class="rl-act" href="api.html">数据 API</a>
+ <a class="rl-act" href="onboarding.html">站长入驻</a>
+ <a class="rl-act" href="claim.html">认领站点</a>
+ <button class="rl-act rl-act-primary" type="button" data-rl-login>登录 / 注册</button>
+</div>
+<!-- /global-actions -->
  </div>
 </header>
 
@@ -635,5 +641,7 @@ function showList(){
  }
 })();
 </script>
+<script src="assets/auth.js"></script>
+<script src="assets/global-actions.js"></script>
 </body>
 </html>

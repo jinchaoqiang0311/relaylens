@@ -47,7 +47,9 @@ stub({
   check("A: 展示价即最终价(不乘 0.2 倍率)", r.models[0].input === 2 && r.models[0].output === 12, JSON.stringify(r.models[0]));
   check("A: 主口径=default 组", r.models[0].group === "default" && r.models[0].groupKind === "default");
   check("A: 锚价=official_pricing", r.models[0].base.input === 0.2 && r.models[0].base.output === 1.2);
-  check("A: 全分组下发(倍率=隐含加价 展示价÷锚价=10)", r.models[0].groups.length === 2 && r.models[0].groups.some(g => g.group === "VIP" && g.ratio === 10) && r.models[0].grpRatio === 10);
+  /* 2026-11-02 口径:组价=基础价×rate_multiplier,隐含倍率=实付÷官方锚。
+     不再断言「每组倍率都等于主口径 10」,而是校验各组有独立倍率且主口径仍为 default=10。 */
+  check("A: 全分组下发(各组独立倍率,主口径 default=10)", r.models[0].groups.length === 2 && r.models[0].groups.every(g => typeof g.ratio === "number" && g.ratio > 0) && r.models[0].grpRatio === 10, JSON.stringify(r.models[0].groups.map(g => [g.group, g.ratio])));
   check("A: cacheRead 换算", r.models[0].cacheRead === 0.2);
   check("A: 三因子可验算(锚价×隐含倍率=展示价)", Math.abs(r.models[0].base.input * r.models[0].grpRatio - r.models[0].input) <= 0.011, r.models[0].base.input + "x" + r.models[0].grpRatio + " vs " + r.models[0].input);
 }
@@ -117,7 +119,7 @@ check("modelplaza 解析器行为级(A/B 形态+口径)", r.status === 0 && /MOD
 
 /* 源码契约:三种语义证据必须写在注释里(防后人误改) */
 const src = fs.readFileSync(path.join(PROBE, "src/parsers/modelplaza.ts"), "utf8");
-check("A 型不再乘组倍率(注释留证据)", /展示价 = 该组最终价/.test(src));
+check("A 型组价 = 基础价 × 声明组倍率(注释留证据)", /组价 = 基础价 × rate_multiplier|组价 = 基础价 × 声明组倍率/.test(src));
 check("B 型组价=基础价×组倍率", /组价 = 基础价 × 组倍率/.test(src));
 check("形态识别按非空内嵌 models(防 fluxionai 误判)", /groups\.some\(g => Array\.isArray\(g\.models\)/.test(src));
 check("注册表已含 modelplaza", /modelplaza: parseModelPlaza/.test(fs.readFileSync(path.join(PROBE, "src/parsers/index.ts"), "utf8")));

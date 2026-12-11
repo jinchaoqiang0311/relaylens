@@ -93,7 +93,14 @@ footer a:hover{color:var(--brand)}
  <div class="wrap nav">
  <a class="logo" href="index.html"><span class="mark">◎</span>RelayLens</a>
  <nav class="nav-links" aria-label="主导航"><a href="index.html">选站比价</a><a href="/price/">模型比价</a><a href="selector.html">选型顾问</a><a href="blacklist.html">避雷黑名单</a><a href="pitfalls.html">避坑指南</a><a href="method.html">方法论</a><a href="tools.html">自测工具箱</a></nav>
- </div>
+<!-- global-actions -->
+<div class="rl-actions" role="group" aria-label="全站快捷入口">
+ <a class="rl-act" href="api.html">数据 API</a>
+ <a class="rl-act" href="onboarding.html">站长入驻</a>
+ <a class="rl-act" href="claim.html">认领站点</a>
+ <button class="rl-act rl-act-primary" type="button" data-rl-login>登录 / 注册</button>
+</div>
+<!-- /global-actions --> </div>
 </header>
 
 <div class="wrap">
@@ -220,12 +227,13 @@ document.getElementById("cSubmit").addEventListener("click",function(){
  var ep=(window.RELAYLENS_FORM_ENDPOINT||"").trim();
  if(ep){
  fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:json})
- .then(function(r){if(!r.ok)throw 0;toast("已提交,token 将发送至你的邮箱");document.getElementById("cOutHint").textContent="✓ 已送达;以下为你的申请存档(建议留存):"})
+ .then(function(r){if(!r.ok)throw 0;return r.json()})
+ .then(function(j){toast("已提交,请留存下方申请编号");document.getElementById("cOutHint").textContent="✓ 已送达受理队列 · 编号 "+(j.id||"")+" · "+(j.note||"管理员核验后联系你")+";以下为申请存档:";})
  .catch(function(){showFallback(json)});
  }else showFallback(json);
 });
 function showFallback(json){
- document.getElementById("cOutHint").textContent="↓ 受理队列接入中,请复制以下内容发送至认领邮箱(申请存档,建议留存):";
+ document.getElementById("cOutHint").textContent="↓ 提交未成功,请复制以下内容发送至认领邮箱(申请存档,建议留存):";
  var m=document.getElementById("cMail");
  m.href="mailto:claim@relaylens.example?subject="+encodeURIComponent("[认领申请] "+val("cDomain"))+"&body="+encodeURIComponent(json);
 }
@@ -235,5 +243,6 @@ document.getElementById("cCopy").addEventListener("click",function(){
  else toast("请手动选择复制");
 });
 </script>
+<script src="assets/global-actions.js"></script>
 </body>
 </html>

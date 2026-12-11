@@ -113,8 +113,14 @@ footer a:hover{color:var(--brand)}
  <div class="wrap nav">
  <a class="logo" href="index.html"><span class="mark">◎</span>RelayLens</a>
  <nav class="nav-links" aria-label="主导航"><a href="index.html">选站比价</a><a href="/price/">模型比价</a><a href="selector.html">选型顾问</a><a href="blacklist.html">避雷黑名单</a><a href="pitfalls.html">避坑指南</a><a href="method.html">方法论</a><a href="tools.html">自测工具箱</a></nav>
- <a class="btn btn-ghost btn-sm" href="claim.html">认领站点</a>
- </div>
+<!-- global-actions -->
+<div class="rl-actions" role="group" aria-label="全站快捷入口">
+ <a class="rl-act" href="api.html">数据 API</a>
+ <a class="rl-act" href="onboarding.html">站长入驻</a>
+ <a class="rl-act" href="claim.html">认领站点</a>
+ <button class="rl-act rl-act-primary" type="button" data-rl-login>登录 / 注册</button>
+</div>
+<!-- /global-actions --> </div>
 </header>
 
 <div class="wrap">
@@ -317,16 +323,18 @@ document.getElementById("fSubmit").addEventListener("click",function(){
  var json=JSON.stringify(p,null,2);
  document.getElementById("fJson").textContent=json;
  document.getElementById("fOut").classList.add("show");
- /* 优先 POST 到配置的受理端点(WordPress 表单);失败/未配置 → 复制 + 邮件降级 */
+ /* 提交到受理队列(api-worker /submit/*);仅失败时降级为复制 + 邮件。
+    如实展示后端返回的申请编号,不承诺「邮件答复」(服务端未配置邮件通道)。 */
  var ep=(window.RELAYLENS_FORM_ENDPOINT||"").trim();
  if(ep){
  fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:json})
- .then(function(r){if(!r.ok)throw 0;toast("已提交,72 小时内邮件答复");document.getElementById("fOutHint").textContent="✓ 已送达受理队列;以下为你的申请存档(建议留存):"})
+ .then(function(r){if(!r.ok)throw 0;return r.json()})
+ .then(function(j){toast("已提交,请留存下方申请编号");document.getElementById("fOutHint").textContent="✓ 已送达受理队列 · 编号 "+(j.id||"")+" · "+(j.note||"可凭编号查询审核进度")+";以下为申请存档:";})
  .catch(function(){showFallback(json)});
  }else showFallback(json);
 });
 function showFallback(json){
- document.getElementById("fOutHint").textContent="↓ 受理队列接入中,请复制以下内容发送至入驻邮箱(申请存档,建议留存):";
+ document.getElementById("fOutHint").textContent="↓ 提交未成功,请复制以下内容发送至入驻邮箱(申请存档,建议留存):";
  var m=document.getElementById("fMail");
  m.href="mailto:onboarding@relaylens.example?subject="+encodeURIComponent("[入驻申请] "+val("fName"))+"&body="+encodeURIComponent(json);
 }
@@ -336,5 +344,6 @@ document.getElementById("fCopy").addEventListener("click",function(){
  else toast("请手动选择复制");
 });
 </script>
+<script src="assets/global-actions.js"></script>
 </body>
 </html>

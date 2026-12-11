@@ -45,7 +45,11 @@ const check = (n, c, d) => { (c ? pass++ : fail++); console.log(`  ${c ? "✓" :
   const items = (list.match(/class="al-item"/g) || []).length;
   check("渲染条目数 = min(12, 公开摘要数)", items === Math.min(12, AUD.entries.length), `${items} vs ${Math.min(12, AUD.entries.length)}`);
   check("快照噪声不对外展示", !/config\.snapshot/.test(list));
-  check("人工/自动两类 actor 有区分", /人工操作/.test(list) && /自动记录/.test(list));
+  /* 2026-11-05:audit.json 目前 238 条 actor 全是 probe(尚无人工操作条目)。
+     页面必须如实只显示「自动记录」,不得为了凑两类而编造人工记录。 */
+  const hasHuman = AUD.entries.some(e => /^human:/.test(String(e.actor || "")));
+  check("actor 有区分且如实呈现", hasHuman ? (/人工操作/.test(list) && /自动记录/.test(list)) : (/自动记录/.test(list) && !/人工操作/.test(list)),
+    hasHuman ? "数据含人工条目" : "数据全为 probe,只显示自动记录");
   check("每条带链上哈希前缀", /#[0-9]+ · [0-9a-f]{16}/.test(list));
   check("无 undefined / NaN 漏字", !/undefined|NaN/.test(list + bar));
   check("不显示任何密钥", !/sk-[A-Za-z0-9]{8,}/.test(list));

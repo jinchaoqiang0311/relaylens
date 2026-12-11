@@ -74,13 +74,39 @@ const check = (n, c, d) => { (c ? pass++ : fail++); console.log(`  ${c ? "✓" :
   const hasNullScore = SITES.realSites.some(s => !(s.score && s.score.all != null));
   check("有未评分站 → 表格显式「数据不足」", !hasNullScore || /数据不足/.test(rowsHtml), "");
 
-  const refHtml = A.captured["ref-rows"] || "";
-  check("官方/聚合参照单独成区", (SITES.referenceSites || []).length === 0 || /参照/.test(refHtml), refHtml.slice(0, 40));
+  /* 2026-11-02 用户裁定:首页「官方直连 / 聚合参照」区下线(参照系只在 ops 看板里标「不参与评分」)。
+     守卫它别被顺手加回来 —— 页面结构、CSS、渲染调用三处都不能再出现。 */
+  check("首页已无官方/聚合参照区(ref-strip 下线)",
+    !/ref-strip/.test(html) && !/官方直连 \/ 聚合参照/.test(html)
+    && !/renderRefs/.test(scripts) && A.captured["ref-rows"] === undefined,
+    A.captured["ref-rows"] || "");
 
   const banned = ["RelayAPI", "128,600", "¥0.82", "已实测 47", "47 家", "RLSAVE15", "今日专属", "虚构示例", "均为虚构"];
   const hay = html + JSON.stringify(A.texts) + JSON.stringify(A.captured);
   const found = banned.filter(b => hay.includes(b));
   check(`旧假数/虚构演示绝迹(查 ${banned.length} 项)`, found.length === 0, found.join(" | "));
+
+  console.log("\n【首页 · 官方直连价参照】");
+  /* 2026-11-02 新增:比价表后面的「官方直连价格参照」,数据取自价格看板库的行内官方锚
+     (官方输入/输出(¥/M) + 官方来源)。两条底线:结构在位;拿不到看板行时不许编官方价。 */
+  check("官方价区块结构在位", /id="of-body"/.test(html) && /官方直连价格参照/.test(html), "");
+  const ofEmpty = A.captured["of-body"] || "";
+  check("无看板行时不编官方价", !/¥/.test(ofEmpty), ofEmpty.slice(0, 50));
+
+  const P = run(u => {
+    if (/rlprobe/.test(u)) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({}) });
+    if (/\/price\/api\/compare/.test(u)) return Promise.resolve({
+      ok: true, status: 200, json: () => Promise.resolve({
+        rows: [{ "站点": "MemeCode", "分组": "default", "官方输入(¥/M)": 0.72, "官方输出(¥/M)": 3.6, "官方来源": "站点官方价×7.2" }],
+      }),
+    });
+    return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(SITES) });
+  });
+  for (let i = 0; i < 8; i++) await new Promise(r => setImmediate(r));
+  const ofHtml = P.captured["of-body"] || "";
+  check("按看板行的官方输入/输出价渲染",
+    /¥0\.72\/M/.test(ofHtml) && /¥3\.6\/M/.test(ofHtml), ofHtml.slice(0, 130));
+  check("官方价带来源标注(可回溯口径)", /站点官方价×7\.2/.test(ofHtml), "");
 
   console.log("\n【首页 · 取不到数据态】");
   const B = run(() => Promise.reject(new Error("http 500")));

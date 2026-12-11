@@ -7,7 +7,8 @@
  */
 const fs = require("fs");
 const DIR = __dirname+"/relaylens-home/";
-const DECISION = ["index.html", "ranking.html", "detail.html", "selector.html",
+/* 2026-10-28 ranking.html 已并入 index.html 并删除,决策页清单随之收敛 */
+const DECISION = ["index.html", "detail.html", "selector.html",
   "tools.html", "reports.html", "blacklist.html", "onboarding.html", "claim.html", "404.html", "ops.html"];
 const TECH = ["method.html", "api.html"];
 let pass = 0, fail = 0;
@@ -28,10 +29,12 @@ for (const f of DECISION) {
   if (/\$\d/.test(s)) check(`${f} 出现美元数时已注明额度单位`, /额度/.test(s), (dollars[0] || [""])[0].trim().slice(0, 40));
   check(`${f} 无 1$=¥7.1 乘出来的假主价`, !/标价按 1 USD = ¥7\.1 折算/.test(s) && !/¥6\.39|¥12\.43|¥4\.97/.test(s));
 }
-check("ranking 保留了唯一一处技术口径括注", (fs.readFileSync(DIR + "ranking.html", "utf8").match(/首字延迟\(技术口径 TTFT\)/g) || []).length === 1);
+const idxSrc = fs.readFileSync(DIR + "index.html", "utf8");
+const idxVisible = idxSrc.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+check("并入榜单的 index.html 对外文案无 TTFT", !/TTFT/.test(idxVisible));
 
 console.log("\n【决策页:正向文案确实改了】");
-check("ranking 列头与筛选项说「首字延迟」", /首字延迟 ≤ 2s/.test(fs.readFileSync(DIR + "ranking.html", "utf8")));
+check("index 筛选器说「首字延迟」", /value="ttft"[^>]*>首字延迟</.test(idxSrc));
 /* compare.html 已于 2026-10-28 下线(变重定向壳,场景说明文案随页退役) */
 check("selector 维度名说「首字延迟」", /speed:"首字延迟"/.test(fs.readFileSync(DIR + "selector.html", "utf8")));
 check("detail 指标条说「首字延迟」", /首字延迟·晚高峰/.test(fs.readFileSync(DIR + "detail.html", "utf8")));

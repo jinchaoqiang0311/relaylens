@@ -6,7 +6,10 @@
 const fs = require("fs"), vm = require("vm");
 const DIR = __dirname+"/relaylens-home/";
 const src = fs.readFileSync(DIR + "tools.html", "utf8");
-const script = src.match(/<script>([\s\S]*)<\/script>/)[1];
+/* 全站外部组件(auth.js / global-actions.js)不属页内脚本,贪婪正则须先剥掉,
+   否则 vm 会把 <script src=...></script> 当代码执行并撞上非法的 </script>。 */
+const inlineSrc = src.replace(/<script\s+src="[^"]*"\s*><\/script>/g, "");
+const script = inlineSrc.match(/<script>([\s\S]*)<\/script>/)[1];
 
 let pass = 0, fail = 0;
 const check = (n, c, d) => { (c ? pass++ : fail++); console.log(`  ${c ? "✓" : "✗"} ${n}${d ? " · " + d : ""}`); };

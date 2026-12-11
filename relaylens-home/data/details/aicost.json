@@ -2,8 +2,8 @@
  "slice": "details/aicost.json",
  "site": "aicost",
  "meta": {
-  "updated": "2026-11-02T06:28:49.090Z",
-  "weightsVersion": "2026-10-22.2",
+  "updated": "2026-12-11T13:16:53.601Z",
+  "weightsVersion": "2026-11-05.1",
   "license": "CC-BY-4.0",
   "source": "relaylens-probe",
   "fx": {
@@ -76,18 +76,18 @@
   },
   "stats": {
    "sitesRegistered": 12,
-   "sitesPaidMeasured": 2,
-   "sitesMonitored": 7,
-   "priceLineItems": 510,
-   "distinctModels": 199,
-   "reconcileVerified": 138,
+   "sitesPaidMeasured": 4,
+   "sitesMonitored": 5,
+   "priceLineItems": 511,
+   "distinctModels": 176,
+   "reconcileVerified": 1934,
    "reconcileMismatched": 0,
-   "reconcileAmountUsd": 1.382,
-   "reconcileAmountCny": 9.81,
+   "reconcileAmountUsd": 2.6074,
+   "reconcileAmountCny": 18.51,
    "maxSingleRequestTokens": 405338,
-   "batchesToday": 36,
-   "healthChecksTotal": 2970,
-   "batchesTotal": 3536,
+   "batchesToday": 13,
+   "healthChecksTotal": 3025,
+   "batchesTotal": 3662,
    "since": "2026-09-29",
    "referenceCount": 3
   }
@@ -97,14 +97,146 @@
    "name": "aicost",
    "real": true,
    "dataLayer": "p2",
-   "status": "g",
+   "status": "r",
    "level": "billing",
    "score": {
-    "all": 87,
-    "code": 85,
+    "all": 88,
+    "code": 86,
     "office": null,
-    "drama": 80,
+    "drama": 81,
     "biz": null
+   },
+   "scoreComponents": {
+    "all": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 30
+     },
+     "MA": {
+      "value": 91.2,
+      "weightUsed": 25
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 25
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 5
+     },
+     "EP": {
+      "value": 57.8,
+      "weightUsed": 15
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    },
+    "code": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 20
+     },
+     "MA": {
+      "value": 91.2,
+      "weightUsed": 20
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "EP": {
+      "value": 58.6,
+      "weightUsed": 20
+     },
+     "SR": {
+      "value": 100,
+      "weightUsed": 10
+     }
+    },
+    "office": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 10
+     },
+     "MA": {
+      "value": 91.2,
+      "weightUsed": 15
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 25
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "EP": {
+      "value": 48.2,
+      "weightUsed": 30
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    },
+    "drama": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 15
+     },
+     "MA": {
+      "value": 91.2,
+      "weightUsed": 25
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "EP": {
+      "value": 59.3,
+      "weightUsed": 25
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    },
+    "biz": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 25
+     },
+     "MA": {
+      "value": 91.2,
+      "weightUsed": 15
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 30
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "EP": {
+      "value": 57.8,
+      "weightUsed": 10
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    }
    },
    "coverage": {
     "all": 0.7,
@@ -145,8 +277,8 @@
     {
      "key": "ST",
      "label": "稳定性",
-     "n": 1,
-     "need": 12,
+     "n": 0,
+     "need": 6,
      "ok": false
     },
     {
@@ -172,26 +304,28 @@
     }
    ],
    "dev": 100,
-   "avail": 100,
+   "avail": null,
    "ttft": null,
+   "modelsAvailable": 5,
+   "modelsTotal": 8,
    "ttftMs": null,
    "ttftWorkMs": null,
    "ttftOffMs": null,
    "ttftPartialBucket": null,
    "ttftReasoningMs": null,
    "ttftReasoningModel": null,
-   "cache": null,
+   "cache": 82.1,
    "inject": 3959,
    "injectSplit": {
     "fresh_share": 0.030058095478656226,
     "cached_share": 0.9699419045213438
    },
-   "timeout": 62.5,
+   "timeout": 0,
    "stream": 0,
    "tls": {
     "host": "www.aicost.me",
     "port": 443,
-    "checkedAt": "2026-11-02T05:00:03.548Z",
+    "checkedAt": "2026-11-04T21:00:46.535Z",
     "handshakeOk": true,
     "chainValid": true,
     "errorCode": null,
@@ -199,12 +333,12 @@
     "subject": "aicost.me",
     "issuer": "YR1 / Let's Encrypt",
     "notAfter": "2026-12-24T14:25:23.000Z",
-    "daysLeft": 52,
+    "daysLeft": 49,
     "protocol": "TLSv1.3"
    },
    "tlsVerdict": {
     "level": "ok",
-    "label": "证书有效 · 剩余 52 天 · TLSv1.3"
+    "label": "证书有效 · 剩余 49 天 · TLSv1.3"
    },
    "context": null,
    "contextVerdict": {
@@ -318,8 +452,8 @@
       {
        "model": "gpt-5.6-sol",
        "inP": 1.25,
-       "offIn": 4,
-       "ratioPct": 31
+       "offIn": 5.5,
+       "ratioPct": 23
       },
       {
        "model": "gpt-5.6-terra",
@@ -384,8 +518,8 @@
       {
        "model": "deepseek-v4.1-flash",
        "inP": 0.6,
-       "offIn": 0.045,
-       "ratioPct": 1333
+       "offIn": 0.12,
+       "ratioPct": 500
       },
       {
        "model": "deepseek-v4.1-flash-hc",
@@ -408,8 +542,8 @@
       {
        "model": "grok-4.6",
        "inP": 0.3,
-       "offIn": null,
-       "ratioPct": null
+       "offIn": 2,
+       "ratioPct": 15
       },
       {
        "model": "grok-4.7",
@@ -445,12 +579,12 @@
     "origin": "https://www.aicost.me",
     "endpoint": "https://www.aicost.me/v1/chat/completions",
     "archived": {
-     "batchId": "RL-RC-20261017-011",
-     "probedAt": "2026-10-17T10:25:27.779Z",
+     "batchId": "RL-RC-20261113-005",
+     "probedAt": "2026-11-13T02:54:24.939Z",
      "model": "gpt-5.6-sol",
-     "medianTtftMs": 26732,
-     "successRate": 25,
-     "timeoutRate": 62.5,
+     "medianTtftMs": 7493,
+     "successRate": 100,
+     "timeoutRate": 0,
      "bufferedRate": 0,
      "streamVerdict": "stream",
      "streamCheck": {
@@ -466,21 +600,21 @@
      "rounds": [
       {
        "seq": 1,
-       "ok": false,
-       "ttftMs": null,
-       "totalMs": null,
-       "inTok": null,
-       "outTok": null,
-       "buffered": null,
-       "httpStatus": null,
-       "error": "This operation was aborted",
-       "failureType": "timeout"
+       "ok": true,
+       "ttftMs": 9022,
+       "totalMs": 9022,
+       "inTok": 4392,
+       "outTok": 5,
+       "buffered": false,
+       "httpStatus": 200,
+       "error": null,
+       "failureType": null
       },
       {
        "seq": 2,
        "ok": true,
-       "ttftMs": 26732,
-       "totalMs": 26732,
+       "ttftMs": 3461,
+       "totalMs": 3461,
        "inTok": 4392,
        "outTok": 5,
        "buffered": false,
@@ -490,21 +624,21 @@
       },
       {
        "seq": 3,
-       "ok": false,
-       "ttftMs": null,
-       "totalMs": null,
-       "inTok": null,
-       "outTok": null,
-       "buffered": null,
-       "httpStatus": null,
-       "error": "This operation was aborted",
-       "failureType": "timeout"
+       "ok": true,
+       "ttftMs": 4193,
+       "totalMs": 4194,
+       "inTok": 4392,
+       "outTok": 5,
+       "buffered": false,
+       "httpStatus": 200,
+       "error": null,
+       "failureType": null
       },
       {
        "seq": 4,
        "ok": true,
-       "ttftMs": 16766,
-       "totalMs": 16766,
+       "ttftMs": 7854,
+       "totalMs": 7854,
        "inTok": 4392,
        "outTok": 5,
        "buffered": false,
@@ -514,120 +648,121 @@
       },
       {
        "seq": 5,
-       "ok": false,
-       "ttftMs": null,
-       "totalMs": null,
-       "inTok": null,
-       "outTok": null,
-       "buffered": null,
-       "httpStatus": null,
-       "error": "This operation was aborted",
-       "failureType": "timeout"
+       "ok": true,
+       "ttftMs": 7083,
+       "totalMs": 7083,
+       "inTok": 4392,
+       "outTok": 5,
+       "buffered": false,
+       "httpStatus": 200,
+       "error": null,
+       "failureType": null
       },
       {
        "seq": 6,
-       "ok": false,
-       "ttftMs": null,
-       "totalMs": null,
-       "inTok": null,
-       "outTok": null,
-       "buffered": null,
-       "httpStatus": null,
-       "error": "This operation was aborted",
-       "failureType": "timeout"
+       "ok": true,
+       "ttftMs": 8852,
+       "totalMs": 8852,
+       "inTok": 4392,
+       "outTok": 5,
+       "buffered": false,
+       "httpStatus": 200,
+       "error": null,
+       "failureType": null
       },
       {
        "seq": 7,
-       "ok": false,
-       "ttftMs": null,
-       "totalMs": null,
-       "inTok": null,
-       "outTok": null,
-       "buffered": null,
-       "httpStatus": null,
-       "error": "This operation was aborted",
-       "failureType": "timeout"
+       "ok": true,
+       "ttftMs": 3498,
+       "totalMs": 3498,
+       "inTok": 4392,
+       "outTok": 5,
+       "buffered": false,
+       "httpStatus": 200,
+       "error": null,
+       "failureType": null
       },
       {
        "seq": 8,
-       "ok": false,
-       "ttftMs": null,
-       "totalMs": null,
-       "inTok": null,
-       "outTok": null,
-       "buffered": null,
-       "httpStatus": 502,
-       "error": "HTTP 502 {\"error\":{\"message\":\"openai_error\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response",
-       "failureType": "http_error"
+       "ok": true,
+       "ttftMs": 7493,
+       "totalMs": 7493,
+       "inTok": 4392,
+       "outTok": 5,
+       "buffered": false,
+       "httpStatus": 200,
+       "error": null,
+       "failureType": null
       }
      ]
     }
    },
+   "referral": null,
    "slaSeries": [
     {
-     "h": "10-30 12:00",
+     "h": "12-08 18:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-30 18:00",
+     "h": "12-09 00:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 00:00",
+     "h": "12-09 06:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 06:00",
+     "h": "12-09 12:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 12:00",
+     "h": "12-09 18:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 18:00",
+     "h": "12-10 00:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 00:00",
+     "h": "12-10 06:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 06:00",
+     "h": "12-10 12:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 12:00",
+     "h": "12-10 18:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 18:00",
+     "h": "12-11 00:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-02 00:00",
-     "pct": 100,
-     "n": 1
+     "h": "12-11 06:00",
+     "pct": null,
+     "n": 0
     },
     {
-     "h": "11-02 06:00",
+     "h": "12-11 12:00",
      "pct": null,
      "n": 0
     }
    ],
    "perf": {
-    "successRate": 25,
-    "timeoutRate": 62.5,
+    "successRate": 100,
+    "timeoutRate": 0,
     "bufferedRate": 0,
     "streamVerdict": "stream",
     "streamCheck": {
@@ -641,7 +776,7 @@
     },
     "iters": 8,
     "model": "gpt-5.6-sol",
-    "at": "2026-10-17T10:25:27.779Z"
+    "at": "2026-11-13T02:54:24.939Z"
    },
    "fpDetail": {
     "similarity": 91.2,
@@ -651,7 +786,7 @@
     "at": "2026-10-02T10:00:38.640Z",
     "note": null
    },
-   "checks": 1,
+   "checks": 0,
    "commerce": {
     "pay": "卡密",
     "ratio": "¥1 = 1 美元额度",
@@ -669,10 +804,10 @@
  "details": {
   "aicost": {
    "score": {
-    "all": 87,
-    "code": 85,
+    "all": 88,
+    "code": 86,
     "office": null,
-    "drama": 80,
+    "drama": 81,
     "biz": null
    },
    "coverage": {
@@ -712,6 +847,34 @@
     "src": "manual",
     "at": "2026-10-17"
    },
+   "cacheBars": [
+    78.3,
+    93.5,
+    82.1
+   ],
+   "cacheDetail": {
+    "rate": 82.1,
+    "trials": 6,
+    "promptTokens": [
+     5394,
+     5394,
+     5394,
+     5394,
+     5394,
+     5394
+    ],
+    "cachedTokens": [
+     4224,
+     5248,
+     4224,
+     4224,
+     4224,
+     4224
+    ],
+    "note": "同 prompt 重复请求命中率 82.1%(第2~6轮,token 加权)",
+    "model": "gpt-5.6-sol",
+    "at": "2026-11-13T02:54:24.939Z"
+   },
    "audit": {
     "matchPct": 66.1,
     "verified": 1854,
@@ -722,11 +885,11 @@
     "note": "2026-10-31 全量逐笔对账(本账号 1854 笔真实账单重算):文本模型(分层表达式计费)1227 笔 99.76% 逐笔精确,计费诚实;图片按次 626 笔实扣=旧倍率 0.023 精确命中,但现行公示价已降至 0.0207 —— 公示已降价、扣费未跟随,每张图多付约 11.1%(单笔约 ¥0.004),定性为公示滞后而非恶意多扣;另有 1792 笔引用已下架模型未计入。付费探针实锤号池注入:短请求(本地估算 17 token)被报 4401 prompt,其中 4224 token 为站方常驻前缀(已缓存,按缓存读价计费)。"
    },
    "metrics": {
-    "avail7d": 100,
-    "checks": 1,
+    "avail7d": null,
+    "checks": 0,
     "ttft": null,
     "ttftSamples": 0,
-    "timeoutRate": 62.5,
+    "timeoutRate": 0,
     "bufferedRate": 0,
     "fingerprint": {
      "similarity": 91.2,
@@ -742,7 +905,9 @@
       "gpt-5.6-sol",
       "gpt-6-astra"
      ]
-    }
+    },
+    "modelsAvailable": 5,
+    "modelsTotal": 8
    },
    "rounds": [
     {

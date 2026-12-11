@@ -8,6 +8,9 @@
 const fs = require("fs"), vm = require("vm");
 const DIR = __dirname+"/relaylens-home/";
 const src = fs.readFileSync(DIR + "pitfalls.html", "utf8");
+/* vm 只跑页内脚本:外部 <script src> 是全站共享组件(登录/快捷入口),
+   贪婪匹配会把它的标签文本也吞进来,在 vm 里变成非法的 </script>。 */
+const inlineSrc = src.replace(/<script\s+src="[^"]*"\s*><\/script>/g, "");
 const DATA = JSON.parse(fs.readFileSync(DIR + "data/sites.json", "utf8"));
 
 let pass = 0, fail = 0;
@@ -24,7 +27,7 @@ function load(fetchImpl) {
   const ctx = { document: doc, console, Math, JSON, Date, String, Number, Array, Object, RegExp, Error, Promise, isNaN, parseInt, parseFloat, Infinity, setTimeout, clearTimeout, fetch: fetchImpl };
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync("relaylens-home/assets/rl-common.js", "utf8"), ctx);
-  vm.runInContext(src.match(/<script>([\s\S]*)<\/script>/)[1], ctx);
+  vm.runInContext(inlineSrc.match(/<script>([\s\S]*)<\/script>/)[1], ctx);
   return { ctx, els };
 }
 const okFetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(DATA) });
@@ -38,8 +41,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   check("无硬编码站名(页面正文不出现 aicost/fluxionai/wolfai)", !/(aicost|fluxionai|wolfai|aixoras|jiuqingyun)/.test(src.replace(/data\/sites\.json/g, "")));
   check("无硬编码实测数字(84/62.3/4858/3959/33.3 等)", !/\b(62\.3|84\.5|4858|3959|33\.3|31\.9)\b/.test(src));
   check("含案例声明(疑似非定论/可申诉/可能已整改/匿名声明)", /复核信号而非定论/.test(src) && /申诉通道/.test(src) && /可能已经改好/.test(src) && /案例一律匿名/.test(src));
-  check("引流自测工具箱/榜单/比价看板(比价走规范挂载路径 /price/)",
-    /tools.html#selftest/.test(src) && /ranking\.html/.test(src) && /href="\/price\//.test(src) && !/href="selftest\.html"/.test(src));
+  check("引流自测工具箱/榜单首页/比价看板(2026-10-28 ranking 并入 index.html)",
+    /tools.html#selftest/.test(src) && /href="index\.html"/.test(src) && /href="\/price\//.test(src) && !/href="selftest\.html"/.test(src));
   check("假流式教学含「短答案测不出来」口径", /回短话也是一次到齐|测不出来/.test(src) && /200~300 字/.test(src));
   check("价格陷阱含「比例和单价是一套组合拳」", /兑换比例和?单价是一套|比例与?单价是一套/.test(src));
 

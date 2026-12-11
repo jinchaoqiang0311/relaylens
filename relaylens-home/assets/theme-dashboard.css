@@ -1,0 +1,204 @@
+/* ============================================================
+ * RelayLens 看板统一主题 (2026-11-13)
+ * 作用对象:/relay/price/ 与 /relay/price/selector.html
+ * 由服务器 relay_scraper.py 的 _send_html() 在 <head> 末尾引入,
+ * 必须晚于页面内联 <style> 才能覆盖。
+ *
+ * 背景:看板原本是「马卡龙果冻糖」风(粉紫渐变 / 20~34px 圆角 /
+ * 果冻高光阴影),与本站绿色扁平风不是一套。2026-10-28 只对齐了
+ * 顶部导航,主体配色一直留着「晚些时候二次对齐」的待办。
+ * 本文件不改 DOM、不改交互、不动任何数字口径,只换肤。
+ *
+ * 用法:改本文件即可,无需重启看板服务;URL 带 ?v= 便于破缓存。
+ * ============================================================ */
+
+/* ---------- 1) 变量重映射:页面里走 var() 的规则会整体跟着换 ---------- */
+:root{
+  --mint:#dcefe5;       --mint-deep:#176b58;
+  --sakura:#e3f2eb;     --sakura-deep:#176b58;
+  --butter:#fff3d6;     --butter-deep:#9a6411;
+  --lilac:#e3f2eb;      --lilac-deep:#176b58;
+  --sky:#eaf1fb;
+  --ink:#17211f; --ink-2:#66736f; --ink-3:#8a9691;
+  --line:rgba(23,33,31,.14); --line-2:rgba(23,33,31,.22);
+  --white:#fff;
+  --good:#176b58; --warn:#9a6411; --bad:#b43d37;
+  --r-s:6px; --r-m:8px; --r-l:10px; --r-xl:12px;
+  --jelly:none;
+  --lift-1:0 1px 2px rgba(20,42,34,.06);
+  --lift-2:0 2px 8px rgba(20,42,34,.08);
+  --font-ui:Inter,ui-sans-serif,system-ui,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-round:var(--font-ui);
+}
+
+/* ---------- 2) 全局:去掉粉紫渐变底与漂移光斑 ---------- */
+html,body{background:#f5f7f4!important;color:#17211f!important}
+body::before{display:none!important}
+body{font-family:var(--font-ui)!important;font-size:13px!important}
+::selection{background:#a8d5bf!important;color:#0e5746!important}
+::-webkit-scrollbar-thumb{background:rgba(23,107,88,.32)!important;border-color:transparent!important;box-shadow:none!important}
+::-webkit-scrollbar-thumb:hover{background:rgba(23,107,88,.5)!important}
+h1,h2,h3{color:#17211f!important;font-family:var(--font-ui)!important}
+h1{background:none!important;-webkit-text-fill-color:currentColor!important;color:#17211f!important;font-size:21px!important;letter-spacing:0!important}
+
+/* ---------- 3) 卡片/面板:白底 + 细边 + 扁平圆角 ---------- */
+.top,.panel,.caliber,.bar,.fresh,.stat,#chart:not(:empty),.cmphero,.cmptray,
+.colpop,.toast,.sel-form,.sel-card,.sel-note,.sel-table{
+  background:#fff!important;background-image:none!important;
+  border:1px solid #dce4df!important;border-radius:8px!important;
+  box-shadow:0 1px 2px rgba(20,42,34,.05)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.stat::after,.stat:hover,button.primary::after{box-shadow:none!important}
+.stat::after,button.primary::after{display:none!important}
+.stat{--tint:#fff!important}
+.sel-card.win{background:#e3f2eb!important;border-color:#a8d5bf!important}
+.sel-form{border-radius:8px!important}
+.mark{background:#176b58!important;background-image:none!important;box-shadow:none!important;
+  border-radius:8px!important;color:#fff!important}
+
+/* ---------- 4) 按钮:本站深绿主按钮 + 白底描边次按钮 ---------- */
+.tbtn,.tbtn.on,.backlink,.cmpbadge,button,.widebtn{
+  border-radius:6px!important;text-shadow:none!important;
+}
+.tbtn,.backlink,.cmpbadge{
+  background:#fff!important;background-image:none!important;
+  border:1px solid #dce4df!important;color:#176b58!important;
+  box-shadow:none!important;font-weight:600!important;
+}
+.tbtn:hover,.backlink:hover{background:#e3f2eb!important;color:#0e5746!important;transform:none!important;box-shadow:none!important}
+.tbtn.on{background:#e3f2eb!important;color:#0e5746!important}
+.tbadge{background:#e3f2eb!important;color:#0e5746!important;border-radius:6px!important}
+button.primary,.widebtn,button.primary.widebtn{
+  background:#176b58!important;background-image:none!important;
+  border:1px solid #176b58!important;color:#fff!important;
+  box-shadow:none!important;
+}
+button.primary:hover,.widebtn:hover,button.primary.widebtn:hover{
+  background:#0e5746!important;color:#fff!important;transform:none!important;box-shadow:none!important
+}
+button:active,.tbtn:active,.exp:active,.lbtn:active{transform:none!important;box-shadow:none!important}
+.addbtn{background:#e3f2eb!important;background-image:none!important;color:#176b58!important;
+  border:1px solid #dce4df!important;box-shadow:none!important}
+.addbtn.on{background:#176b58!important;color:#fff!important}
+.ct-clear:hover{background:#e3f2eb!important}
+
+/* ---------- 5) 输入框/下拉:白底凹槽拍平,保留绿色下拉箭头 ---------- */
+input,select,.sel-form select,.sel-form input{
+  background-color:#fff!important;border:1px solid #dce4df!important;
+  border-radius:6px!important;box-shadow:none!important;color:#17211f!important;
+}
+input,.sel-form input,.sel-form select{background-image:none!important}
+select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23176b58' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important}
+input:hover,select:hover{background-color:#fff!important;box-shadow:none!important}
+input:focus,select:focus{background-color:#fff!important;border-color:#176b58!important;
+  box-shadow:0 0 0 3px rgba(23,107,88,.12)!important}
+input::placeholder{color:#98a2b3!important}
+select option{background:#fff!important;color:#17211f!important}
+.sel-form input[type=range],.chk input,.colpop input,.cmptoggle input{accent-color:#176b58!important}
+.search svg{background:#eef2ef!important;color:#176b58!important;
+  border:1px solid #dce4df!important;box-shadow:none!important}
+.search:focus-within svg{color:#176b58!important;box-shadow:0 0 0 3px rgba(23,107,88,.12)!important}
+.search input{background-image:none!important}
+
+/* ---------- 6) 表格:白底 + 浅灰表头,清掉粉紫行透镜与糖条 ---------- */
+table,.sel-table,#chart:not(:empty) table{
+  background:#fff!important;background-image:none!important;
+  border:1px solid #dce4df!important;border-radius:8px!important;box-shadow:none!important;
+}
+thead{background:#eef2ef!important;background-image:none!important;box-shadow:none!important}
+body.stuck #thead{box-shadow:0 2px 6px rgba(20,42,34,.08)!important}
+th,.dtab th,.sel-table th{
+  color:#66736f!important;background:transparent!important;
+  border-bottom:1px solid #dce4df!important;
+}
+th:hover{color:#176b58!important}
+thead tr:first-child th[colspan]{color:#176b58!important;background-image:none!important;
+  border-left-color:#dce4df!important;border-right-color:#dce4df!important}
+thead tr:first-child th[colspan]:hover{color:#0e5746!important}
+tr:hover td,#mainTable tbody tr:hover td,.dtab tbody tr:hover td,
+#mainTable tbody tr.off:hover td{
+  background:#f5f7f4!important;background-image:none!important;color:#17211f!important;
+}
+tr:hover td:first-child{background-image:none!important}
+tr.grp:hover td{color:#176b58!important;background-image:none!important}
+tbody tr.grp td,#mainTable tbody tr.grp td,tbody tr.grp:hover td{
+  background:#eef2ef!important;background-image:none!important;
+  color:#176b58!important;box-shadow:none!important;
+}
+#mainTable td:first-child,#mainTable th:first-child,
+#mainTable th.stick-r,#mainTable td.stick-r,
+#mainTable tbody tr.subg td,#mainTable tbody tr.subg td.stick-r,
+#mainTable tbody tr.subg:hover td{
+  background:#fff!important;background-image:none!important;box-shadow:none!important;
+}
+#mainTable th:first-child{background:#eef2ef!important}
+#mainTable tr:hover td:first-child{background:#f5f7f4!important}
+#mainTable tbody tr.subg td,#mainTable tbody tr.subg td.stick-r{background:#f5f7f4!important}
+#mainTable tbody tr.subg td:first-child{box-shadow:inset 3px 0 0 #176b58!important}
+#mainTable tbody tr.grp td:first-child{background:transparent!important}
+.sel-table th{background:#eef2ef!important}
+.sel-note{background:#f5f7f4!important;border:1px dashed #dce4df!important}
+
+/* ---------- 7) 强调色与零碎组件 ---------- */
+a{color:#176b58!important}
+.rl-site-nav .rl-logo{color:#17211f!important}
+.rl-site-nav .nav-links a{color:#66736f!important}
+.rl-site-nav .nav-links a:hover,.rl-site-nav .nav-links a.active{color:#0e5746!important}
+.caliber b{color:#0e5746!important}
+.caliber a,.stlink,.mlink,.backlink,.call,.ct-act b,.ct-clear,
+.sel-card .t,.sel-card.win .t,.cmphero-note,.badge-del,.sel-rej b{color:#176b58!important}
+.call{color:#176b58!important}
+.kind.on,.tab.on,.chip.on,.fchip.on{background:#e3f2eb!important;color:#0e5746!important;border-color:#176b58!important}
+.fchip.warn i{background:#9a6411!important}
+.fchip.bad i{background:#b43d37!important}
+.spark i{background:#e3f2eb!important;box-shadow:none!important}
+.spark i.ok{background:#176b58!important;background-image:none!important;box-shadow:none!important}
+.spark i.bad{background:#9a6411!important;background-image:none!important;box-shadow:none!important}
+.spark i.bad2{background:#b43d37!important;background-image:none!important;box-shadow:none!important}
+.pbarcell .pbar{background:#176b58!important;background-image:none!important;box-shadow:none!important}
+.colpop label:hover{background:#eef2ef!important}
+.colpop .cp-head b{color:#66736f!important}
+.cmpbadge{background:#e3f2eb!important;color:#0e5746!important;border:1px solid #dce4df!important}
+.cmpbadge,.toast,.cmptray{border-radius:8px!important}
+.cmp tr.cheap td{background:transparent!important}
+thead,.cmphero{top:60px}
+
+/* ---------- 8) 动画收敛:扁平风不做弹跳与缩放 ---------- */
+button,.tbtn,.backlink,.addbtn,.stat{transition:background-color .15s,color .15s,border-color .15s!important}
+#chart:not(:empty){animation:none!important}
+
+/* ---------- 9) 残留粉紫收口:文字/图标/标签/骨架屏 ---------- */
+.kind.on,.kind.on .n,.legend b,.colpop .cp-tip,.colpop .cp-reset,
+.ct-item i,.ct-item i:hover,.lbtn,.fcaret,.fchip.hd,.sel-card .t,
+.mlink:hover,.addbtn:hover,.ct-clear:hover{
+  color:#0e5746!important;
+}
+.kind.on{background:#e3f2eb!important;background-image:none!important;border-color:#176b58!important}
+.fchip.hd,.colpop .cp-tip{background:#eef2ef!important;background-image:none!important;border-radius:6px!important}
+.legend,.fdrawer{border-top-color:#dce4df!important}
+.fnote,.up,.kpi .kv.up{color:#b43d37!important}
+.fchip.warn i{background:#9a6411!important;color:#9a6411!important}
+.fchip.bad i{background:#b43d37!important;color:#b43d37!important}
+.mlink:hover{border-bottom-color:#176b58!important}
+:focus-visible{outline:3px solid rgba(23,107,88,.45)!important;outline-offset:2px!important}
+.sk{background:#eef2ef!important;background-image:none!important}
+.empty .ring,.empty.err .ring{background:#e3f2eb!important;color:#0e5746!important;
+  background-image:none!important;box-shadow:none!important}
+.sel-form select,.sel-form input,.sel-note,.fdrawer{border-color:#dce4df!important}
+.lbtn{background:#fff!important;background-image:none!important;
+  border:1px solid #dce4df!important;border-radius:6px!important}
+.colpop .cp-reset{background:#eef2ef!important}
+
+/* ---------- 10) 极淡紫渐变收口:数据新鲜度胶囊 / 工具栏无类名按钮 ---------- */
+.fchip,.fchip.ok,.fchip.hd,.fchip.warn,.fchip.bad,
+.bar button,.bar button:hover,.bar .tbtn,.bar .tbtn:hover{
+  background:#fff!important;background-image:none!important;
+  border:1px solid #dce4df!important;border-radius:6px!important;
+  box-shadow:none!important;
+}
+.fchip.ok,.bar button,.bar .tbtn{color:#176b58!important}
+.fchip.ok i{background:#176b58!important;color:#176b58!important}
+.bar button:hover,.bar .tbtn:hover{background:#e3f2eb!important;color:#0e5746!important}
+/* 选中标签下方的指示条:原粉→紫渐变换成本站绿色实线 */
+.kind-ind{background:#176b58!important;background-image:none!important;border-radius:2px!important;box-shadow:none!important}

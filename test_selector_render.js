@@ -87,7 +87,12 @@ const check = (n, c, d) => { (c ? pass++ : fail++); console.log(`  ${c ? "✓" :
   const D = run(ok, { sModel: firstModel, sBudget: "0.01", sReq: "1000" });
   await flush(); vm.runInContext("run()", D.ctx);
   check("超预算被排除并写明金额", /超出预算/.test(D.captured["resBox"] || ""));
-  const E = run(ok, { sModel: firstModel, sTtft: "2" });
+  /* 2026-11-13:PF 取近 7 天窗口,历史 TTFT 会自然过期成「未测」。
+     该用例守的是「延迟硬约束真排除且写明数值」,改用注入样本测逻辑,不依赖实时数据集。 */
+  const MOCK_TTFT = JSON.parse(JSON.stringify(SITES));
+  MOCK_TTFT.realSites.forEach(s => { s.ttft = 3.5; });
+  const okTtft = () => Promise.resolve({ ok: true, json: () => Promise.resolve(MOCK_TTFT) });
+  const E = run(okTtft, { sModel: firstModel, sTtft: "2" });
   await flush(); vm.runInContext("run()", E.ctx);
   check("延迟不满足被排除(TTFT 均 >2s)", /首字延迟 .*超出你设的 2s 上限/.test(E.captured["resBox"] || ""), (E.captured["resBox"] || "").slice(0, 40));
 

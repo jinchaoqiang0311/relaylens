@@ -2,8 +2,8 @@
  "slice": "details/heyroute.json",
  "site": "heyroute",
  "meta": {
-  "updated": "2026-11-02T06:28:49.090Z",
-  "weightsVersion": "2026-10-22.2",
+  "updated": "2026-12-11T13:16:53.601Z",
+  "weightsVersion": "2026-11-05.1",
   "license": "CC-BY-4.0",
   "source": "relaylens-probe",
   "fx": {
@@ -76,18 +76,18 @@
   },
   "stats": {
    "sitesRegistered": 12,
-   "sitesPaidMeasured": 2,
-   "sitesMonitored": 7,
-   "priceLineItems": 510,
-   "distinctModels": 199,
-   "reconcileVerified": 138,
+   "sitesPaidMeasured": 4,
+   "sitesMonitored": 5,
+   "priceLineItems": 511,
+   "distinctModels": 176,
+   "reconcileVerified": 1934,
    "reconcileMismatched": 0,
-   "reconcileAmountUsd": 1.382,
-   "reconcileAmountCny": 9.81,
+   "reconcileAmountUsd": 2.6074,
+   "reconcileAmountCny": 18.51,
    "maxSingleRequestTokens": 405338,
-   "batchesToday": 36,
-   "healthChecksTotal": 2970,
-   "batchesTotal": 3536,
+   "batchesToday": 13,
+   "healthChecksTotal": 3025,
+   "batchesTotal": 3662,
    "since": "2026-09-29",
    "referenceCount": 3
   }
@@ -97,7 +97,7 @@
    "name": "heyroute",
    "real": true,
    "dataLayer": "p2",
-   "status": "g",
+   "status": "r",
    "level": "passive",
    "score": {
     "all": null,
@@ -105,6 +105,138 @@
     "office": null,
     "drama": null,
     "biz": null
+   },
+   "scoreComponents": {
+    "all": {
+     "BH": {
+      "value": null,
+      "weightUsed": 30
+     },
+     "MA": {
+      "value": null,
+      "weightUsed": 25
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 25
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 5
+     },
+     "EP": {
+      "value": 43.2,
+      "weightUsed": 15
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    },
+    "code": {
+     "BH": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "MA": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "EP": {
+      "value": 43.2,
+      "weightUsed": 20
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 10
+     }
+    },
+    "office": {
+     "BH": {
+      "value": null,
+      "weightUsed": 10
+     },
+     "MA": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 25
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "EP": {
+      "value": 43.2,
+      "weightUsed": 30
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    },
+    "drama": {
+     "BH": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "MA": {
+      "value": null,
+      "weightUsed": 25
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "EP": {
+      "value": 43.2,
+      "weightUsed": 25
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    },
+    "biz": {
+     "BH": {
+      "value": null,
+      "weightUsed": 25
+     },
+     "MA": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 30
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "EP": {
+      "value": 43.2,
+      "weightUsed": 10
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    }
    },
    "coverage": {
     "all": 0.15,
@@ -145,8 +277,8 @@
     {
      "key": "ST",
      "label": "稳定性",
-     "n": 1,
-     "need": 12,
+     "n": 0,
+     "need": 6,
      "ok": false
     },
     {
@@ -172,8 +304,10 @@
     }
    ],
    "dev": null,
-   "avail": 100,
+   "avail": null,
    "ttft": null,
+   "modelsAvailable": 0,
+   "modelsTotal": 8,
    "ttftMs": null,
    "ttftWorkMs": null,
    "ttftOffMs": null,
@@ -183,12 +317,12 @@
    "cache": null,
    "inject": null,
    "injectSplit": null,
-   "timeout": null,
+   "timeout": 0,
    "stream": null,
    "tls": {
     "host": "heyroute.ai",
     "port": 443,
-    "checkedAt": "2026-11-02T05:00:43.620Z",
+    "checkedAt": "2026-11-04T21:01:45.373Z",
     "handshakeOk": true,
     "chainValid": true,
     "errorCode": null,
@@ -196,12 +330,12 @@
     "subject": "heyroute.ai",
     "issuer": "YE2 / Let's Encrypt",
     "notAfter": "2026-12-12T03:44:17.000Z",
-    "daysLeft": 39,
+    "daysLeft": 37,
     "protocol": "TLSv1.3"
    },
    "tlsVerdict": {
     "level": "ok",
-    "label": "证书有效 · 剩余 39 天 · TLSv1.3"
+    "label": "证书有效 · 剩余 37 天 · TLSv1.3"
    },
    "context": null,
    "contextVerdict": {
@@ -218,7 +352,7 @@
    "priceBase": 0.26,
    "priceBaseCur": "CNY",
    "priceGroup": "gemini",
-   "priceModel": "gemini-3.7-flash",
+   "priceModel": "gemini-3.6-flash",
    "priceCalib": "page",
    "priceCalibFactor": null,
    "models": [
@@ -247,79 +381,205 @@
    "probe": {
     "origin": "https://heyroute.ai",
     "endpoint": "https://heyroute.ai/v1/chat/completions",
-    "archived": null
+    "archived": {
+     "batchId": "RL-RC-20261113-013",
+     "probedAt": "2026-11-13T03:02:18.580Z",
+     "model": "gpt-5.6-sol",
+     "medianTtftMs": null,
+     "successRate": 0,
+     "timeoutRate": 0,
+     "bufferedRate": null,
+     "streamVerdict": "unknown",
+     "streamCheck": {
+      "prompt": "3 次取样·措辞各异(逐次 prompt 见 trials)",
+      "trials": 3,
+      "streamed": 0,
+      "bufferedTrials": 0,
+      "bufferedPct": null,
+      "verdict": "unknown",
+      "lastError": "HTTP 402 {\"error\":{\"message\":\"账户余额不足，无法完成本次请求（当前可用 $0.00，本次预计需要 $0.01）。请充值或购买订阅后重试。 (request id: 202611130302"
+     },
+     "iters": 8,
+     "rounds": [
+      {
+       "seq": 1,
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 402,
+       "error": "HTTP 402 {\"error\":{\"message\":\"账户余额不足，无法完成本次请求（当前可用 $0.00，本次预计需要 $0.01）。请充值或购买订阅后重试。 (request id: 202611130302",
+       "failureType": "http_error"
+      },
+      {
+       "seq": 2,
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 402,
+       "error": "HTTP 402 {\"error\":{\"message\":\"账户余额不足，无法完成本次请求（当前可用 $0.00，本次预计需要 $0.01）。请充值或购买订阅后重试。 (request id: 202611130302",
+       "failureType": "http_error"
+      },
+      {
+       "seq": 3,
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 402,
+       "error": "HTTP 402 {\"error\":{\"message\":\"账户余额不足，无法完成本次请求（当前可用 $0.00，本次预计需要 $0.01）。请充值或购买订阅后重试。 (request id: 202611130302",
+       "failureType": "http_error"
+      },
+      {
+       "seq": 4,
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 402,
+       "error": "HTTP 402 {\"error\":{\"message\":\"账户余额不足，无法完成本次请求（当前可用 $0.00，本次预计需要 $0.01）。请充值或购买订阅后重试。 (request id: 202611130302",
+       "failureType": "http_error"
+      },
+      {
+       "seq": 5,
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 402,
+       "error": "HTTP 402 {\"error\":{\"message\":\"账户余额不足，无法完成本次请求（当前可用 $0.00，本次预计需要 $0.01）。请充值或购买订阅后重试。 (request id: 202611130302",
+       "failureType": "http_error"
+      },
+      {
+       "seq": 6,
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 402,
+       "error": "HTTP 402 {\"error\":{\"message\":\"账户余额不足，无法完成本次请求（当前可用 $0.00，本次预计需要 $0.01）。请充值或购买订阅后重试。 (request id: 202611130302",
+       "failureType": "http_error"
+      },
+      {
+       "seq": 7,
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 402,
+       "error": "HTTP 402 {\"error\":{\"message\":\"账户余额不足，无法完成本次请求（当前可用 $0.00，本次预计需要 $0.01）。请充值或购买订阅后重试。 (request id: 202611130302",
+       "failureType": "http_error"
+      },
+      {
+       "seq": 8,
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 402,
+       "error": "HTTP 402 {\"error\":{\"message\":\"账户余额不足，无法完成本次请求（当前可用 $0.00，本次预计需要 $0.01）。请充值或购买订阅后重试。 (request id: 202611130302",
+       "failureType": "http_error"
+      }
+     ]
+    }
    },
+   "referral": null,
    "slaSeries": [
     {
-     "h": "10-30 12:00",
+     "h": "12-08 18:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-30 18:00",
+     "h": "12-09 00:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 00:00",
+     "h": "12-09 06:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 06:00",
+     "h": "12-09 12:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 12:00",
+     "h": "12-09 18:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 18:00",
+     "h": "12-10 00:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 00:00",
+     "h": "12-10 06:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 06:00",
+     "h": "12-10 12:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 12:00",
+     "h": "12-10 18:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 18:00",
+     "h": "12-11 00:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-02 00:00",
-     "pct": 100,
-     "n": 1
+     "h": "12-11 06:00",
+     "pct": null,
+     "n": 0
     },
     {
-     "h": "11-02 06:00",
+     "h": "12-11 12:00",
      "pct": null,
      "n": 0
     }
    ],
    "perf": {
-    "successRate": null,
-    "timeoutRate": null,
+    "successRate": 0,
+    "timeoutRate": 0,
     "bufferedRate": null,
-    "streamVerdict": null,
-    "streamCheck": null,
-    "iters": null,
-    "model": null,
-    "at": null
+    "streamVerdict": "unknown",
+    "streamCheck": {
+     "prompt": "3 次取样·措辞各异(逐次 prompt 见 trials)",
+     "trials": 3,
+     "streamed": 0,
+     "bufferedTrials": 0,
+     "bufferedPct": null,
+     "verdict": "unknown",
+     "lastError": "HTTP 402 {\"error\":{\"message\":\"账户余额不足，无法完成本次请求（当前可用 $0.00，本次预计需要 $0.01）。请充值或购买订阅后重试。 (request id: 202611130302"
+    },
+    "iters": 8,
+    "model": "gpt-5.6-sol",
+    "at": "2026-11-13T03:02:18.580Z"
    },
    "fpDetail": {
     "similarity": null,
@@ -329,7 +589,7 @@
     "at": null,
     "note": null
    },
-   "checks": 1,
+   "checks": 0,
    "commerce": {
     "pay": null,
     "ratio": "¥1 = 4 美元额度",
@@ -383,6 +643,8 @@
     "src": "manual",
     "at": "2026-10-21"
    },
+   "cacheBars": [],
+   "cacheDetail": null,
    "audit": {
     "matchPct": null,
     "verified": 0,
@@ -392,11 +654,11 @@
     "lastAt": ""
    },
    "metrics": {
-    "avail7d": 100,
-    "checks": 1,
+    "avail7d": null,
+    "checks": 0,
     "ttft": null,
     "ttftSamples": 0,
-    "timeoutRate": null,
+    "timeoutRate": 0,
     "bufferedRate": null,
     "fingerprint": null,
     "inject": null,
@@ -404,7 +666,9 @@
      "group": null,
      "ratio": null,
      "models": []
-    }
+    },
+    "modelsAvailable": 0,
+    "modelsTotal": 8
    }
   }
  },

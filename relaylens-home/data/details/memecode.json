@@ -2,8 +2,8 @@
  "slice": "details/memecode.json",
  "site": "memecode",
  "meta": {
-  "updated": "2026-11-02T06:28:49.090Z",
-  "weightsVersion": "2026-10-22.2",
+  "updated": "2026-12-11T13:16:53.601Z",
+  "weightsVersion": "2026-11-05.1",
   "license": "CC-BY-4.0",
   "source": "relaylens-probe",
   "fx": {
@@ -76,18 +76,18 @@
   },
   "stats": {
    "sitesRegistered": 12,
-   "sitesPaidMeasured": 2,
-   "sitesMonitored": 7,
-   "priceLineItems": 510,
-   "distinctModels": 199,
-   "reconcileVerified": 138,
+   "sitesPaidMeasured": 4,
+   "sitesMonitored": 5,
+   "priceLineItems": 511,
+   "distinctModels": 176,
+   "reconcileVerified": 1934,
    "reconcileMismatched": 0,
-   "reconcileAmountUsd": 1.382,
-   "reconcileAmountCny": 9.81,
+   "reconcileAmountUsd": 2.6074,
+   "reconcileAmountCny": 18.51,
    "maxSingleRequestTokens": 405338,
-   "batchesToday": 36,
-   "healthChecksTotal": 2970,
-   "batchesTotal": 3536,
+   "batchesToday": 13,
+   "healthChecksTotal": 3025,
+   "batchesTotal": 3662,
    "since": "2026-09-29",
    "referenceCount": 3
   }
@@ -97,34 +97,166 @@
    "name": "memecode",
    "real": true,
    "dataLayer": "p2",
-   "status": "g",
-   "level": "passive",
+   "status": "r",
+   "level": "billing",
    "score": {
-    "all": null,
-    "code": null,
+    "all": 86,
+    "code": 80,
     "office": null,
-    "drama": null,
+    "drama": 77,
     "biz": null
    },
+   "scoreComponents": {
+    "all": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 30
+     },
+     "MA": {
+      "value": 89.1,
+      "weightUsed": 25
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 25
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 5
+     },
+     "EP": {
+      "value": 52.2,
+      "weightUsed": 15
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    },
+    "code": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 20
+     },
+     "MA": {
+      "value": 89.1,
+      "weightUsed": 20
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "EP": {
+      "value": 52.2,
+      "weightUsed": 20
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 10
+     }
+    },
+    "office": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 10
+     },
+     "MA": {
+      "value": 89.1,
+      "weightUsed": 15
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 25
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "EP": {
+      "value": 52.2,
+      "weightUsed": 30
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    },
+    "drama": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 15
+     },
+     "MA": {
+      "value": 89.1,
+      "weightUsed": 25
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "EP": {
+      "value": 52.2,
+      "weightUsed": 25
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    },
+    "biz": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 25
+     },
+     "MA": {
+      "value": 89.1,
+      "weightUsed": 15
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 30
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "EP": {
+      "value": 52.2,
+      "weightUsed": 10
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    }
+   },
    "coverage": {
-    "all": 0.15,
-    "code": 0.3,
-    "office": 0.3,
-    "drama": 0.25,
-    "biz": 0.1
+    "all": 0.7,
+    "code": 0.6,
+    "office": 0.55,
+    "drama": 0.65,
+    "biz": 0.5
    },
    "confidence": {
-    "all": 0,
-    "code": 0,
+    "all": 0.28,
+    "code": 0.24,
     "office": 0,
-    "drama": 0,
+    "drama": 0.26,
     "biz": 0
    },
    "lowConfidence": {
-    "all": false,
-    "code": false,
+    "all": true,
+    "code": true,
     "office": false,
-    "drama": false,
+    "drama": true,
     "biz": false
    },
    "tier": {
@@ -138,15 +270,15 @@
     {
      "key": "BH",
      "label": "扣费对账",
-     "n": 0,
+     "n": 20,
      "need": 20,
-     "ok": false
+     "ok": true
     },
     {
      "key": "ST",
      "label": "稳定性",
-     "n": 1,
-     "need": 12,
+     "n": 0,
+     "need": 6,
      "ok": false
     },
     {
@@ -159,21 +291,23 @@
     {
      "key": "MA",
      "label": "模型指纹",
-     "n": 0,
+     "n": 1,
      "need": 1,
-     "ok": false
+     "ok": true
     },
     {
      "key": "SR",
      "label": "流式真实性",
-     "n": 3,
+     "n": 0,
      "need": 3,
-     "ok": true
+     "ok": false
     }
    ],
-   "dev": null,
-   "avail": 100,
+   "dev": 100,
+   "avail": null,
    "ttft": null,
+   "modelsAvailable": 4,
+   "modelsTotal": 6,
    "ttftMs": null,
    "ttftWorkMs": null,
    "ttftOffMs": null,
@@ -184,11 +318,11 @@
    "inject": null,
    "injectSplit": null,
    "timeout": 0,
-   "stream": 0,
+   "stream": null,
    "tls": {
     "host": "memecode.de",
     "port": 443,
-    "checkedAt": "2026-11-02T05:00:10.540Z",
+    "checkedAt": "2026-11-04T21:01:09.407Z",
     "handshakeOk": true,
     "chainValid": true,
     "errorCode": null,
@@ -196,342 +330,583 @@
     "subject": "memecode.de",
     "issuer": "WE1 / Google Trust Services",
     "notAfter": "2027-01-21T21:58:39.000Z",
-    "daysLeft": 80,
+    "daysLeft": 78,
     "protocol": "TLSv1.3"
    },
    "tlsVerdict": {
     "level": "ok",
-    "label": "证书有效 · 剩余 80 天 · TLSv1.3"
+    "label": "证书有效 · 剩余 78 天 · TLSv1.3"
    },
    "context": null,
    "contextVerdict": {
     "level": "none",
     "label": "未测(标记码探针需显式触发,会产生真实 token 消耗)"
    },
-   "fp": "fail",
-   "price": "¥0.18/M",
-   "priceV": 0.18,
+   "fp": "pass",
+   "price": "¥0.3/M",
+   "priceV": 0.3,
    "priceSrc": {
     "src": "USD",
     "fxApplied": false
    },
-   "priceBase": 0.18,
+   "priceBase": 0.3,
    "priceBaseCur": "USD",
-   "priceGroup": "Codex-混合",
-   "priceModel": "gpt-5.6-terra",
+   "priceGroup": "Codex-Pro不降智",
+   "priceModel": "gpt-6.1-terra",
    "priceCalib": "page",
    "priceCalibFactor": null,
    "models": [
+    "deepseek",
     "gpt",
-    "claude",
-    "glm"
+    "claude"
    ],
    "audit": {
-    "matchPct": null,
-    "verified": 0,
+    "matchPct": 100,
+    "verified": 20,
     "consistency": null,
-    "lastAt": ""
+    "lastAt": "2026-11-03"
    },
    "promo": null,
    "directions": [],
    "groups": null,
    "measuredGroup": {
-    "group": null,
-    "ratio": null,
-    "models": []
+    "group": "Codex-Pro不降智",
+    "ratio": 0.25,
+    "models": [
+     "gpt-5.6-sol"
+    ]
    },
    "probe": {
     "origin": "https://memecode.de",
     "endpoint": "https://memecode.de/v1/chat/completions",
     "archived": {
-     "batchId": "RL-RC-20261010-037",
-     "probedAt": "2026-10-10T14:38:44.577Z",
-     "model": "gpt-5.5",
-     "medianTtftMs": 12455,
-     "successRate": 100,
+     "batchId": "RL-RC-20261113-007",
+     "probedAt": "2026-11-13T02:56:45.395Z",
+     "model": "gpt-5.6-luna",
+     "medianTtftMs": null,
+     "successRate": 0,
      "timeoutRate": 0,
-     "bufferedRate": 0,
-     "streamVerdict": "stream",
+     "bufferedRate": null,
+     "streamVerdict": "unknown",
      "streamCheck": {
       "prompt": "3 次取样·措辞各异(逐次 prompt 见 trials)",
       "trials": 3,
-      "streamed": 3,
+      "streamed": 0,
       "bufferedTrials": 0,
-      "bufferedPct": 0,
-      "verdict": "stream",
-      "lastError": null
+      "bufferedPct": null,
+      "verdict": "unknown",
+      "lastError": "HTTP 429 {\"error\":{\"message\":\"All available accounts are currently rate-limited. Please retry later.\",\"type\":"
      },
      "iters": 8,
      "rounds": [
       {
        "seq": 1,
-       "ok": true,
-       "ttftMs": 12455,
-       "totalMs": 12455,
-       "inTok": 4394,
-       "outTok": 5,
-       "buffered": false,
-       "httpStatus": 200,
-       "error": null,
-       "failureType": null
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 429,
+       "error": "HTTP 429 {\"error\":{\"message\":\"All available accounts are currently rate-limited. Please retry later.\",\"type\":",
+       "failureType": "http_error"
       },
       {
        "seq": 2,
-       "ok": true,
-       "ttftMs": 11017,
-       "totalMs": 11017,
-       "inTok": 4394,
-       "outTok": 5,
-       "buffered": false,
-       "httpStatus": 200,
-       "error": null,
-       "failureType": null
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 429,
+       "error": "HTTP 429 {\"error\":{\"message\":\"All available accounts are currently rate-limited. Please retry later.\",\"type\":",
+       "failureType": "http_error"
       },
       {
        "seq": 3,
-       "ok": true,
-       "ttftMs": 25607,
-       "totalMs": 25615,
-       "inTok": 4394,
-       "outTok": 5,
-       "buffered": false,
-       "httpStatus": 200,
-       "error": null,
-       "failureType": null
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 429,
+       "error": "HTTP 429 {\"error\":{\"message\":\"All available accounts are currently rate-limited. Please retry later.\",\"type\":",
+       "failureType": "http_error"
       },
       {
        "seq": 4,
-       "ok": true,
-       "ttftMs": 12657,
-       "totalMs": 12657,
-       "inTok": 4394,
-       "outTok": 5,
-       "buffered": false,
-       "httpStatus": 200,
-       "error": null,
-       "failureType": null
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 429,
+       "error": "HTTP 429 {\"error\":{\"message\":\"All available accounts are currently rate-limited. Please retry later.\",\"type\":",
+       "failureType": "http_error"
       },
       {
        "seq": 5,
-       "ok": true,
-       "ttftMs": 11680,
-       "totalMs": 11682,
-       "inTok": 4394,
-       "outTok": 5,
-       "buffered": false,
-       "httpStatus": 200,
-       "error": null,
-       "failureType": null
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 429,
+       "error": "HTTP 429 {\"error\":{\"message\":\"All available accounts are currently rate-limited. Please retry later.\",\"type\":",
+       "failureType": "http_error"
       },
       {
        "seq": 6,
-       "ok": true,
-       "ttftMs": 12094,
-       "totalMs": 12096,
-       "inTok": 4394,
-       "outTok": 5,
-       "buffered": false,
-       "httpStatus": 200,
-       "error": null,
-       "failureType": null
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 429,
+       "error": "HTTP 429 {\"error\":{\"message\":\"All available accounts are currently rate-limited. Please retry later.\",\"type\":",
+       "failureType": "http_error"
       },
       {
        "seq": 7,
-       "ok": true,
-       "ttftMs": 21059,
-       "totalMs": 21059,
-       "inTok": 4394,
-       "outTok": 5,
-       "buffered": false,
-       "httpStatus": 200,
-       "error": null,
-       "failureType": null
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 429,
+       "error": "HTTP 429 {\"error\":{\"message\":\"All available accounts are currently rate-limited. Please retry later.\",\"type\":",
+       "failureType": "http_error"
       },
       {
        "seq": 8,
-       "ok": true,
-       "ttftMs": 10629,
-       "totalMs": 10630,
-       "inTok": 4394,
-       "outTok": 5,
-       "buffered": false,
-       "httpStatus": 200,
-       "error": null,
-       "failureType": null
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": 429,
+       "error": "HTTP 429 {\"error\":{\"message\":\"All available accounts are currently rate-limited. Please retry later.\",\"type\":",
+       "failureType": "http_error"
       }
      ]
     }
    },
+   "referral": null,
    "slaSeries": [
     {
-     "h": "10-30 12:00",
+     "h": "12-08 18:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-30 18:00",
+     "h": "12-09 00:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 00:00",
+     "h": "12-09 06:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 06:00",
+     "h": "12-09 12:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 12:00",
+     "h": "12-09 18:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 18:00",
+     "h": "12-10 00:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 00:00",
+     "h": "12-10 06:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 06:00",
+     "h": "12-10 12:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 12:00",
+     "h": "12-10 18:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 18:00",
+     "h": "12-11 00:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-02 00:00",
-     "pct": 100,
-     "n": 1
+     "h": "12-11 06:00",
+     "pct": null,
+     "n": 0
     },
     {
-     "h": "11-02 06:00",
+     "h": "12-11 12:00",
      "pct": null,
      "n": 0
     }
    ],
    "perf": {
-    "successRate": 100,
+    "successRate": 0,
     "timeoutRate": 0,
-    "bufferedRate": 0,
-    "streamVerdict": "stream",
+    "bufferedRate": null,
+    "streamVerdict": "unknown",
     "streamCheck": {
      "prompt": "3 次取样·措辞各异(逐次 prompt 见 trials)",
      "trials": 3,
-     "streamed": 3,
+     "streamed": 0,
      "bufferedTrials": 0,
-     "bufferedPct": 0,
-     "verdict": "stream",
-     "lastError": null
+     "bufferedPct": null,
+     "verdict": "unknown",
+     "lastError": "HTTP 429 {\"error\":{\"message\":\"All available accounts are currently rate-limited. Please retry later.\",\"type\":"
     },
     "iters": 8,
-    "model": "gpt-5.5",
-    "at": "2026-10-10T14:38:44.577Z"
+    "model": "gpt-5.6-luna",
+    "at": "2026-11-13T02:56:45.395Z"
    },
    "fpDetail": {
-    "similarity": null,
-    "verdict": null,
-    "baseline": null,
+    "similarity": 89.1,
+    "verdict": "pass",
+    "baseline": "aixoras",
     "runs": null,
-    "at": null,
+    "at": "2026-11-03T10:43:44.161Z",
     "note": null
    },
-   "checks": 1,
+   "checks": 0,
    "commerce": {
-    "pay": null,
+    "pay": "支付宝",
     "ratio": "¥1 = 1 美元额度",
     "ratioNum": 1,
     "minTopUp": "¥5",
     "invoice": null,
     "refund": null,
     "src": "manual",
-    "at": "2026-10-17"
+    "at": "2026-11-03"
    },
    "effRatio": 1,
-   "effPrice": 0.18
+   "effPrice": 0.3
   }
  ],
  "details": {
   "memecode": {
    "score": {
-    "all": null,
-    "code": null,
+    "all": 86,
+    "code": 80,
     "office": null,
-    "drama": null,
+    "drama": 77,
     "biz": null
    },
    "coverage": {
-    "all": 0.15,
-    "code": 0.3,
-    "office": 0.3,
-    "drama": 0.25,
-    "biz": 0.1
+    "all": 0.7,
+    "code": 0.6,
+    "office": 0.55,
+    "drama": 0.65,
+    "biz": 0.5
    },
    "confidence": {
-    "all": 0,
-    "code": 0,
+    "all": 0.28,
+    "code": 0.24,
     "office": 0,
-    "drama": 0,
+    "drama": 0.26,
     "biz": 0
    },
    "lowConfidence": {
-    "all": false,
-    "code": false,
+    "all": true,
+    "code": true,
     "office": false,
-    "drama": false,
+    "drama": true,
     "biz": false
    },
    "promo": null,
    "commerce": {
-    "pay": null,
+    "pay": "支付宝",
     "ratio": "¥1 = 1 美元额度",
     "ratioNum": 1,
     "minTopUp": "¥5",
     "invoice": null,
     "refund": null,
     "src": "manual",
-    "at": "2026-10-17"
+    "at": "2026-11-03"
+   },
+   "cacheBars": [
+    92,
+    91.1
+   ],
+   "cacheDetail": {
+    "rate": 91.1,
+    "trials": 6,
+    "promptTokens": [
+     6888,
+     6888,
+     6888,
+     6888,
+     6888,
+     6888
+    ],
+    "cachedTokens": [
+     6272,
+     6272,
+     6272,
+     6272,
+     6272,
+     6272
+    ],
+    "note": "同 prompt 重复请求命中率 91.1%(第2~6轮,token 加权)",
+    "model": "gpt-5.6-sol",
+    "at": "2026-11-05T11:24:16.237Z"
    },
    "audit": {
-    "matchPct": null,
-    "verified": 0,
+    "matchPct": 100,
+    "verified": 20,
     "inject": null,
-    "stream": 0,
+    "stream": null,
     "consistency": null,
-    "lastAt": ""
+    "lastAt": "2026-11-03"
    },
    "metrics": {
-    "avail7d": 100,
-    "checks": 1,
+    "avail7d": null,
+    "checks": 0,
     "ttft": null,
     "ttftSamples": 0,
     "timeoutRate": 0,
-    "bufferedRate": 0,
+    "bufferedRate": null,
     "fingerprint": {
-     "similarity": null,
+     "similarity": 89.1,
      "baseline": "aixoras",
-     "verdict": "unknown"
+     "verdict": "pass"
     },
     "inject": null,
     "measuredGroup": {
-     "group": null,
-     "ratio": null,
-     "models": []
+     "group": "Codex-Pro不降智",
+     "ratio": 0.25,
+     "models": [
+      "gpt-5.6-sol"
+     ]
+    },
+    "modelsAvailable": 4,
+    "modelsTotal": 6
+   },
+   "rounds": [
+    {
+     "r": 1,
+     "model": "gpt-5.6-sol",
+     "in": 5937,
+     "cached": 5120,
+     "out": 260,
+     "should": "¥0.0187",
+     "actual": "¥0.0187",
+     "ok": 1
+    },
+    {
+     "r": 2,
+     "model": "gpt-5.6-sol",
+     "in": 4242,
+     "cached": 4096,
+     "out": 81,
+     "should": "¥0.0068",
+     "actual": "¥0.0068",
+     "ok": 1
+    },
+    {
+     "r": 3,
+     "model": "gpt-5.6-sol",
+     "in": 4244,
+     "cached": 4096,
+     "out": 58,
+     "should": "¥0.0060",
+     "actual": "¥0.0060",
+     "ok": 1
+    },
+    {
+     "r": 4,
+     "model": "gpt-5.6-sol",
+     "in": 4256,
+     "cached": 4096,
+     "out": 5,
+     "should": "¥0.0042",
+     "actual": "¥0.0042",
+     "ok": 1
+    },
+    {
+     "r": 5,
+     "model": "gpt-5.6-sol",
+     "in": 5230,
+     "cached": 4992,
+     "out": 5,
+     "should": "¥0.0054",
+     "actual": "¥0.0054",
+     "ok": 1
+    },
+    {
+     "r": 6,
+     "model": "gpt-5.6-sol",
+     "in": 5230,
+     "cached": 4992,
+     "out": 5,
+     "should": "¥0.0054",
+     "actual": "¥0.0054",
+     "ok": 1
+    },
+    {
+     "r": 7,
+     "model": "gpt-5.6-sol",
+     "in": 5230,
+     "cached": 4096,
+     "out": 5,
+     "should": "¥0.0111",
+     "actual": "¥0.0111",
+     "ok": 1
+    },
+    {
+     "r": 8,
+     "model": "gpt-5.6-sol",
+     "in": 4265,
+     "cached": 4096,
+     "out": 19,
+     "should": "¥0.0048",
+     "actual": "¥0.0048",
+     "ok": 1
+    },
+    {
+     "r": 9,
+     "model": "gpt-5.6-sol",
+     "in": 5230,
+     "cached": 4992,
+     "out": 5,
+     "should": "¥0.0054",
+     "actual": "¥0.0054",
+     "ok": 1
+    },
+    {
+     "r": 10,
+     "model": "gpt-5.6-sol",
+     "in": 5230,
+     "cached": 4992,
+     "out": 5,
+     "should": "¥0.0054",
+     "actual": "¥0.0054",
+     "ok": 1
+    },
+    {
+     "r": 11,
+     "model": "gpt-5.6-sol",
+     "in": 5230,
+     "cached": 4096,
+     "out": 5,
+     "should": "¥0.0111",
+     "actual": "¥0.0111",
+     "ok": 1
+    },
+    {
+     "r": 12,
+     "model": "gpt-5.6-sol",
+     "in": 4242,
+     "cached": 4096,
+     "out": 351,
+     "should": "¥0.0164",
+     "actual": "¥0.0164",
+     "ok": 1
+    },
+    {
+     "r": 13,
+     "model": "gpt-5.6-sol",
+     "in": 4414,
+     "cached": 3801,
+     "out": 5,
+     "should": "¥0.0072",
+     "actual": "¥0.0072",
+     "ok": 1
+    },
+    {
+     "r": 14,
+     "model": "gpt-5.6-sol",
+     "in": 5935,
+     "cached": 5248,
+     "out": 88,
+     "should": "¥0.0117",
+     "actual": "¥0.0117",
+     "ok": 1
+    },
+    {
+     "r": 15,
+     "model": "gpt-5.6-sol",
+     "in": 4240,
+     "cached": 4096,
+     "out": 255,
+     "should": "¥0.0130",
+     "actual": "¥0.0130",
+     "ok": 1
+    },
+    {
+     "r": 16,
+     "model": "gpt-5.6-sol",
+     "in": 5937,
+     "cached": 5120,
+     "out": 260,
+     "should": "¥0.0187",
+     "actual": "¥0.0187",
+     "ok": 1
+    },
+    {
+     "r": 17,
+     "model": "gpt-5.6-sol",
+     "in": 4244,
+     "cached": 4096,
+     "out": 172,
+     "should": "¥0.0101",
+     "actual": "¥0.0101",
+     "ok": 1
+    },
+    {
+     "r": 18,
+     "model": "gpt-5.6-sol",
+     "in": 4392,
+     "cached": 3801,
+     "out": 5,
+     "should": "¥0.0071",
+     "actual": "¥0.0071",
+     "ok": 1
+    },
+    {
+     "r": 19,
+     "model": "gpt-5.6-sol",
+     "in": 4392,
+     "cached": 3801,
+     "out": 5,
+     "should": "¥0.0071",
+     "actual": "¥0.0071",
+     "ok": 1
+    },
+    {
+     "r": 20,
+     "model": "gpt-5.6-sol",
+     "in": 4392,
+     "cached": 3801,
+     "out": 5,
+     "should": "¥0.0071",
+     "actual": "¥0.0071",
+     "ok": 1
     }
+   ],
+   "roundsMeta": {
+    "src": "站点消费日志 API(最新 20 笔)",
+    "pricing": "live /api/log/self",
+    "pulledAt": "2026-11-03T11:30:08.352Z"
    }
   }
  },

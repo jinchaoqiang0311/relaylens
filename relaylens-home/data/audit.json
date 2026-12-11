@@ -1,16 +1,895 @@
 {
   "meta": {
-    "generatedAt": "2026-11-02T06:28:49.448Z",
-    "weightsVersion": "2026-10-22.2",
+    "generatedAt": "2026-12-11T13:16:54.180Z",
+    "weightsVersion": "2026-11-05.1",
     "policy": "哈希链式追加日志:每条记录包含前一条的哈希,任意改写或删除都会使链校验失败。",
     "verify": "本地校验:tsx cli.ts audit verify(探针仓库开源,任何人可重放)"
   },
   "chain": {
     "ok": true,
-    "total": 201,
-    "head": "990adf33c3e1d7a8a7b385a37be49d4ff761a177ed582638615f4cdf086be368"
+    "total": 266,
+    "head": "c6475915093c5fa503dbba77392551ce5c6bc46616c95c432b3630ff5a6420c1"
   },
   "entries": [
+    {
+      "seq": 266,
+      "at": "2026-12-11T13:00:25.442Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "7998c5e2c9734e1e241f862ec8c048c5752492a51d8189b6d62798dbab7cd5ac"
+      },
+      "after": {
+        "hash": "b468ead0cb6a1ea37bd1abfa3fa5c61e4a5f7f89db6725b4eb87ffad85e76a46",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "c6475915093c5fa5"
+    },
+    {
+      "seq": 265,
+      "at": "2026-12-11T12:48:57.906Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "6e736da804f5a6afb764c22acaa823eb1abf73a217470e9e0686cbbaee457dba"
+      },
+      "after": {
+        "hash": "7998c5e2c9734e1e241f862ec8c048c5752492a51d8189b6d62798dbab7cd5ac",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "7edac2bc2ede77eb"
+    },
+    {
+      "seq": 263,
+      "at": "2026-12-11T12:48:57.498Z",
+      "actor": "probe",
+      "action": "site.base_url",
+      "target": "fluxionai",
+      "before": {
+        "base_url": "https://fluxionai.space"
+      },
+      "after": {
+        "base_url": "https://sidrune.ai"
+      },
+      "reason": "站点 fluxionai 接入端点变化",
+      "hash": "1510f1287a072dc4"
+    },
+    {
+      "seq": 262,
+      "at": "2026-11-16T13:30:17.710Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "1eeeffed2e8530510db4c67d9e7ba1adb0a4952da0173fc9096c2cfe2080b23a"
+      },
+      "after": {
+        "hash": "6e736da804f5a6afb764c22acaa823eb1abf73a217470e9e0686cbbaee457dba",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "cb124b49252751de"
+    },
+    {
+      "seq": 260,
+      "at": "2026-11-13T03:06:31.432Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "35e7f33532682263a03bced81ebc52980b37ac2ae43f7f672b6a6bc24fd537fd"
+      },
+      "after": {
+        "hash": "1eeeffed2e8530510db4c67d9e7ba1adb0a4952da0173fc9096c2cfe2080b23a",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "ee1b63e0f2ff85b4"
+    },
+    {
+      "seq": 259,
+      "at": "2026-11-13T02:19:36.043Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "3676808910e4cc220f6c0f010a1bcfb238b8b3701b36d52b68b542b6ea09b79a"
+      },
+      "after": {
+        "hash": "35e7f33532682263a03bced81ebc52980b37ac2ae43f7f672b6a6bc24fd537fd",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "e779e247176fafae"
+    },
+    {
+      "seq": 257,
+      "at": "2026-11-13T02:19:35.066Z",
+      "actor": "probe",
+      "action": "site.add",
+      "target": "tokenshop",
+      "before": null,
+      "after": {
+        "base_url": "https://vvvvvip.tststs.shop",
+        "commerce": null,
+        "declared": [
+          "claude分组:primary",
+          "gpt分组:primary"
+        ],
+        "directions": [
+          "text"
+        ],
+        "enabled": true,
+        "hasKey": true,
+        "parser": "newapi"
+      },
+      "reason": "新增在册站点 tokenshop(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
+      "hash": "4a731ad2cbc49e0b"
+    },
+    {
+      "seq": 256,
+      "at": "2026-11-12T11:13:44.776Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "1729a6c5ed89650db17175c37425449383ce7084e42f299c0846c8eb4fed3124"
+      },
+      "after": {
+        "hash": "3676808910e4cc220f6c0f010a1bcfb238b8b3701b36d52b68b542b6ea09b79a",
+        "note": "8 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:8 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "32c3da7eb006fe68"
+    },
+    {
+      "seq": 255,
+      "at": "2026-11-12T11:03:21.624Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "e0bd629e25d2c9475e6bdb842be1777899237965e1dcdd5f69101ed1bf1259e9"
+      },
+      "after": {
+        "hash": "1729a6c5ed89650db17175c37425449383ce7084e42f299c0846c8eb4fed3124",
+        "note": "8 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:8 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "23a5ef040ecb08c3"
+    },
+    {
+      "seq": 253,
+      "at": "2026-11-12T11:03:20.837Z",
+      "actor": "probe",
+      "action": "site.remove",
+      "target": "infistar",
+      "before": {
+        "removed": true
+      },
+      "after": null,
+      "reason": "站点 infistar 从在册列表移除 —— 移除会使其历史数据不再进入榜单,须留原因",
+      "hash": "50b9e8020a80e4f4"
+    },
+    {
+      "seq": 252,
+      "at": "2026-11-10T03:50:58.315Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "df518dd129cdf8c9eaefb0995bb16601cc6e438cfc14ffc1ba65a77065fdcb2f"
+      },
+      "after": {
+        "hash": "e0bd629e25d2c9475e6bdb842be1777899237965e1dcdd5f69101ed1bf1259e9",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "a4cbc0ec9ca21227"
+    },
+    {
+      "seq": 251,
+      "at": "2026-11-10T03:07:22.303Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "f70aaf47e1d1cec3a92573b1a7a27a2246f696e0da7f764196974d0709572ba2"
+      },
+      "after": {
+        "hash": "df518dd129cdf8c9eaefb0995bb16601cc6e438cfc14ffc1ba65a77065fdcb2f",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "0320688aca4a437b"
+    },
+    {
+      "seq": 250,
+      "at": "2026-11-10T02:58:25.758Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "c06191b61ffca8fe96df786b82ce853183eb21a3bf5c56c9b15ed076b1c05c25"
+      },
+      "after": {
+        "hash": "f70aaf47e1d1cec3a92573b1a7a27a2246f696e0da7f764196974d0709572ba2",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "d3343e0c9d39ef80"
+    },
+    {
+      "seq": 249,
+      "at": "2026-11-10T02:42:20.774Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "731cac4e33dcca1f351b4640508ef065e69371629f3603c486b3e4c7096efd09"
+      },
+      "after": {
+        "hash": "c06191b61ffca8fe96df786b82ce853183eb21a3bf5c56c9b15ed076b1c05c25",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "58029da10479bbaf"
+    },
+    {
+      "seq": 247,
+      "at": "2026-11-10T02:42:19.942Z",
+      "actor": "probe",
+      "action": "site.commerce",
+      "target": "infistar",
+      "before": {
+        "commerce": "[null,\"¥1 = 1 美元额度\",\"¥1\",null,null,\"manual\",\"2026-10-17\"]"
+      },
+      "after": {
+        "commerce": "[null,\"¥6.68 = 1 美元额度\",\"¥1\",null,null,\"manual\",\"2026-11-10\"]"
+      },
+      "reason": "站点 infistar 商业信息变更(榜单站名下方支付方式 logo 与详情页商业栏随之变化;来源标注决定它被读作「站方声明」还是「人工核实」)",
+      "hash": "e0dd345208d0d1ab"
+    },
+    {
+      "seq": 246,
+      "at": "2026-11-10T02:36:06.407Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "731017f324de86fb4e4e5df860f7155f73d6b20605b0a0b5d0e7edf0d8b75b58"
+      },
+      "after": {
+        "hash": "731cac4e33dcca1f351b4640508ef065e69371629f3603c486b3e4c7096efd09",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "c8bb4b0214fcdeb3"
+    },
+    {
+      "seq": 245,
+      "at": "2026-11-07T06:49:06.984Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "0e69bc50194096e0a5347dd34b7549f92e3a8027e90dad8eafffedea22afc3ad"
+      },
+      "after": {
+        "hash": "731017f324de86fb4e4e5df860f7155f73d6b20605b0a0b5d0e7edf0d8b75b58",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "bde66bd184d9b555"
+    },
+    {
+      "seq": 244,
+      "at": "2026-11-07T00:49:10.805Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "3cae5ce6fa786fc830601b720aea293a33c813d892c9da5fddb2b420e135f9a9"
+      },
+      "after": {
+        "hash": "0e69bc50194096e0a5347dd34b7549f92e3a8027e90dad8eafffedea22afc3ad",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "7a735fb985d30b98"
+    },
+    {
+      "seq": 243,
+      "at": "2026-11-06T18:49:09.198Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "9e4fb335676ada6906160f150c56494af7022796901f2cfb8204964db93d96ba"
+      },
+      "after": {
+        "hash": "3cae5ce6fa786fc830601b720aea293a33c813d892c9da5fddb2b420e135f9a9",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "0341eadebd8c2087"
+    },
+    {
+      "seq": 242,
+      "at": "2026-11-06T12:49:11.061Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "edaa75800c968fd24fb558b41e747a8dcf4b171a2de8bcc9972f3ef6dae30a7f"
+      },
+      "after": {
+        "hash": "9e4fb335676ada6906160f150c56494af7022796901f2cfb8204964db93d96ba",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "7bd83c7862c29495"
+    },
+    {
+      "seq": 241,
+      "at": "2026-11-06T06:49:09.507Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "7b089b5a5ab8edf575843e1693341ae813fe62b8a22ce0b130a1ec782cbe77be"
+      },
+      "after": {
+        "hash": "edaa75800c968fd24fb558b41e747a8dcf4b171a2de8bcc9972f3ef6dae30a7f",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "b4d97b61550d4d93"
+    },
+    {
+      "seq": 240,
+      "at": "2026-11-06T00:49:11.582Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "a54926757819c491070f0f5dd0f6fefac5510d29decad29eda14a175bceabdc7"
+      },
+      "after": {
+        "hash": "7b089b5a5ab8edf575843e1693341ae813fe62b8a22ce0b130a1ec782cbe77be",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "26240448b5ab3ab6"
+    },
+    {
+      "seq": 239,
+      "at": "2026-11-05T18:49:10.624Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "0fe0b768193450e63688ebf342cd166630f3823adacf0d0fbc113dd7eb57476b"
+      },
+      "after": {
+        "hash": "a54926757819c491070f0f5dd0f6fefac5510d29decad29eda14a175bceabdc7",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "7bc28528a97dcd4a"
+    },
+    {
+      "seq": 238,
+      "at": "2026-11-05T12:49:08.567Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "5d278ae0e0c71ba4004819c960c8ec73db2cfda999d4639c1a9d5b75fa7d6538"
+      },
+      "after": {
+        "hash": "0fe0b768193450e63688ebf342cd166630f3823adacf0d0fbc113dd7eb57476b",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "0548a729b156166c"
+    },
+    {
+      "seq": 237,
+      "at": "2026-11-05T11:27:14.500Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "5be64a5855a122960574ad2e9cbe3b54c28819a51a3ea5376346ce5dbe8a18bb"
+      },
+      "after": {
+        "hash": "5d278ae0e0c71ba4004819c960c8ec73db2cfda999d4639c1a9d5b75fa7d6538",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "75a125196c3df417"
+    },
+    {
+      "seq": 236,
+      "at": "2026-11-05T08:43:07.595Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "26765b4914e2b6ffe2422c42738cbc5295d86278b92e2cf594ac799c47f5f3f8"
+      },
+      "after": {
+        "hash": "5be64a5855a122960574ad2e9cbe3b54c28819a51a3ea5376346ce5dbe8a18bb",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "dbdb9dcb69402d57"
+    },
+    {
+      "seq": 235,
+      "at": "2026-11-04T18:49:08.049Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "214a2f663f6e0e9c33dd3a6dc4ada9dc07fd4263f3e3d055e29d9a5a78e50541"
+      },
+      "after": {
+        "hash": "26765b4914e2b6ffe2422c42738cbc5295d86278b92e2cf594ac799c47f5f3f8",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "c1f3355b574dbddb"
+    },
+    {
+      "seq": 234,
+      "at": "2026-11-04T16:06:56.851Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "526a5d62c7f6f6000f36dc4b4d706322b1613eeec5542c6911c9bbe17da0502d"
+      },
+      "after": {
+        "hash": "214a2f663f6e0e9c33dd3a6dc4ada9dc07fd4263f3e3d055e29d9a5a78e50541",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-05.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-05.1",
+      "hash": "2bdabacd54c73fab"
+    },
+    {
+      "seq": 232,
+      "at": "2026-11-04T16:06:56.015Z",
+      "actor": "probe",
+      "action": "weights.bump",
+      "target": "shared/weights.json",
+      "before": {
+        "version": "2026-11-04.1"
+      },
+      "after": {
+        "version": "2026-11-05.1"
+      },
+      "reason": "评分权重升版 2026-11-04.1 → 2026-11-05.1:全部历史评分口径变化,旧批次数据需重算才能同榜比较",
+      "hash": "201273ef160b0bc0"
+    },
+    {
+      "seq": 231,
+      "at": "2026-11-04T14:49:07.394Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "84d2b73772bb8c58487348ddc93b53091f0581123f5bc44aa602042fa14b797f"
+      },
+      "after": {
+        "hash": "526a5d62c7f6f6000f36dc4b4d706322b1613eeec5542c6911c9bbe17da0502d",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-04.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-04.1",
+      "hash": "3778b673e19afa5d"
+    },
+    {
+      "seq": 230,
+      "at": "2026-11-04T14:24:18.055Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "48f3020d5e8884ec90b24c1add5bbf4b8ca808627b113bc0f86cb1daf0526781"
+      },
+      "after": {
+        "hash": "84d2b73772bb8c58487348ddc93b53091f0581123f5bc44aa602042fa14b797f",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-04.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-04.1",
+      "hash": "4ae9d4d118d125ed"
+    },
+    {
+      "seq": 229,
+      "at": "2026-11-04T14:21:18.847Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "c438f96dfec470e3c7e01a46c1a208d6a6e513f155dc49625cbee5eeeac27585"
+      },
+      "after": {
+        "hash": "48f3020d5e8884ec90b24c1add5bbf4b8ca808627b113bc0f86cb1daf0526781",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-04.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-04.1",
+      "hash": "32f647c75e347ec7"
+    },
+    {
+      "seq": 228,
+      "at": "2026-11-04T13:49:06.376Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "c2374147a8ee16ea5930161f45c69f8cb7b1fc97e8cb2fca518189bf3ab226a4"
+      },
+      "after": {
+        "hash": "c438f96dfec470e3c7e01a46c1a208d6a6e513f155dc49625cbee5eeeac27585",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-04.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-04.1",
+      "hash": "0ab30252e283554b"
+    },
+    {
+      "seq": 227,
+      "at": "2026-11-04T13:27:01.888Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "da0924d0544c4321d8401d63affdac3e64cb175a7857a3398eb953f22048b910"
+      },
+      "after": {
+        "hash": "c2374147a8ee16ea5930161f45c69f8cb7b1fc97e8cb2fca518189bf3ab226a4",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-04.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-04.1",
+      "hash": "2828c18ab2676894"
+    },
+    {
+      "seq": 226,
+      "at": "2026-11-04T13:19:05.364Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "4943f17f9c56c2a83146bcf3fd3116829448db1d73817daddafd34c52146152d"
+      },
+      "after": {
+        "hash": "da0924d0544c4321d8401d63affdac3e64cb175a7857a3398eb953f22048b910",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-11-04.1"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-11-04.1",
+      "hash": "23ee0d9dff87f1d3"
+    },
+    {
+      "seq": 224,
+      "at": "2026-11-04T13:19:04.451Z",
+      "actor": "probe",
+      "action": "weights.threshold",
+      "target": "confidence",
+      "before": {
+        "min_health_checks": 12
+      },
+      "after": {
+        "min_health_checks": 6
+      },
+      "reason": "数据门槛调整(min_health_checks:12→6)—— 门槛决定谁有资格出分,属高敏感变更",
+      "hash": "a531463f6ac1bf38"
+    },
+    {
+      "seq": 223,
+      "at": "2026-11-04T13:19:04.444Z",
+      "actor": "probe",
+      "action": "weights.bump",
+      "target": "shared/weights.json",
+      "before": {
+        "version": "2026-10-22.2"
+      },
+      "after": {
+        "version": "2026-11-04.1"
+      },
+      "reason": "评分权重升版 2026-10-22.2 → 2026-11-04.1:全部历史评分口径变化,旧批次数据需重算才能同榜比较",
+      "hash": "7fe3bf31060a4e07"
+    },
+    {
+      "seq": 222,
+      "at": "2026-11-04T12:58:37.200Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "ad1a2a78a14158f61680165a62eb34bb7fc9af4a653f7ec8878ef2ec3e57bb20"
+      },
+      "after": {
+        "hash": "4943f17f9c56c2a83146bcf3fd3116829448db1d73817daddafd34c52146152d",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "07cb1a58111b380a"
+    },
+    {
+      "seq": 221,
+      "at": "2026-11-04T12:19:41.568Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "ee5ac04787739275093c66e3a877975615d59c9d85b7d5c2a798424f97f9ecaa"
+      },
+      "after": {
+        "hash": "ad1a2a78a14158f61680165a62eb34bb7fc9af4a653f7ec8878ef2ec3e57bb20",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "3c6c2d23f70a74b7"
+    },
+    {
+      "seq": 220,
+      "at": "2026-11-04T12:12:14.599Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "1b9f3e1c1218243d2465cc0a190bb7f9a9c8221288ae38c076fda116ca76dc0b"
+      },
+      "after": {
+        "hash": "ee5ac04787739275093c66e3a877975615d59c9d85b7d5c2a798424f97f9ecaa",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "c0c11538139acbf8"
+    },
+    {
+      "seq": 219,
+      "at": "2026-11-04T11:14:45.668Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "08acc300e16ada6cc3f221b58d1c874f1edb3e0f74dd1716450355af88589acf"
+      },
+      "after": {
+        "hash": "1b9f3e1c1218243d2465cc0a190bb7f9a9c8221288ae38c076fda116ca76dc0b",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "6efec5692fbd1ab7"
+    },
+    {
+      "seq": 218,
+      "at": "2026-11-04T11:03:13.302Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "d16ec755b3dc4018683f9ff69493b5c986bda0f79f9cd9770b1ee706097076ed"
+      },
+      "after": {
+        "hash": "08acc300e16ada6cc3f221b58d1c874f1edb3e0f74dd1716450355af88589acf",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "be7b65d7522a2bc7"
+    },
+    {
+      "seq": 216,
+      "at": "2026-11-04T10:11:36.940Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "8396007cd56972b1fa37b3e6c7576d394519fb6c79bbae492065af1484926b8f"
+      },
+      "after": {
+        "hash": "d16ec755b3dc4018683f9ff69493b5c986bda0f79f9cd9770b1ee706097076ed",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "68edb5616c5311e1"
+    },
+    {
+      "seq": 215,
+      "at": "2026-11-04T03:41:52.472Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "d82367f9967221c89af47feca3321c62d113a5091bbb4e3f0caf91be53925198"
+      },
+      "after": {
+        "hash": "8396007cd56972b1fa37b3e6c7576d394519fb6c79bbae492065af1484926b8f",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "69177a3af7d47f86"
+    },
+    {
+      "seq": 214,
+      "at": "2026-11-03T14:06:24.877Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "8ebf43ecd1de3fc21ac4c6cc25f94112986ecf101e781717d024fe516dfffb1f"
+      },
+      "after": {
+        "hash": "d82367f9967221c89af47feca3321c62d113a5091bbb4e3f0caf91be53925198",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "b3783f9c01a60329"
+    },
+    {
+      "seq": 212,
+      "at": "2026-11-03T11:38:05.379Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "0d64eb2de2ebc43c86e1712330777056f8a9d436d31bfafcafcde7d07728721c"
+      },
+      "after": {
+        "hash": "8ebf43ecd1de3fc21ac4c6cc25f94112986ecf101e781717d024fe516dfffb1f",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "394d06b1849224cd"
+    },
+    {
+      "seq": 210,
+      "at": "2026-11-03T11:38:04.558Z",
+      "actor": "probe",
+      "action": "site.commerce",
+      "target": "memecode",
+      "before": {
+        "commerce": "[null,\"¥1 = 1 美元额度\",\"¥5\",null,null,\"manual\",\"2026-10-17\"]"
+      },
+      "after": {
+        "commerce": "[[\"支付宝\"],\"¥1 = 1 美元额度\",\"¥5\",null,null,\"manual\",\"2026-11-03\"]"
+      },
+      "reason": "站点 memecode 商业信息变更(榜单站名下方支付方式 logo 与详情页商业栏随之变化;来源标注决定它被读作「站方声明」还是「人工核实」)",
+      "hash": "bdee7be4646ce36f"
+    },
+    {
+      "seq": 209,
+      "at": "2026-11-03T11:30:24.718Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "802b0372211b2e28d0d9813f1b596489eb0a6d1f39b4a669b671ea26da403b18"
+      },
+      "after": {
+        "hash": "0d64eb2de2ebc43c86e1712330777056f8a9d436d31bfafcafcde7d07728721c",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "d87979824a9ceb94"
+    },
+    {
+      "seq": 208,
+      "at": "2026-11-03T10:55:42.259Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "6cf55e88a9786d09fe55609ac74d4f0b9c64cd5b88d3c8e39374cd118a54cd4e"
+      },
+      "after": {
+        "hash": "802b0372211b2e28d0d9813f1b596489eb0a6d1f39b4a669b671ea26da403b18",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "27d88354ae981a1e"
+    },
+    {
+      "seq": 207,
+      "at": "2026-11-03T10:52:09.118Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "f8f506de043e0ae7c9ea128bc60c5aceab415d9adffabe26d37161732b7a353a"
+      },
+      "after": {
+        "hash": "6cf55e88a9786d09fe55609ac74d4f0b9c64cd5b88d3c8e39374cd118a54cd4e",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "213cea70682aedeb"
+    },
+    {
+      "seq": 206,
+      "at": "2026-11-03T03:06:08.570Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "8cc715285f3b53cd5b189e020dfed8836c842ce16690023eed5938c30b502183"
+      },
+      "after": {
+        "hash": "f8f506de043e0ae7c9ea128bc60c5aceab415d9adffabe26d37161732b7a353a",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "ebd1e78ecf8089f0"
+    },
+    {
+      "seq": 205,
+      "at": "2026-11-03T02:59:00.999Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "48081ca96e73b107c73e11e75d0759fcd90b583022699842e3391a124db69d42"
+      },
+      "after": {
+        "hash": "8cc715285f3b53cd5b189e020dfed8836c842ce16690023eed5938c30b502183",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "7bb2f0176f2a59b5"
+    },
+    {
+      "seq": 204,
+      "at": "2026-11-03T02:33:57.893Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "ca501d294df059afe441b34693becdae9b543fc39ed643dd193202e491a49eee"
+      },
+      "after": {
+        "hash": "48081ca96e73b107c73e11e75d0759fcd90b583022699842e3391a124db69d42",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "7af31709e9e4d199"
+    },
+    {
+      "seq": 203,
+      "at": "2026-11-02T13:58:27.220Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "8a2100b72090ac7dc9e99e1c903a89a33a6171e655249d59aefb14c7e6d76291"
+      },
+      "after": {
+        "hash": "ca501d294df059afe441b34693becdae9b543fc39ed643dd193202e491a49eee",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "05ac411fce11fd7c"
+    },
+    {
+      "seq": 202,
+      "at": "2026-11-02T13:53:42.328Z",
+      "actor": "probe",
+      "action": "data.publish",
+      "target": "data/sites.json",
+      "before": {
+        "hash": "48fd9b1814317e1392374c18a1451077448918e8a91f94529ff5f41012acb699"
+      },
+      "after": {
+        "hash": "8a2100b72090ac7dc9e99e1c903a89a33a6171e655249d59aefb14c7e6d76291",
+        "note": "9 实测站 + 3 参照系 · 权重 2026-10-22.2"
+      },
+      "reason": "前端数据发生变化并重新发布:9 实测站 + 3 参照系 · 权重 2026-10-22.2",
+      "hash": "dba0bddba4575ee0"
+    },
     {
       "seq": 201,
       "at": "2026-11-02T06:28:49.250Z",
@@ -1838,914 +2717,6 @@
       },
       "reason": "站点 uuapi 商业信息变更(榜单站名下方支付方式 logo 与详情页商业栏随之变化;来源标注决定它被读作「站方声明」还是「人工核实」)",
       "hash": "edee88dd867ecaf9"
-    },
-    {
-      "seq": 66,
-      "at": "2026-10-02T02:13:20.241Z",
-      "actor": "probe",
-      "action": "site.commerce",
-      "target": "aixoras",
-      "before": {
-        "commerce": "[[\"微信\",\"支付宝\"],null,null,null,null,\"manual\",\"2026-10-02\"]"
-      },
-      "after": {
-        "commerce": "[[\"微信\",\"支付宝\"],\"¥1 = 1 美元额度\",\"¥5\",null,null,\"manual\",\"2026-10-02\"]"
-      },
-      "reason": "站点 aixoras 商业信息变更(榜单站名下方支付方式 logo 与详情页商业栏随之变化;来源标注决定它被读作「站方声明」还是「人工核实」)",
-      "hash": "3d73db67bb3f8898"
-    },
-    {
-      "seq": 65,
-      "at": "2026-10-02T01:43:44.695Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "aa6e8e5cd89c4542199397b47bc2a4ef3e68b50a2051bcdb98ade3afcb182a88"
-      },
-      "after": {
-        "hash": "642ce3306e5eb43e945b24b0f6b27c49458810c12015c8b9ac0129ba4f4bc12a",
-        "note": "12 实测站 + 3 参照系 · 权重 2026-10-02.1"
-      },
-      "reason": "前端数据发生变化并重新发布:12 实测站 + 3 参照系 · 权重 2026-10-02.1",
-      "hash": "e0d20e1e0350e60b"
-    },
-    {
-      "seq": 64,
-      "at": "2026-10-02T01:42:10.864Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "e93dd6ad5c35ed5a5ae57ed729a0fd2d502bac61241eb5d1eb5479016b10385e"
-      },
-      "after": {
-        "hash": "aa6e8e5cd89c4542199397b47bc2a4ef3e68b50a2051bcdb98ade3afcb182a88",
-        "note": "12 实测站 + 3 参照系 · 权重 2026-10-02.1"
-      },
-      "reason": "前端数据发生变化并重新发布:12 实测站 + 3 参照系 · 权重 2026-10-02.1",
-      "hash": "699875228f577e3b"
-    },
-    {
-      "seq": 62,
-      "at": "2026-10-01T19:00:49.322Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "884741973c76f61c224f39c3fd09e75f5a1099bdb99f618553192c7ddb73b36f"
-      },
-      "after": {
-        "hash": "e93dd6ad5c35ed5a5ae57ed729a0fd2d502bac61241eb5d1eb5479016b10385e",
-        "note": "12 实测站 + 3 参照系 · 权重 2026-10-02.1"
-      },
-      "reason": "前端数据发生变化并重新发布:12 实测站 + 3 参照系 · 权重 2026-10-02.1",
-      "hash": "59ee0cc70f1b90b5"
-    },
-    {
-      "seq": 61,
-      "at": "2026-10-01T18:54:50.464Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "51bce3b93cef615a72343f3de646a3abff9aa0ee0a6a267ba7fff07e0674d0a4"
-      },
-      "after": {
-        "hash": "884741973c76f61c224f39c3fd09e75f5a1099bdb99f618553192c7ddb73b36f",
-        "note": "12 实测站 + 3 参照系 · 权重 2026-10-02.1"
-      },
-      "reason": "前端数据发生变化并重新发布:12 实测站 + 3 参照系 · 权重 2026-10-02.1",
-      "hash": "7d08405958058094"
-    },
-    {
-      "seq": 60,
-      "at": "2026-10-01T18:45:23.225Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "f55bdac410f67deaae017df52ada2b3bff57f581fd8cd5d1594d6716d22530e8"
-      },
-      "after": {
-        "hash": "51bce3b93cef615a72343f3de646a3abff9aa0ee0a6a267ba7fff07e0674d0a4",
-        "note": "12 实测站 + 3 参照系 · 权重 2026-10-02.1"
-      },
-      "reason": "前端数据发生变化并重新发布:12 实测站 + 3 参照系 · 权重 2026-10-02.1",
-      "hash": "740df3ea6812c37e"
-    },
-    {
-      "seq": 58,
-      "at": "2026-10-01T18:45:22.932Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "ricktoken",
-      "before": null,
-      "after": {
-        "base_url": "https://ricktoken.top",
-        "commerce": null,
-        "declared": null,
-        "directions": null,
-        "enabled": false,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 ricktoken(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "c39a8c9a0bf5a61e"
-    },
-    {
-      "seq": 57,
-      "at": "2026-10-01T18:45:22.918Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "totkn",
-      "before": null,
-      "after": {
-        "base_url": "https://totkn.com",
-        "commerce": null,
-        "declared": null,
-        "directions": null,
-        "enabled": false,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 totkn(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "eeef5f9ecbeb8716"
-    },
-    {
-      "seq": 56,
-      "at": "2026-10-01T18:45:22.905Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "hahacode",
-      "before": null,
-      "after": {
-        "base_url": "https://hahacode.com",
-        "commerce": null,
-        "declared": null,
-        "directions": null,
-        "enabled": false,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 hahacode(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "a86b6fa1d3723985"
-    },
-    {
-      "seq": 55,
-      "at": "2026-10-01T18:45:22.892Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "ebondai",
-      "before": null,
-      "after": {
-        "base_url": "https://ebondai.com",
-        "commerce": null,
-        "declared": null,
-        "directions": null,
-        "enabled": false,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 ebondai(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "3eacc1b70d0a05d7"
-    },
-    {
-      "seq": 54,
-      "at": "2026-10-01T18:45:22.872Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "toonflow",
-      "before": null,
-      "after": {
-        "base_url": "https://api.toonflow.net",
-        "commerce": null,
-        "declared": null,
-        "directions": [],
-        "enabled": true,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 toonflow(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "4bb06c2e01e7007c"
-    },
-    {
-      "seq": 53,
-      "at": "2026-10-01T18:45:22.855Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "jiuqingyun",
-      "before": null,
-      "after": {
-        "base_url": "https://ai.jiuqingyunapi.top",
-        "commerce": null,
-        "declared": null,
-        "directions": [],
-        "enabled": true,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 jiuqingyun(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "1ee2e374e237378f"
-    },
-    {
-      "seq": 52,
-      "at": "2026-10-01T18:45:22.842Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "fluxionai",
-      "before": null,
-      "after": {
-        "base_url": "https://fluxionai.space",
-        "commerce": null,
-        "declared": null,
-        "directions": [],
-        "enabled": true,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 fluxionai(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "38650c39d37fad6a"
-    },
-    {
-      "seq": 51,
-      "at": "2026-10-01T18:45:22.828Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "uuapi",
-      "before": null,
-      "after": {
-        "base_url": "https://uuapi.io",
-        "commerce": null,
-        "declared": null,
-        "directions": [],
-        "enabled": true,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 uuapi(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "bf14eb43483e8159"
-    },
-    {
-      "seq": 50,
-      "at": "2026-10-01T18:45:22.814Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "chatfire",
-      "before": null,
-      "after": {
-        "base_url": "https://api.chatfire.site",
-        "commerce": null,
-        "declared": null,
-        "directions": [],
-        "enabled": true,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 chatfire(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "86c64499af6ef632"
-    },
-    {
-      "seq": 49,
-      "at": "2026-10-01T18:45:22.800Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "boxying",
-      "before": null,
-      "after": {
-        "base_url": "https://www.boxying.com",
-        "commerce": null,
-        "declared": null,
-        "directions": [],
-        "enabled": true,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 boxying(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "6d741b215ca4a921"
-    },
-    {
-      "seq": 48,
-      "at": "2026-10-01T18:45:22.786Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "thinkai",
-      "before": null,
-      "after": {
-        "base_url": "https://www.thinkai.tv",
-        "commerce": null,
-        "declared": null,
-        "directions": [],
-        "enabled": true,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 thinkai(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "32d0f5af506c2d9a"
-    },
-    {
-      "seq": 47,
-      "at": "2026-10-01T18:45:22.773Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "memecode",
-      "before": null,
-      "after": {
-        "base_url": "https://memecode.de",
-        "commerce": null,
-        "declared": null,
-        "directions": [],
-        "enabled": true,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 memecode(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "dd3ddfcb24dc7597"
-    },
-    {
-      "seq": 46,
-      "at": "2026-10-01T18:45:22.760Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "api75",
-      "before": null,
-      "after": {
-        "base_url": "https://www.75api.com",
-        "commerce": null,
-        "declared": null,
-        "directions": [],
-        "enabled": true,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 api75(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "5232bf0d279c6c58"
-    },
-    {
-      "seq": 45,
-      "at": "2026-10-01T18:45:22.743Z",
-      "actor": "probe",
-      "action": "site.add",
-      "target": "wolfai",
-      "before": null,
-      "after": {
-        "base_url": "https://wolfai.top",
-        "commerce": null,
-        "declared": null,
-        "directions": [],
-        "enabled": true,
-        "hasKey": true,
-        "parser": "newapi"
-      },
-      "reason": "新增在册站点 wolfai(付费实测能力以 hasKey 布尔记录,不记录密钥或环境变量名)",
-      "hash": "b4700404870317a5"
-    },
-    {
-      "seq": 44,
-      "at": "2026-10-01T18:09:03.436Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "0b96791b857ecbd368859bea5b9925e4bb07a5c4ef1ea152480b18ed0fdcf83f"
-      },
-      "after": {
-        "hash": "f55bdac410f67deaae017df52ada2b3bff57f581fd8cd5d1594d6716d22530e8",
-        "note": "2 实测站 + 3 参照系 · 权重 2026-10-02.1"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 + 3 参照系 · 权重 2026-10-02.1",
-      "hash": "dc9d8e92cb4a858f"
-    },
-    {
-      "seq": 43,
-      "at": "2026-10-01T18:08:03.687Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "520500ab81a7a26b2d2767974667df61bafabda4a27089d7b85e78b89b60ece2"
-      },
-      "after": {
-        "hash": "0b96791b857ecbd368859bea5b9925e4bb07a5c4ef1ea152480b18ed0fdcf83f",
-        "note": "2 实测站 + 3 参照系 · 权重 2026-10-02.1"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 + 3 参照系 · 权重 2026-10-02.1",
-      "hash": "7670283770d61f57"
-    },
-    {
-      "seq": 42,
-      "at": "2026-10-01T18:06:12.818Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "180935c56ad1dbb49e724d15ff2ef1b319fb0fd853f0549c8fc0837a0b29f189"
-      },
-      "after": {
-        "hash": "520500ab81a7a26b2d2767974667df61bafabda4a27089d7b85e78b89b60ece2",
-        "note": "2 实测站 + 3 参照系 · 权重 2026-10-02.1"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 + 3 参照系 · 权重 2026-10-02.1",
-      "hash": "605160a58f300ec3"
-    },
-    {
-      "seq": 41,
-      "at": "2026-10-01T17:16:31.306Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "7b62dea8c71d2d2b7ae79a09eb1c33d304cd0de3e1cc3f3ddf27138c599f00e7"
-      },
-      "after": {
-        "hash": "180935c56ad1dbb49e724d15ff2ef1b319fb0fd853f0549c8fc0837a0b29f189",
-        "note": "2 实测站 · 权重 2026-10-02.1"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-10-02.1",
-      "hash": "d0346c377ae4a46f"
-    },
-    {
-      "seq": 39,
-      "at": "2026-10-01T17:16:31.152Z",
-      "actor": "probe",
-      "action": "weights.bump",
-      "target": "shared/weights.json",
-      "before": {
-        "version": "2026-09-30.6"
-      },
-      "after": {
-        "version": "2026-10-02.1"
-      },
-      "reason": "评分权重升版 2026-09-30.6 → 2026-10-02.1:全部历史评分口径变化,旧批次数据需重算才能同榜比较",
-      "hash": "b41f56e05eda535b"
-    },
-    {
-      "seq": 38,
-      "at": "2026-10-01T16:59:50.071Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "4050772e9cb95a7fcf041332c73efe53ff8ac22cd8c02f0dad877cc39324f253"
-      },
-      "after": {
-        "hash": "7b62dea8c71d2d2b7ae79a09eb1c33d304cd0de3e1cc3f3ddf27138c599f00e7",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "b69c017bc1d46440"
-    },
-    {
-      "seq": 36,
-      "at": "2026-10-01T16:59:49.920Z",
-      "actor": "probe",
-      "action": "site.commerce",
-      "target": "aicost",
-      "before": {
-        "commerce": null
-      },
-      "after": {
-        "commerce": "[[\"卡密\"],null,null,null,null,\"manual\",\"2026-10-02\"]"
-      },
-      "reason": "站点 aicost 商业信息变更(榜单站名下方支付方式 logo 与详情页商业栏随之变化;来源标注决定它被读作「站方声明」还是「人工核实」)",
-      "hash": "3408a912ed7abd10"
-    },
-    {
-      "seq": 35,
-      "at": "2026-10-01T16:59:49.902Z",
-      "actor": "probe",
-      "action": "site.commerce",
-      "target": "aixoras",
-      "before": {
-        "commerce": null
-      },
-      "after": {
-        "commerce": "[[\"微信\",\"支付宝\"],null,null,null,null,\"manual\",\"2026-10-02\"]"
-      },
-      "reason": "站点 aixoras 商业信息变更(榜单站名下方支付方式 logo 与详情页商业栏随之变化;来源标注决定它被读作「站方声明」还是「人工核实」)",
-      "hash": "38b2a977654bc292"
-    },
-    {
-      "seq": 34,
-      "at": "2026-10-01T13:17:38.387Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "fac869d2c03d9c35173893637c894ef69a3169395faf8f9fb399b5abb7e2b197"
-      },
-      "after": {
-        "hash": "4050772e9cb95a7fcf041332c73efe53ff8ac22cd8c02f0dad877cc39324f253",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "e6ba666a1f7b7f0f"
-    },
-    {
-      "seq": 33,
-      "at": "2026-10-01T10:27:13.070Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "b6fc5747014833d6a4a80c41d69c8d6b6624beebad081c3e6243824ee884456d"
-      },
-      "after": {
-        "hash": "fac869d2c03d9c35173893637c894ef69a3169395faf8f9fb399b5abb7e2b197",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "a064f9f1bf61927a"
-    },
-    {
-      "seq": 32,
-      "at": "2026-10-01T01:39:35.447Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "a4946b899aadfbb513a1265f5a856fe57119b3a55eb3a0e823eff2621dbf798d"
-      },
-      "after": {
-        "hash": "b6fc5747014833d6a4a80c41d69c8d6b6624beebad081c3e6243824ee884456d",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "ddaa3a7b90b155c7"
-    },
-    {
-      "seq": 31,
-      "at": "2026-10-01T00:58:55.942Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "c8439ec9d612b03ebfca11667ad3d72f05f41e39e454d385dc9f69e43ed51954"
-      },
-      "after": {
-        "hash": "a4946b899aadfbb513a1265f5a856fe57119b3a55eb3a0e823eff2621dbf798d",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "234480337aa8e9cc"
-    },
-    {
-      "seq": 30,
-      "at": "2026-10-01T00:30:37.115Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "320a7c5a46450064e1bd2c2b903ed013286052ac09720eae2d1e5067d13d8a40"
-      },
-      "after": {
-        "hash": "c8439ec9d612b03ebfca11667ad3d72f05f41e39e454d385dc9f69e43ed51954",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "5a92fc8be9c75ac1"
-    },
-    {
-      "seq": 29,
-      "at": "2026-09-30T17:04:45.126Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "3018d9e5dd43631598ca7f48e5959be1e301d142bde9c24157baa1e7a060deed"
-      },
-      "after": {
-        "hash": "320a7c5a46450064e1bd2c2b903ed013286052ac09720eae2d1e5067d13d8a40",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "795dac3cd579175c"
-    },
-    {
-      "seq": 28,
-      "at": "2026-09-30T16:36:13.294Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "cd2037095f5f1760049665ffbec29d64dc40629c5a3233bb8e5866a925b1e4d5"
-      },
-      "after": {
-        "hash": "3018d9e5dd43631598ca7f48e5959be1e301d142bde9c24157baa1e7a060deed",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "d0483105dbfd47aa"
-    },
-    {
-      "seq": 27,
-      "at": "2026-09-30T14:15:54.961Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "170c2ca9da2708929911dc8f7933b10a07288349e5d16d3ee20a89ea4bfcbec6"
-      },
-      "after": {
-        "hash": "cd2037095f5f1760049665ffbec29d64dc40629c5a3233bb8e5866a925b1e4d5",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "e52e16bd390df5b0"
-    },
-    {
-      "seq": 26,
-      "at": "2026-09-30T12:13:14.078Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "1341e22b8adf5cfecc5109986baab9d71d77518a077517707e55a140511834a9"
-      },
-      "after": {
-        "hash": "170c2ca9da2708929911dc8f7933b10a07288349e5d16d3ee20a89ea4bfcbec6",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "dd43d2203f9e50fb"
-    },
-    {
-      "seq": 24,
-      "at": "2026-09-30T08:40:38.343Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "5ac55e99091a031da9a58cd84dbd003b0f47cda52b4fa1b13fb978f5107d0b3b"
-      },
-      "after": {
-        "hash": "1341e22b8adf5cfecc5109986baab9d71d77518a077517707e55a140511834a9",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "dc6fd2296db5a438"
-    },
-    {
-      "seq": 23,
-      "at": "2026-09-30T08:12:20.234Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "009bf66595d02ea89c1d18907feafdffbda93a05e5e56d8960317c5ac2dc624d"
-      },
-      "after": {
-        "hash": "5ac55e99091a031da9a58cd84dbd003b0f47cda52b4fa1b13fb978f5107d0b3b",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "5b36c6e47591a4e6"
-    },
-    {
-      "seq": 21,
-      "at": "2026-09-30T08:12:20.146Z",
-      "actor": "probe",
-      "action": "site.declared",
-      "target": "aicost",
-      "before": {
-        "directions": null,
-        "groups": null
-      },
-      "after": {
-        "directions": [
-          "text"
-        ],
-        "groups": [
-          "claude-kiro渠道:primary",
-          "gpt-plus号池:primary",
-          "正价kiro/满血:primary",
-          "cursor-claude:primary",
-          "gemini-语言模型:primary",
-          "depsek:primary",
-          "grok语言:primary",
-          "gpt-pro号池:primary"
-        ]
-      },
-      "reason": "站点 aicost 声明变更(主攻方向/分组)—— 检测矩阵将按新声明定制",
-      "hash": "d87f34c521e15881"
-    },
-    {
-      "seq": 20,
-      "at": "2026-09-30T08:12:20.131Z",
-      "actor": "probe",
-      "action": "site.declared",
-      "target": "aixoras",
-      "before": {
-        "directions": null,
-        "groups": null
-      },
-      "after": {
-        "directions": [
-          "text",
-          "image"
-        ],
-        "groups": [
-          "特价Claude:special",
-          "Codex:primary",
-          "Claude-Max-外接:primary",
-          "GLM智谱:primary",
-          "Gemini 优质:primary",
-          "Gemini 生图:primary",
-          "Deepseek:primary",
-          "GPT 优质:primary",
-          "Grok:primary"
-        ]
-      },
-      "reason": "站点 aixoras 声明变更(主攻方向/分组)—— 检测矩阵将按新声明定制",
-      "hash": "cd20fab0f3b535bf"
-    },
-    {
-      "seq": 19,
-      "at": "2026-09-30T08:10:08.093Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "20578f82fc6f0578805b574af147848bc658d658c584a397ab6c88569f9c80bb"
-      },
-      "after": {
-        "hash": "009bf66595d02ea89c1d18907feafdffbda93a05e5e56d8960317c5ac2dc624d",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "e778975bfdd582b5"
-    },
-    {
-      "seq": 18,
-      "at": "2026-09-30T08:01:18.401Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "b0d8871b5a426e93301dcbd5ff9f34709a7c6fa271d2ae0f9af4cd302aea5595"
-      },
-      "after": {
-        "hash": "20578f82fc6f0578805b574af147848bc658d658c584a397ab6c88569f9c80bb",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "b973a241da0a7f01"
-    },
-    {
-      "seq": 16,
-      "at": "2026-09-30T04:55:57.268Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "6ae1e5262e58be5da602123df0b06bef4fb8ea1e3f997b7570b6dc1713b49c5b"
-      },
-      "after": {
-        "hash": "b0d8871b5a426e93301dcbd5ff9f34709a7c6fa271d2ae0f9af4cd302aea5595",
-        "note": "2 实测站 · 权重 2026-09-30.6"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.6",
-      "hash": "3cd081af68fb41a6"
-    },
-    {
-      "seq": 14,
-      "at": "2026-09-30T04:55:57.166Z",
-      "actor": "probe",
-      "action": "weights.bump",
-      "target": "shared/weights.json",
-      "before": {
-        "version": "2026-09-30.5"
-      },
-      "after": {
-        "version": "2026-09-30.6"
-      },
-      "reason": "评分权重升版 2026-09-30.5 → 2026-09-30.6:全部历史评分口径变化,旧批次数据需重算才能同榜比较",
-      "hash": "b094fcea1a48213c"
-    },
-    {
-      "seq": 13,
-      "at": "2026-09-30T04:24:50.947Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "21ba2113ed08860eeceaa5db184aaaae9f367e21f90b92e898f8ef53a5835631"
-      },
-      "after": {
-        "hash": "6ae1e5262e58be5da602123df0b06bef4fb8ea1e3f997b7570b6dc1713b49c5b",
-        "note": "2 实测站 · 权重 2026-09-30.5"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-30.5",
-      "hash": "fe044a7082ca1515"
-    },
-    {
-      "seq": 11,
-      "at": "2026-09-30T04:24:50.829Z",
-      "actor": "probe",
-      "action": "weights.bump",
-      "target": "shared/weights.json",
-      "before": {
-        "version": "2026-09-29.4"
-      },
-      "after": {
-        "version": "2026-09-30.5"
-      },
-      "reason": "评分权重升版 2026-09-29.4 → 2026-09-30.5:全部历史评分口径变化,旧批次数据需重算才能同榜比较",
-      "hash": "ee7065c7382e2d92"
-    },
-    {
-      "seq": 10,
-      "at": "2026-09-30T02:15:56.646Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "bdaf5a51aab2b0247f1baa5f042a19fbf830b761254bc0f0952bf678226272cb"
-      },
-      "after": {
-        "hash": "21ba2113ed08860eeceaa5db184aaaae9f367e21f90b92e898f8ef53a5835631",
-        "note": "2 实测站 · 权重 2026-09-29.4"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-29.4",
-      "hash": "79e29667b4862a82"
-    },
-    {
-      "seq": 9,
-      "at": "2026-09-30T02:15:27.441Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "38887a65e5ffa1a2760f550cadf9f53b0a8884eb42d17c61635c0190cd1ca8db"
-      },
-      "after": {
-        "hash": "bdaf5a51aab2b0247f1baa5f042a19fbf830b761254bc0f0952bf678226272cb",
-        "note": "2 实测站 · 权重 2026-09-29.4"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-29.4",
-      "hash": "b1d333ca9284a06b"
-    },
-    {
-      "seq": 8,
-      "at": "2026-09-30T01:36:35.135Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "915dbf95f9546f7e64ed61fb995cb58bb61d9b360e322305c8d3379d118dc5eb"
-      },
-      "after": {
-        "hash": "38887a65e5ffa1a2760f550cadf9f53b0a8884eb42d17c61635c0190cd1ca8db",
-        "note": "2 实测站 · 权重 2026-09-29.4"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-29.4",
-      "hash": "d1662399d6682d04"
-    },
-    {
-      "seq": 7,
-      "at": "2026-09-30T01:19:36.449Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "c6328b60f74eef93ca5b6f115e26d26d1c03769ff8a29b4cc68465c71c0ad1d8"
-      },
-      "after": {
-        "hash": "915dbf95f9546f7e64ed61fb995cb58bb61d9b360e322305c8d3379d118dc5eb",
-        "note": "2 实测站 · 权重 2026-09-29.4"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-29.4",
-      "hash": "f413855082bc69e9"
-    },
-    {
-      "seq": 6,
-      "at": "2026-09-30T01:18:19.273Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": {
-        "hash": "b74fca879787b368a1cf418d7254ac5e0773920dadac7ae6a8ddcbdc7e17dff1"
-      },
-      "after": {
-        "hash": "c6328b60f74eef93ca5b6f115e26d26d1c03769ff8a29b4cc68465c71c0ad1d8",
-        "note": "2 实测站 · 权重 2026-09-29.4"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-29.4",
-      "hash": "8d9bc1131378b6cc"
-    },
-    {
-      "seq": 5,
-      "at": "2026-09-30T01:10:00.627Z",
-      "actor": "probe",
-      "action": "data.publish",
-      "target": "data/sites.json",
-      "before": null,
-      "after": {
-        "hash": "b74fca879787b368a1cf418d7254ac5e0773920dadac7ae6a8ddcbdc7e17dff1",
-        "note": "2 实测站 · 权重 2026-09-29.4"
-      },
-      "reason": "前端数据发生变化并重新发布:2 实测站 · 权重 2026-09-29.4",
-      "hash": "eb3a2864066de0f8"
     }
   ]
 }

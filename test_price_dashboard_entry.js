@@ -35,7 +35,7 @@ for (const f of pages) {
   if (/href="\/price\//.test(h)) withPrice++;
 }
 ok(stale === 0, "无旧页链接/占位符残留(异常 " + stale + " 处)");
-ok(withPrice >= pages.length - 2, "几乎每页都有 /price/ 入口(仅 404/auth 可豁免,实际 " + withPrice + "/" + pages.length + ")");
+ok(withPrice >= pages.length - 3, "几乎每页都有 /price/ 入口(仅 404/auth/admin 内部页可豁免,实际 " + withPrice + "/" + pages.length + ")");
 /* 坑位页深链 */
 const pf = fs.readFileSync(DIR + "pitfalls.html", "utf8");
 ok(pf.includes('href="/price/#cmp:gpt-5.6-sol"'), "pitfalls 深链直达看板 /price/#cmp:gpt-5.6-sol");

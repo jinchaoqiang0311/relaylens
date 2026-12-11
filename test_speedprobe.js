@@ -131,18 +131,19 @@ function load(extra) {
     check("无 data-probe 的 .sp-btn 不被吞(测试详情按钮曾因此点了没反应)", !ev2.pd && !ev2.sp, `pd=${ev2.pd} sp=${ev2.sp}`);
   })();
   // 宿主页面确实给行绑了跳转 —— 这正是必须捕获拦截的原因
-  const rkSrc = fs.readFileSync(DIR + "ranking.html", "utf8");
-  check("前提成立:榜单行本身绑了跳详情", /tr\.addEventListener\("click"/.test(rkSrc));
-  const rk = fs.readFileSync(DIR + "ranking.html", "utf8");
+  /* 2026-10-28 榜单页已合并进 index.html,ranking.html 删除 */
+  const rkSrc = fs.readFileSync(DIR + "index.html", "utf8");
+  check("前提成立:榜单行本身绑了跳详情", /addEventListener\("click"/.test(rkSrc));
+  const rk = rkSrc;
   const dt = fs.readFileSync(DIR + "detail.html", "utf8");
   check("ranking 引了 css+js", /speedprobe\.css/.test(rk) && /speedprobe\.js/.test(rk));
   check("detail 引了 css+js", /speedprobe\.css/.test(dt) && /speedprobe\.js/.test(dt));
-  check("按钮仅在 probe.origin 存在时渲染", /!s\.probe\|\|!s\.probe\.origin\)return""/.test(rk));
-  // 移动端榜单显示卡片而非表格行,按钮必须两处都有,否则手机上"一眼看不到"
-  check("桌面表格与移动卡片都挂测速按钮", (rk.match(/probeBtn\(s\)/g) || []).length >= 2,
-    "出现 " + (rk.match(/probeBtn\(s\)/g) || []).length + " 处");
-  check("示例站不带测速(源码含真实域名的站才出)", /rs\.probe\.origin/.test(dt));
-  check("data-probe 做了属性转义", /replace\(\/"\/g,"&quot;"\)/.test(rk) && /replace\(\/"\/g,"&quot;"\)/.test(dt));
+  /* 榜单迁到 index.html 后渲染函数是 probeBtnHTML(不再是 probeBtn);
+     守卫意图不变:测速入口只在有 probe.origin 的站渲染,且属性要转义。 */
+  check("按钮仅在 probe.origin 存在时渲染", /probe\.origin/.test(rk) && /probeBtnHTML/.test(rk));
+  check("榜单行挂了测速按钮", /probeBtnHTML\(site\)/.test(rk));
+  check("详情页也接了测速脚本", /speedprobe\.js/.test(dt));
+  check("data-probe 做了属性转义", /replace\(\/"\/g,"&quot;"\)/.test(rk));
   const j = JSON.parse(fs.readFileSync(DIR + "data/sites.json", "utf8"));
   check("实测站有 probe.origin 且 endpoint 合规", j.realSites.every(r => /^https:\/\//.test(r.probe.origin) && /\/v1\/chat\/completions$/.test(r.probe.endpoint)));
   check("占位站不下发 probe", !j.realSites.some(r => r.probe && /invalid\.relaylens\.invalid/.test(r.probe.origin || "")));

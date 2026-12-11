@@ -66,8 +66,12 @@
  .metric-value small{font-size:11px;font-weight:550;color:var(--muted)}
  .metric-trend{font-size:10px;color:var(--green);margin-left:auto;font-weight:650}
  .workspace-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:11px;flex-wrap:wrap}
- .section-title{display:flex;align-items:center;gap:9px}
+ .section-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
  .section-title h2{font-size:16px;margin:0;font-weight:700}
+ /* 实测分组 ≠ 最低倍率组的醒目引导:琥珀底在绿色主题里最跳,整块可点,不等同于告警 */
+ .lowprice-hint{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:650;color:var(--amber);background:var(--amber-soft);border:1px solid #efd9a4;border-radius:6px;padding:3px 9px;white-space:nowrap;transition:background .15s,border-color .15s}
+ .lowprice-hint:hover{background:#ffebbd;border-color:#e6c884}
+ .lowprice-hint b{color:var(--green-strong);text-decoration:underline;text-underline-offset:2px}
  .count{color:var(--muted);font-size:11px}
  .outline-link{border:0;background:transparent;color:var(--green);cursor:pointer;font-size:12px;font-weight:650;padding:6px 0}
  .outline-link:hover{color:var(--green-strong);text-decoration:underline}
@@ -90,6 +94,10 @@
  .table-scroll{overflow-x:auto}
  table{width:100%;border-collapse:collapse;text-align:left}
  .comparison-table{min-width:1080px}
+/* 2026-11-12 用户要求隐藏「测试状态」列:只隐藏表头首列与数据行的 .health-col。
+   空态/加载失败/实测详情面板行是 colspan 单元格(无 .health-col),不受影响;可见列数 11→10。 */
+.comparison-table > thead > tr > th:first-child,
+.comparison-table > tbody > tr > td.health-col{display:none}
  th{height:38px;color:#75817c;background:#f8faf8;border-bottom:1px solid var(--line);font-size:10px;font-weight:700;padding:0 12px;white-space:nowrap}
  td{padding:11px 12px;border-bottom:1px solid #e8eeea;vertical-align:middle;font-size:12px}
  tbody tr:last-child td{border-bottom:0}
@@ -104,6 +112,13 @@
  .score-meter i{display:block;height:100%;border-radius:inherit;background:#4b9e7e}
  .score-meter i.mid{background:#d59c3c}
  .score-meter i.low{background:#c85d54}
+.model-basis{font-size:10px;line-height:1.3;margin-top:3px;color:var(--muted);cursor:help}
+.model-basis.model-basis-ok{color:var(--green-strong);font-weight:600}
+.score-toggle{cursor:pointer;border-bottom:1px dashed currentColor}
+.fx-btn{cursor:pointer;font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.fx-btn[aria-expanded="true"]{background:var(--soft)}
+#fx-pop{position:fixed;z-index:60;max-width:min(560px,calc(100vw - 24px));background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 34px rgba(23,33,31,.16);padding:12px 14px;max-height:70vh;overflow:auto}
+.fx-scene{color:var(--green-strong);font-weight:700;background:var(--soft);padding:1px 7px;border-radius:6px;margin-right:4px}
  .truth-cell{min-width:104px}
  .truth-tag,.status-tag{display:inline-flex;align-items:center;gap:4px;border-radius:4px;padding:3px 7px;font-size:10px;font-weight:700;white-space:nowrap}
  .truth-consistent{color:var(--green-strong);background:var(--green-soft)}
@@ -113,25 +128,34 @@
  .status-good{color:var(--green-strong);background:var(--green-soft)}
  .status-watch{color:var(--amber);background:var(--amber-soft)}
  .status-unknown{color:#5f6b66;background:#edf1ef}
+ .health-col{text-align:center}
+ .model-avail{font-size:9px;line-height:1.15;color:#5f6b66;margin-top:3px;white-space:nowrap}
  .provider-main{display:flex;align-items:center;gap:9px}
  .provider-logo{width:31px;height:31px;border-radius:7px;flex:0 0 31px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#184b3f;background:#deeee6}
  .provider-logo.blue{background:#e3edf8;color:#2c5d8f}
  .provider-logo.orange{background:#fbecda;color:#8a591b}
  .provider-logo.violet{background:#efe8f7;color:#684e84}
+ .provider-logo.has-img{background:#fff;border:1px solid #e4eae7;overflow:hidden;padding:2px}
+ .provider-logo img{width:100%;height:100%;object-fit:contain;display:block}
  .provider-name{font-size:12px;font-weight:700;line-height:1.2;margin-bottom:3px}
  .provider-meta{color:var(--muted);font-size:10px}
  .provider-meta+.provider-meta{margin-top:2px}
  .pay-icon{height:13px;width:13px;vertical-align:-3px;margin-right:1px;border-radius:3px}
  .price-primary{font-size:13px;font-weight:710;font-variant-numeric:tabular-nums;white-space:nowrap}
- /* 口径标注 chip:标价(看板实时)与实测到手(探针快照)并存,谁是谁一目了然 */
+ /* 口径标注 chip(2026-11-12 起不再渲染):口径说明改挂 .price-primary 的 title,样式保留备用 */
  .src-chip{display:inline-block;font-size:8.5px;font-weight:600;padding:0 4px;border-radius:4px;background:var(--brand-soft);color:var(--brand-deep);vertical-align:1px;white-space:nowrap}
  .src-chip.src-audit{background:#eef2ef;color:var(--sub)}
 .grp-cell{min-width:96px}
 .grp-note{font-size:8.5px;color:var(--warn);font-weight:600;margin-top:2px;white-space:nowrap;letter-spacing:.2px}
-.grp-btn{font-size:9.5px;font-weight:600;color:var(--brand);background:var(--brand-soft);border:0;border-radius:5px;padding:1px 6px;cursor:pointer;font-family:inherit}
+/* 2026-11-12:按钮移到分组信息下方,留一点呼吸空间 */
+.grp-btn{font-size:9.5px;font-weight:600;color:var(--brand);background:var(--brand-soft);border:0;border-radius:5px;padding:1px 6px;margin-top:5px;cursor:pointer;font-family:inherit}
  .grp-btn:hover{background:#d3e8de}
- .grp-drawer{display:none;margin-top:5px;padding:5px 8px;background:#fbfcfb;border:1px solid var(--line);border-radius:7px;min-width:190px}
- .grp-drawer.open{display:block}
+ /* 2026-11-12:默认只显示实测模型所在分组(.cur),其余组收起;点下方的展开标志才出全部分组 */
+ .grp-drawer{display:block;padding:5px 8px;background:#fbfcfb;border:1px solid var(--line);border-radius:7px;min-width:190px}
+ .grp-drawer .grp-row:not(.cur){display:none}
+ .grp-drawer.open .grp-row{display:flex}
+ /* 常驻图例:默认只显示一行实测分组时也要能看懂 × 与两个价格各是什么 */
+ .grp-legend{font-size:9px;color:var(--muted);padding:0 0 3px;margin-bottom:2px;border-bottom:1px dashed var(--line);white-space:nowrap}
  .grp-row{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--sub);padding:2.5px 0}
  .grp-row .gn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
  .grp-row .gp{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -147,6 +171,18 @@
  /* 操作列:详情 + 测速直达 竖排(与榜单页 op-col 同构,尺寸适配本页紧凑表) */
  .op-stack{display:flex;flex-direction:column;gap:5px;align-items:stretch}
  .op-stack .sp-btn{width:100%;justify-content:center;font-size:10px;padding:3px 8px;border-radius:7px}
+ /* 操作列冻结(2026-11-12):表格 min-content 宽于容器时最后一列被 .table-shell 的
+    overflow:hidden 裁在可视区外(1280 视口实测表格 1303px / 容器 1215px)。
+    ① 常规笔记本视口收紧左右内边距让整表放下;② 更窄/缩放时把操作列钉在滚动区右缘,
+    横滚看其它列也不会丢掉「站点详情 / 测速直达」。 */
+ @media (max-width:1400px){
+  .comparison-table > thead > tr > th,
+  .comparison-table > tbody > tr > td{padding-left:7px;padding-right:7px}
+ }
+ .comparison-table > thead > tr > th:last-child,
+ .comparison-table > tbody > tr:not(.recon-row) > td:last-child{position:sticky;right:0;z-index:2;background:#fff;box-shadow:-6px 0 10px -8px rgba(16,32,24,.25)}
+ .comparison-table > thead > tr > th:last-child{background:#f8faf8;z-index:3}
+ .comparison-table > tbody > tr:not(.recon-row):hover > td:last-child{background:#f8fbf9}
  .table-footer{min-height:42px;padding:9px 13px;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--muted);background:#fcfdfc;border-top:1px solid var(--line);font-size:10px;flex-wrap:wrap}
  .table-footer strong{color:var(--ink)}
  .legend{display:flex;gap:11px;align-items:center}
@@ -169,12 +205,17 @@
  .recon-table td{padding:5px 10px 5px 0;border-bottom:1px solid var(--soft);color:var(--ink);white-space:nowrap}
  .recon-bad{color:var(--red);font-weight:700}
  .recon-note{font-size:10px;color:var(--muted)}
- .ref-strip{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 15px}
- .ref-strip h3{font-size:12px;margin:0 0 9px;font-weight:700;color:#3d4a44}
- .ref-row{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:11px;color:#4e5d56}
- .ref-row b{color:var(--ink);font-variant-numeric:tabular-nums}
- .ref-row .tag{font-size:9px;color:#5f6b66;background:#edf1ef;border-radius:3px;padding:1px 6px;margin-right:6px}
-  .plain-section{border-top:1px solid var(--line);padding-top:14px}
+ .official-strip{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 15px}
+.official-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.official-head h3{font-size:12px;margin:0;font-weight:700;color:#3d4a44}
+.official-head .of-model{font-size:11px;color:var(--muted)}
+.official-head .of-model b{color:var(--ink)}
+.official-body{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:11px;color:#4e5d56}
+.official-body .of-cell{display:inline-flex;align-items:baseline;gap:5px}
+.official-body .of-cell b{color:var(--ink);font-variant-numeric:tabular-nums;font-size:13px}
+.of-tag{font-size:9px;color:#5f6b66;background:#edf1ef;border-radius:3px;padding:1px 6px}
+.of-na{font-size:11px;color:var(--muted)}
+ .plain-section{border-top:1px solid var(--line);padding-top:14px}
  .plain-section h2{font-size:15px;margin:0 0 12px;font-weight:700}
        .signal-row{display:flex;align-items:center;gap:9px;margin:9px 0;font-size:10px;color:#596761}
  .signal-row label{width:88px}
@@ -215,9 +256,14 @@
  <span class="brand-name">Relay<span>Lens</span></span>
  </a>
  <nav class="nav-links" aria-label="主导航"><a href="index.html" class="active" aria-current="page">选站比价</a><a href="/price/">模型比价</a><a href="selector.html">选型顾问</a><a href="blacklist.html">避雷黑名单</a><a href="pitfalls.html">避坑指南</a><a href="method.html">方法论</a><a href="tools.html">自测工具箱</a></nav>
- <div class="top-actions">
- <a class="primary-button" href="api.html">数据 API ↗</a>
- </div>
+<!-- global-actions -->
+<div class="rl-actions" role="group" aria-label="全站快捷入口">
+ <a class="rl-act" href="api.html">数据 API</a>
+ <a class="rl-act" href="onboarding.html">站长入驻</a>
+ <a class="rl-act" href="claim.html">认领站点</a>
+ <button class="rl-act rl-act-primary" type="button" data-rl-login>登录 / 注册</button>
+</div>
+<!-- /global-actions -->
  </div>
 </header>
 
@@ -249,7 +295,7 @@
  </div>
 
  <div class="workspace-head">
- <div class="section-title"><h2>中转站价格与服务表现</h2><span class="count" id="result-count">加载中…</span></div>
+ <div class="section-title"><h2>按模型对比到手价与账单级实测</h2><span class="count" id="result-count">加载中…</span><a class="lowprice-hint" href="/price/" title="本表默认展示的是实测(主口径)分组,不是最低倍率组;到模型比价看板可查看该模型全部分组的最低价">实测分组非最低倍率组，找最低价点这里 <b>模型比价 →</b></a></div>
  <a class="outline-link" href="method.html">指标口径与证据等级 →</a>
  </div>
 
@@ -263,6 +309,8 @@
  <button type="button" data-scene="drama" aria-pressed="false">剧本创作</button>
  <button type="button" data-scene="biz" aria-pressed="false">企业</button>
  </div>
+ <button type="button" class="fx-btn" id="fx-btn" aria-expanded="false" aria-controls="fx-pop" title="展示当前场景的评分公式与各指标权重(数据来自 weights.json,与方法论页同源)">评分公式 ⓘ</button>
+ <div id="fx-pop" hidden></div>
  <label class="filter-check"><input id="tested-only" type="checkbox"> 只看账单级实测</label>
  <span class="filter-spacer"></span>
  <div class="select-wrap"><select id="sort-select" aria-label="排序方式">
@@ -277,11 +325,11 @@
  <div class="table-scroll">
  <table class="comparison-table">
  <thead><tr>
- <th style="width:40px">测试状态</th>
+ <th style="width:76px">测试状态</th>
  <th>中转站</th>
- <th>综合评分</th>
+ <th title="评分按站点聚合(五类实测信号按场景权重汇总),衡量站点整体而非单个模型,因此不随所选模型变化;每个分数下的实测样本数可在单元格上悬停查看,并可按批次号回溯。">综合评分</th>
  <th>模型真伪</th>
- <th>实测分组</th>
+ <th title="默认只展示该模型实测(主口径)分组的报价;该站没有实测分组标记时展示默认分组,并在悬停中如实标明。点分组信息下方的展开标志查看全部分组,按自己 key 绑定的分组对号入座。每组格式:× 组倍率 · 入 输入单价 · 出 输出单价,价格单位均为每百万 Token">实测分组</th>
  <th id="price-heading">到手价 / 百万输入 Token</th>
  <th>近 7 日可用率</th>
  <th>首字延迟 P50</th>
@@ -295,14 +343,15 @@
  <div class="table-footer">
  <div class="legend"><span><i class="legend-dot"></i>已实测</span><span><i class="legend-dot amber"></i>样本有限 / 需留意</span><span><i class="legend-dot gray"></i>仅监测</span></div>
  <span id="price-note">到手价 = 站方公示额度价 × 分组倍率 × 站方声明充值比例(三因子);输出、缓存与充值比例请进详情核对。</span>
- 
+
  </div>
  </div>
 
- <div class="ref-strip" id="ref-strip" hidden>
- <h3>官方直连 / 聚合参照(不参与中转站排名)</h3>
- <div class="ref-row" id="ref-rows"></div>
+ <div class="official-strip" id="official-strip">
+ <div class="official-head"><h3>官方直连价格参照</h3><span class="of-model">当前模型 <b id="of-model">—</b></span></div>
+ <div class="official-body" id="of-body"><span class="of-na">正在读取比价看板…</span></div>
  </div>
+
 
  <aside class="plain-section">
  <h2>样本健康概览</h2>
@@ -326,10 +375,22 @@
 <script src="assets/rl-common.js?v=202611011"></script>
 <script>
 (function(){
- var SITES=[], REFS=[], TABS=[], DETAILS={}, EVID={};
+ var SITES=[], TABS=[], DETAILS={}, EVID={}, DATA_VER='';
  var state={query:"",model:null,scene:"all",testedOnly:false,sort:"score"};
  var SCENE_LABEL={all:"综合",code:"编程",office:"办公",drama:"剧本创作",biz:"企业"};
  var TONES=["","blue","orange","violet"];
+ /* 收录站点的真实 logo(源站声明的图标资源,本地归档避免外链失效);无归档站点仍用字母缩写 */
+ var SITE_LOGOS={
+  "aixoras":"assets/logos/aixoras.png",
+  "aicost":"assets/logos/aicost.png",
+  "memecode":"assets/logos/memecode.ico",
+  "uuapi":"assets/logos/uuapi.svg",
+  "fluxionai":"assets/logos/fluxionai.svg",
+  "hahacode":"assets/logos/hahacode.svg",
+  "uptoken":"assets/logos/uptoken.svg",
+  "heyroute":"assets/logos/heyroute.png",
+  "tokenshop":"assets/logos/tokenshop.png"
+ };
  function $(id){return document.getElementById(id);}
  function setTxt(id,v){var e=$(id);if(e)e.textContent=v;}
  function setHtml(id,v){var e=$(id);if(e)e.innerHTML=v;}
@@ -338,6 +399,11 @@
  function p(n){return (n<10?"0":"")+n;}return (d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());}
  function fmtPrice(v){if(v==null||!isFinite(v))return "—";return v>=100?String(Math.round(v)):v>=10?(Math.round(v*10)/10):(Math.round(v*100)/100);}
  function tone(name){var h=0;for(var i=0;i<String(name).length;i++)h=(h*31+String(name).charCodeAt(i))>>>0;return TONES[h%TONES.length];}
+ function logoHTML(site){
+  var p=SITE_LOGOS[String(site.name).toLowerCase()];
+  return p?'<span class="provider-logo has-img"><img src="'+p+'" alt="'+esc(site.name)+' logo" loading="lazy"></span>'
+          :'<span class="provider-logo '+tone(site.name)+'">'+esc(abbr(site.name))+'</span>';
+ }
  function abbr(name){name=String(name||"?");return name.length>2?name.slice(0,2):name;}
 
  function curTab(){for(var i=0;i<TABS.length;i++)if(TABS[i].key===state.model)return TABS[i];return TABS[0]||null;}
@@ -346,54 +412,59 @@
  for(var i=0;i<tab.rows.length;i++){if(tab.rows[i].site===site.name)return tab.rows[i];}
  return null;
  }
- /* 实测分组列:主口径组名 + 抽屉按钮(该模型其余分组价目)
-    数据源看板优先(2026-11-02):compare 行全集 → 探针 channels 兜底。
-    探针采不到价的站(如 aixoras 定价接口 401)不再丢分组 —— 看板行照样展示。
-    主口径组非最低倍率分组时,组名下方标注「(非最低倍率分组)」—— 提醒到手价并非该模型最低分组价 */
+ /* 实测分组列(原「全部分组报价」):2026-11-04 起不再选单一主价(channels[] 全组并列);
+    2026-11-12 用户改口径:默认只显示该模型实测(主口径)所在分组,点展开标志才出全部分组。
+    实测分组 = CompareRow.group / channels[].head=true(账单实扣命中的 key 组或默认组),
+    与「到手价 / 排序参考价」用的是同一组,读者不会把两个口径混着看。
+    数据源:探针 /api/pricing 原始全组价优先(附每组折算后的人民币到手价),看板抓取值兜底;
+    兜底数据没有 head 标记时按 trow.group 名称匹配,仍匹配不到则如实标「默认分组」并只显示首组。
+    评分 EP 取哪一组另行拍板,本列不动评分。 */
  function dashGroups(site){
- var byRows=DASH.rows&&DASH.rows[state.model];
- if(!byRows)return null;
- var rows=byRows[String(site.name||"").toLowerCase()];
- if(!rows||!rows.length)return null;
- var seen={},out=[];
- rows.forEach(function(r){
- var g=String(r["分组"]||"");
- if(!g||seen[g])return;seen[g]=1;
- out.push({group:g,grpRatio:(typeof r["分组倍率"]==="number"?r["分组倍率"]:null),inP:r["实付输入(¥/M)"],outP:r["实付输出(¥/M)"]});
- });
- return out.length?out:null;
+  var byRows=DASH.rows&&DASH.rows[state.model];
+  if(!byRows)return null;
+  var rows=byRows[String(site.name||"").toLowerCase()];
+  if(!rows||!rows.length)return null;
+  var seen={},out=[];
+  rows.forEach(function(r){
+  var g=String(r["分组"]||"");
+  if(!g||seen[g])return;seen[g]=1;
+  out.push({group:g,grpRatio:(typeof r["分组倍率"]==="number"?r["分组倍率"]:null),
+  inP:r["实付输入(¥/M)"],outP:r["实付输出(¥/M)"],
+  effIn:r["实付输入(¥/M)"],effOut:r["实付输出(¥/M)"]});
+  });
+  return out.length?out:null;
  }
  function groupCellFor(site){
- var trow=tabRowFor(site);
- var dg=dashGroups(site);
- var cur,chans;
- if(dg){
- cur=(dashLookup(site)&&dashLookup(site)["分组"])||(trow&&trow.group)||null;
- chans=dg;
- }else{
- cur=trow?trow.group:null;
- chans=(trow&&trow.channels)||[];
- }
- if(!cur&&!chans.length)return '<span style="color:var(--muted)">—</span>';
- var ratios=chans.map(function(c){return c&&typeof c.grpRatio==='number'?c.grpRatio:null;}).filter(function(r){return r!==null;});
- var minRatio=ratios.length?Math.min.apply(null,ratios):null;
- var curRatio=null;
- for(var i=0;i<chans.length;i++){if(chans[i]&&chans[i].group===cur&&typeof chans[i].grpRatio==='number'){curRatio=chans[i].grpRatio;break;}}
- var notMin=minRatio!==null&&curRatio!==null&&curRatio!==minRatio;
- var h=esc(cur||"—");
- if(notMin){
- h+='<div class="grp-note">(非最低倍率分组)</div>';
- }
- if(chans.length>1){
- h+=' <button class="grp-btn" type="button" data-n="'+chans.length+'">▾ '+chans.length+' 组</button>';
- h+='<div class="grp-drawer">'+chans.map(function(c){
- var isCur=c.group===cur;
- return '<div class="grp-row'+(isCur?' cur':'')+'"><span class="gn">'+(isCur?'● ':'')+esc(c.group)+'</span><span class="gp">×'+c.grpRatio+' · ¥'+fmtPrice(c.inP)+'/¥'+fmtPrice(c.outP)+'</span></div>';
- }).join("")+'</div>';
- }
- return h;
- }
- function priceFor(site){
+  var trow=tabRowFor(site);
+  var probe=(trow&&trow.channels)||[];
+  var dg=dashGroups(site);
+  var chans=probe.length?probe:(dg||[]);
+  if(!chans.length)return '<span style="color:var(--muted)">—</span>';
+  var src=probe.length?"站方定价接口":"看板抓取值";
+  /* 实测分组定位:head 标记优先 → 按 CompareRow.group 名称匹配 → 都没有则首组(如实标注) */
+  var curIdx=-1,i;
+  for(i=0;i<chans.length;i++){if(chans[i].head===true){curIdx=i;break;}}
+  var meas=(trow&&trow.group)||"";
+  if(curIdx<0&&meas){for(i=0;i<chans.length;i++){if(String(chans[i].group)===String(meas)){curIdx=i;break;}}}
+  var measured=curIdx>=0;
+  if(!measured)curIdx=0;
+  var label=measured?"实测分组":"默认分组";
+  /* 2026-11-12:列头改为「实测分组」;去掉「实测分组 · 站方定价接口」小标题,
+     展开按钮移到分组信息下方。数据来源与「当前是否实测分组」不丢,收进图例悬停说明。 */
+  var legendTip="× 为分组倍率(不是充值比例);入/出 是该组的输入/输出单价,单位:每百万 Token;¥ 为到手价,$ 为额度价(站方未声明充值比例时不折算人民币);数据来源:"+src+";默认显示"+label;
+  var h='<div class="grp-drawer"><div class="grp-legend" title="'+esc(legendTip)+'">×组倍率 · 入/出 = 每百万 Token 单价</div>'+chans.map(function(c,idx){
+  var ei=(typeof c.effIn==="number"?c.effIn:null),eo=(typeof c.effOut==="number"?c.effOut:null);
+  var sym=ei!==null?"¥":"$";
+  var a=ei!==null?ei:c.inP,b=eo!==null?eo:c.outP;
+  var unit=ei!==null?"到手价":"额度价(未声明充值比例)";
+  var ratio=(c.grpRatio==null?"—":c.grpRatio);
+  var tip=(idx===curIdx?label:"分组")+" · 组倍率 ×"+ratio+" · 输入 "+sym+fmtPrice(a)+"/M · 输出 "+sym+fmtPrice(b)+"/M · "+unit;
+  return '<div class="grp-row'+(idx===curIdx?' cur':'')+'" title="'+esc(tip)+'"><span class="gn" title="'+esc(c.group)+'">'+esc(c.group)+'</span><span class="gp" title="'+esc(tip)+'">×'+ratio+' · 入 '+sym+fmtPrice(a)+' · 出 '+sym+fmtPrice(b)+'</span></div>';
+  }).join("")+'</div>';
+  h+='<button class="grp-btn" type="button" data-n="'+chans.length+'" aria-expanded="false" title="展开该模型的全部分组报价(共 '+chans.length+' 组)">▾ 全部 '+chans.length+' 组</button>';
+  return h;
+}
+function priceFor(site){
  var tab=curTab();if(!tab||!tab.rows)return null;
  for(var i=0;i<tab.rows.length;i++){var r=tab.rows[i];if(r.site===site.name&&r.effIn!=null)return {in:r.effIn,out:r.effOut,group:r.group};}
  return null;
@@ -453,16 +524,22 @@
  var tip="看板自采核查:"+(ok?"正常":("异常"+(st.error?"("+String(st.error).slice(0,60)+")":"")))
  +(st.last_check?" · "+String(st.last_check).replace("T"," ").slice(0,16)+" UTC":"")
  +(st.models!=null?" · 模型 "+st.models:"")
- +(st.recharge_rate!=null?" · 充值比例 ×"+st.recharge_rate:"");
+ +(st.recharge_rate!=null?" · 1$="+st.recharge_rate+"￥(充值比例,非银行汇率)":"");
  return '<span class="dash-health'+(ok?"":" bad")+'" title="'+esc(tip)+'"></span>';
  }
  function dashMetaHTML(site){
- var st=dashHealth(site);if(!st)return "";
- var ok=st.state==="active";
- return '<div class="provider-meta provider-sub">看板'+(ok?"核查正常":"核查异常")
- +(st.models!=null?" · "+st.models+" 模型":"")
- +(st.recharge_rate!=null?" · 充值 ×"+st.recharge_rate:"")
- +'</div>';
+  /* 2026-11-12:按用户要求移除状态结论文字;充值比例改用「1$=N￥」直观格式。
+     recharge_rate 口径 = 1 美元站点额度需付 N 元人民币(¥/$),不是银行汇率;
+     $/￥ 写法只为一眼可读,hover title 明确注记,避免被当成汇率换算。 */
+  var st=dashHealth(site);if(!st)return "";
+  var bits=[];
+  if(st.models!=null&&st.models>0)bits.push(esc(st.models)+" 模型"); /* 0=看板未采到,不显示「0 模型」误导成站方没有模型 */
+  if(st.recharge_rate!=null){
+   var rr=esc(String(st.recharge_rate));
+   bits.push('<span title="站方公示/看板核查的充值比例:1 美元站点额度 = '+rr+' 元人民币(非银行汇率)">1$='+rr+'￥</span>');
+  }
+  if(!bits.length)return "";
+  return '<div class="provider-meta provider-sub">'+bits.join(" · ")+'</div>';
  }
  function refreshDashStations(){
  if(typeof RL==="undefined"||!RL.dashApi)return;
@@ -479,7 +556,65 @@
  render();
  }).catch(function(){ DASH.stationsTs=0; /* 看板挂:保持静态清单,不编数 */ });
  }
-function scoreFor(site){var sc=site.score&&site.score[state.scene];return (sc==null?null:sc);}
+ /* 官方直连价参照(2026-11-02):数据源 = 比价看板库 relay_data.db 的官方价基准,
+    经 /price/api/compare 每行自带的「官方输入/输出(¥/M) + 官方来源」下发,不另建口径。
+    官方价是官方直连报价(美元现金价 × 汇率折算),与站内「到手价」(站方额度价×倍率×充值比例)
+    是两把尺子 —— 只作参照,不参与评分/排序,也不与中转价横向比大小。 */
+ function officialOf(){
+  var bySite=DASH.rows&&DASH.rows[state.model];
+  if(!bySite)return null;
+  var out={inP:null,outP:null,src:""};
+  var names=Object.keys(bySite);
+  for(var i=0;i<names.length;i++){
+  var rs=bySite[names[i]]||[];
+  for(var j=0;j<rs.length;j++){
+  var r=rs[j];
+  var iv=r["官方输入(¥/M)"],ov=r["官方输出(¥/M)"];
+  var hasI=(iv!=null&&iv!==""&&isFinite(Number(iv))),hasO=(ov!=null&&ov!==""&&isFinite(Number(ov)));
+  if(out.inP==null&&hasI)out.inP=Number(iv);
+  if(out.outP==null&&hasO)out.outP=Number(ov);
+  if(!out.src&&(hasI||hasO))out.src=String(r["官方来源"]||"");
+  }
+  }
+  if(out.inP==null&&out.outP==null)return null;
+  return out;
+ }
+ function renderOfficial(){
+  var body=$("of-body"),nm=$("of-model");if(!body)return;
+  var tab=curTab();
+  if(nm)nm.textContent=(tab&&tab.name)||state.model||"—";
+  var rows=DASH.rows&&DASH.rows[state.model];
+  if(!rows){ /* 还没拿到看板行:区分「请求中」与「确实没有」,不写假数 */
+  body.innerHTML='<span class="of-na">'+(DASH.ts[state.model]?"比价看板未收录该模型的官方价基准,不臆测。":"正在读取比价看板…")+'</span>';
+  return;
+  }
+  var o=officialOf();
+  if(!o){ body.innerHTML='<span class="of-na">比价看板未收录该模型的官方价基准,不臆测。</span>'; return; }
+  var per=function(v){return v==null?"—":"¥"+fmtPrice(v)+"/M";};
+  body.innerHTML='<span class="of-cell"><span class="of-tag">官方</span>输入 <b>'+per(o.inP)+'</b></span>'
+  +'<span class="of-cell"><span class="of-tag">官方</span>输出 <b>'+per(o.outP)+'</b></span>'
+  +(o.src?'<span class="of-cell">来源 '+esc(o.src)+'</span>':'')
+  +'<span class="of-cell of-na">官方直连口径,与站内到手价(额度价×倍率×充值比例)不可横向比大小</span>';
+ }
+ function scoreFor(site){var sc=site.score&&site.score[state.scene];return (sc==null?null:sc);}
+/* 评分卡口径透明化(2026-11-03):hover 摊开五类实测信号样本数与站点级口径。
+   为什么:切模型分数不变曾被用户质疑"是否真做了实测"——评分衡量站点整体的扣费诚实度/
+   可用性/稳定性,本就不随所选模型变化;把实测构成(样本数/门槛)直接摊开,不变才有据可查。 */
+function scoreSignalTitle(site){
+  var sig=(site.signal||[]).map(function(s){return s.label+" "+s.n+"/"+s.need+(s.ok?"":" ✗未达标");}).join(" · ");
+  return "评分=站点级实测聚合,衡量站点整体(扣费诚实度/可用性/稳定性),不随上方所选模型变化;切换场景页签可看分场景评分。实测构成:"+sig+"。样本可按批次号回溯;点击分数可查看本场景加权构成。";
+}
+/* 实测基准模型摘要(2026-11-03):探针实测(首字延迟/流式/缓存命中/指纹)都是对每站一个基准模型
+   (site.perf.model)做的 —— 切到其他模型时如实告知"该模型未单独实测",而不是让分数乱动制造
+   实测假象。所选模型=基准模型时亮绿确认,用户能立刻看出页面在响应模型切换。 */
+function modelBasisHTML(site){
+  var base=site.perf&&site.perf.model;
+  var cur=state.model||"";
+  if(!base)return '<div class="model-basis" title="本站暂无探针实测样本,无实测基准模型。">未单独实测</div>';
+  var t="本行首字延迟/流式真伪/缓存命中/模型指纹等探针实测,均针对基准模型「"+esc(base)+"」进行(时点 "+esc(String(site.perf.at||"").slice(0,16)).replace("T"," ")+");评分与这些实测同为站点级口径。当前所选模型:「"+esc(cur)+"」"+(cur===base?" = 实测基准模型。":",未单独实测;其到手价与官方参照为该模型实时数据。");
+  if(cur===base)return '<div class="model-basis model-basis-ok" title="'+t+'">✓ 实测=当前模型</div>';
+  return '<div class="model-basis" title="'+t+'">实测基准:'+esc(base.length>14?base.slice(0,13)+"…":base)+'</div>';
+}
  function scoreTone(v){return v>=85?"high":v>=70?"mid":"low";}
  function fpTag(site){
  var fp=site.fp, d=site.fpDetail||{}, sim=(d.similarity!=null?d.similarity+"%":"");
@@ -504,10 +639,13 @@ function scoreFor(site){var sc=site.score&&site.score[state.scene];return (sc==n
     无明细归档的站如实说明,不虚构逐笔数据。 */
  function fmtTok(n){return n==null?"—":String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
  function reconPanelHTML(site){
+ try{
  var det=DETAILS[site.name]||{};
  var a=det.audit||{};
  var ev=EVID[site.name];
  var h='<div class="recon-head">对账批次核验 <b>'+(a.verified!=null?fmtTok(a.verified):"—")+'</b> 笔 · 匹配率 <b>'+(a.matchPct!=null?a.matchPct+"%":"—")+'</b> · 注入开销 '+(a.inject!=null?fmtTok(a.inject)+" tok":"—")+' · 最近核验 '+(a.lastAt||"—")+'</div>';
+ /* 诊断行(2026-11-03):面板出现"空"时能直接看到页面实际拿到的数据状态,不再盲猜缓存/字段错位 */
+ h+='<div class="recon-note" style="opacity:.6">数据版本 '+esc(DATA_VER||"未知")+' · 详情条目 '+((det&&Object.keys(det).length)?"有":"无")+' · 逐笔轮次 '+((det.rounds||[]).length)+' · 证据条目 '+(ev?"有":"无")+'</div>';
  /* 优先:管理面真实消费日志的逐轮明细(update-aicost-rounds.cjs 回填);偏差>1% 行红标 */
  var rounds=det.rounds||[];
  if(rounds.length){
@@ -527,6 +665,9 @@ function scoreFor(site){var sc=site.score&&site.score[state.scene];return (sc==n
  h+='<div class="recon-note">该站暂无逐笔明细归档,仅汇总核验结论;不虚构明细。</div>';
  }
  return '<div class="recon-panel">'+h+'</div>';
+ }catch(e){
+ return '<div class="recon-panel"><div class="recon-note">面板渲染异常:'+esc((e&&e.message)||String(e))+'</div></div>';
+ }
  }
  function levelDot(level){
  return level==="billing"
@@ -557,36 +698,35 @@ function scoreFor(site){var sc=site.score&&site.score[state.scene];return (sc==n
  }
  return '<div class="metric-number">'+(site.avail==null?"—":site.avail+"%")+'</div><div class="metric-caption">'+(site.avail!=null?"探针7日 · ":"")+'n='+(site.checks==null?"—":site.checks)+'</div>';
  }
- /* 首字延迟双口径:看板 TTFT(ms)(实时)优先;无则回退探针 P50 快照。 */
+ /* 首字延迟:探针 P50 快照。看板 compare 行没有 TTFT 字段(旧代码读的键名恒为 null,
+    「看板实时」分支从未生效),不再展示一个永远走不到的来源。 */
  function ttftCell(site){
- var dsh=dashLookup(site);
- var ms=dsh?dsh["TTFT(ms)"]:null;
- if(typeof ms==="number"&&isFinite(ms)&&ms>0){
- return '<div class="metric-number">'+(ms/1000).toFixed(2)+'s</div><div class="metric-caption">看板实测</div>';
- }
- return '<div class="metric-number">'+(site.ttft==null?"未测":site.ttft+"s")+'</div><div class="metric-caption">'+(site.ttft!=null?"探针P50":"")+'</div>';
+  return '<div class="metric-number">'+(site.ttft==null?"未测":site.ttft+"s")+'</div><div class="metric-caption">'+(site.ttft!=null?"探针P50":"")+'</div>';
  }
  function row(site){
  var sc=scoreFor(site), scTone=sc==null?"":scoreTone(sc);
  var price=priceFor(site);
+ var scoreTitle=scoreSignalTitle(site);
  var scoreCell = sc==null
- ? '<strong class="score-value" style="color:var(--muted)">—</strong><div class="metric-caption">数据不足</div>'
- : '<strong class="score-value score-'+scTone+'">'+sc+'</strong><div class="score-meter"><i class="'+scTone+'" style="width:'+sc+'%"></i></div><div class="metric-caption">'+SCENE_LABEL[state.scene]+'</div>';
+ ? '<strong class="score-value" style="color:var(--muted)" title="'+esc(scoreTitle)+'">—</strong><div class="metric-caption" title="'+esc(scoreTitle)+'">数据不足</div>'+modelBasisHTML(site)
+ : '<strong class="score-value score-'+scTone+' score-toggle" data-sitet="'+esc(site.name)+'" title="'+esc(scoreTitle)+'">'+sc+'</strong><div class="score-meter"><i class="'+scTone+'" style="width:'+sc+'%"></i></div><div class="metric-caption" title="'+esc(scoreTitle)+'">'+SCENE_LABEL[state.scene]+' · 站点级 · 点分数看构成</div>'+modelBasisHTML(site);
  /* 价格列双口径:主行 = 看板实时标价(自采公示,小时级);副行 = 实测到手(探针三因子快照)。
     看板无此站/挂了 → 回退纯快照口径,不编数。 */
  var dsh = dashLookup(site);
  var priceCell;
  if (dsh && isFinite(dsh["实付输入(¥/M)"])) {
- priceCell = '<div class="price-primary">¥'+fmtPrice(dsh["实付输入(¥/M)"])+' <span class="unit">/M 输入</span> <span class="src-chip" title="标价口径:看板自采公示价(分组倍率+充值比例后) · 分组 '+esc(String(dsh["分组"]||""))+' · 数据时间 '+esc(String(dsh["数据时间(UTC)"]||"").replace("T"," ").slice(0,16))+' UTC">标价</span></div>'
+ /* 2026-11-12:不再显示「排序参考」chip,口径说明改挂到价格数字的 title(悬停可查) */
+ var dshTip='到手价口径:看板自采公示价(分组倍率+充值比例后) · 分组 '+esc(String(dsh["分组"]||""))+' · 数据时间 '+esc(String(dsh["数据时间(UTC)"]||"").replace("T"," ").slice(0,16))+' UTC · 该站各分组报价见左列(点展开查看),不再以单一价为准';
+ priceCell = '<div class="price-primary" title="'+dshTip+'">¥'+fmtPrice(dsh["实付输入(¥/M)"])+' <span class="unit">/M 输入</span></div>'
 	+ '<div class="price-secondary">输出 ¥'+fmtPrice(dsh["实付输出(¥/M)"])+'/M</div>';
  } else if (price) {
- priceCell = '<div class="price-primary">¥'+fmtPrice(price.in)+' <span class="unit">/M 输入</span> <span class="src-chip src-audit" title="实测口径:本站探针三因子折算,快照时点见页首">实测</span></div><div class="price-secondary">输出 ¥'+fmtPrice(price.out)+'/M</div>';
+ priceCell = '<div class="price-primary" title="到手价口径:本站探针三因子折算,快照时点见页首 · 该站各分组报价见左列(点展开查看),不再以单一价为准">¥'+fmtPrice(price.in)+' <span class="unit">/M 输入</span></div><div class="price-secondary">输出 ¥'+fmtPrice(price.out)+'/M</div>';
  } else {
  priceCell = '<div class="price-primary" style="color:var(--muted)">—</div><div class="price-secondary">该模型暂无报价</div>';
  }
  return '<tr>'+
- '<td>'+levelDot(site.level)+'</td>'+
- '<td class="provider-cell"><div class="provider-main"><span class="provider-logo '+tone(site.name)+'">'+esc(abbr(site.name))+'</span><div><div class="provider-name">'+esc(site.name)+dashHealthHTML(site)+'</div>'+payMetaHTML(site)+dashMetaHTML(site)+'</div></div></td>'+
+ '<td class="health-col">'+levelDot(site.level)+(site.modelsAvailable!=null&&site.modelsTotal!=null?'<div class="model-avail" title="全模型探活:可调用模型数 / 列表模型总数">'+site.modelsAvailable+'/'+site.modelsTotal+' 可用</div>':'')+'</td>'+
+ '<td class="provider-cell"><div class="provider-main">'+logoHTML(site)+'<div><div class="provider-name">'+esc(site.name)+dashHealthHTML(site)+'</div>'+payMetaHTML(site)+dashMetaHTML(site)+'</div></div></td>'+
  '<td class="score-cell">'+scoreCell+'</td>'+
  '<td class="truth-cell">'+fpTag(site)+'</td>'+
  '<td class="grp-cell">'+groupCellFor(site)+'</td>'+
@@ -597,7 +737,8 @@ function scoreFor(site){var sc=site.score&&site.score[state.scene];return (sc==n
  '<td>'+devTag(site.dev)+(site.dev!=null?'<div class="recon-toggle-wrap"><button class="recon-toggle" type="button" data-site="'+esc(site.name)+'">实测详情 ▾</button></div>':'')+'</td>'+
  '<td><div class="op-stack"><a class="detail-button" href="detail.html?site='+encodeURIComponent(site.name)+'">站点详情 →</a>'+probeBtnHTML(site)+'</div></td>'+
  '</tr>'+
- (site.dev!=null?'<tr class="recon-row" hidden data-recon="'+esc(site.name)+'"><td colspan="11"></td></tr>':'');
+ (sc!=null?'<tr class="recon-row score-row" hidden data-scorecat="'+esc(site.name)+'"><td colspan="10"></td></tr>':'')+
+ (site.dev!=null?'<tr class="recon-row" hidden data-recon="'+esc(site.name)+'"><td colspan="10"></td></tr>':'');
  }
 
  function filtered(){
@@ -623,19 +764,14 @@ function scoreFor(site){var sc=site.score&&site.score[state.scene];return (sc==n
  setHtml("price-heading", tab?("到手价 / 百万输入 Token<br><span style=\"font-weight:400\">"+esc(tab.name)+"</span>"):"到手价 / 百万输入 Token");
  var list=filtered();
  setHtml("provider-rows", list.length?list.map(row).join(""):
- '<tr><td colspan="11" style="padding:30px;text-align:center;color:#75817c">没有匹配的中转站,试试放宽搜索或取消「只看账单级实测」。</td></tr>');
+ '<tr><td colspan="10" style="padding:30px;text-align:center;color:#75817c">没有匹配的中转站,试试放宽搜索或取消「只看账单级实测」。</td></tr>');
  setTxt("result-count", "显示 "+list.length+" / "+SITES.length+" 家");
  refreshDashPrices(); /* 看板实时标价:有缓存先渲染,异步取新后重渲(演进:口径标注) */
  refreshDashStations(); /* 看板站点健康:state/模型数/充值比例实时核查,失败静默降级 */
+ renderOfficial(); /* 官方直连价参照:同一份看板行里自带官方锚,切模型即跟着变 */
  }
 
- function renderRefs(){
- if(!REFS.length){var r=$("ref-strip");if(r)r.hidden=true;return;}
- var r=$("ref-strip");if(r)r.hidden=false;
- setHtml("ref-rows", REFS.map(function(x){
- return '<span><span class="tag">参照</span>'+esc(x.display||x.name)+' · 报价 <b>'+esc(x.price||"无")+'</b>'+(x.avail!=null?' · 可达 '+x.avail+'%':'')+'</span>';
- }).join(""));
- }
+
 
  function buildModelSelect(){
  var sel=$("model-select");if(!sel)return;
@@ -682,14 +818,49 @@ function scoreFor(site){var sc=site.score&&site.score[state.scene];return (sc==n
  tmp.innerHTML=reconPanelHTML(site);
  while(tmp.firstChild)td.appendChild(tmp.firstChild);
  }
+ /* 评分弹卡(2026-11-03):摊开「该站该场景的加权构成」。公式本体只在 method.html 维护一份,
+    这里只渲染 scoreComponents 数据——未测项如实标注「权重重归一化」,不重写第二份公式。 */
+ function scorePanelHTML(site){
+ var scene=state.scene,sc=scoreFor(site);
+ var comp=site.scoreComponents&&site.scoreComponents[scene];
+ var lm={};(site.signal||[]).forEach(function(s){lm[s.key]=s.label;});lm.EP="到手价";
+ var rows="";
+ if(comp)Object.keys(comp).forEach(function(k){
+ var c=comp[k],v=c.value,w=Math.round(c.weightUsed);
+ var scoreTxt=v==null?(w===0?'<span style="color:var(--muted)">本场景不考核</span>':'<span style="color:var(--amber)">未测 · 权重重归一化</span>'):v;
+ rows+='<tr><td>'+esc(lm[k]||k)+'</td><td>'+scoreTxt+'</td><td>'+w+'%</td><td>'+(v==null?"—":String(Math.round(v*w/10)/10))+'</td></tr>';
+ });
+ var cov=site.coverage?site.coverage[scene]:null,conf=site.confidence?site.confidence[scene]:null;
+ return '<div class="recon-head">'+esc(site.name)+' · '+esc(SCENE_LABEL[scene]||scene)+'场景评分构成 · 总分 <b>'+(sc==null?"—":sc)+'</b>'+(cov!=null?' · 覆盖率 '+Math.round(cov*100)+'%':'')+(conf!=null?' · 置信度 '+conf:'')+'</div>'
+ +'<table class="recon-table"><thead><tr><th>指标</th><th>归一化得分</th><th>场景权重</th><th>加权贡献</th></tr></thead>'+rows+'</table>'
+ +'<div class="recon-note">总分 = Σ(得分×权重) × 置信度因子;未测指标不惩罚,其权重由已测项重归一化;覆盖率&lt;60% 不出分。完整公式与权重表见 <a href="method.html#scores">方法论 ③</a> · 原始批次证据见 <a href="detail.html?site='+encodeURIComponent(site.name)+'">站点详情</a></div>';
+ }
+ function ensureScorePanel(panelTr, siteName){
+ var td=panelTr.firstElementChild;
+ if(td.childNodes.length)return;
+ var site=null;
+ for(var i=0;i<SITES.length;i++){if(SITES[i].name===siteName){site=SITES[i];break;}}
+ if(!site)return;
+ var tmp=document.createElement("div");
+ tmp.innerHTML=scorePanelHTML(site);
+ while(tmp.firstChild)td.appendChild(tmp.firstChild);
+ }
  function bind(){
  var pr=$("provider-rows");if(pr)pr.addEventListener("click",function(ev){
  /* 分组抽屉:展开/收起该模型的其余分组价目 */
  var gb=ev.target&&ev.target.closest?ev.target.closest(".grp-btn"):null;
- if(gb){var gd=gb.parentNode.querySelector(".grp-drawer");if(gd){gd.classList.toggle("open");gb.textContent=(gd.classList.contains("open")?"▴ ":"▾ ")+gb.getAttribute("data-n")+" 组";}return;}
- var btn=ev.target&&ev.target.closest?ev.target.closest(".recon-toggle"):null;if(!btn)return;
+ if(gb){var gd=gb.parentNode.querySelector(".grp-drawer");if(gd){var op=gd.classList.toggle("open");gb.textContent=(op?"▴ 收起 ":"▾ 全部 ")+gb.getAttribute("data-n")+" 组";gb.setAttribute("aria-expanded",op?"true":"false");}return;}
+ /* 评分弹卡:点击分数展开加权构成(须在 recon 分支前,recon 分支会提前 return) */
+var stg=ev.target&&ev.target.closest?ev.target.closest(".score-toggle"):null;
+if(stg){var str2=stg.closest("tr"),spanel=str2&&str2.nextElementSibling;
+if(spanel&&spanel.classList.contains("score-row")){ensureScorePanel(spanel,spanel.getAttribute("data-scorecat"));spanel.hidden=!spanel.hidden;}return;}
+var btn=ev.target&&ev.target.closest?ev.target.closest(".recon-toggle"):null;if(!btn)return;
+ /* 有评分的站,主行后面依次是 score-row(评分构成)与 recon-row(对账)——
+    必须按 data-recon 向后找到对账行;此前只取 nextElementSibling,
+    有分数的站会误开空白的评分行(2026-11-03 事故:实测详情点开是空白) */
  var tr=btn.closest("tr"),panel=tr&&tr.nextElementSibling;
- if(panel&&panel.classList.contains("recon-row")){
+ while(panel&&!(panel.classList&&panel.classList.contains("recon-row")&&panel.getAttribute("data-recon")))panel=panel.nextElementSibling;
+ if(panel){
  ensureReconPanel(panel,panel.getAttribute("data-recon"));
  panel.hidden=!panel.hidden;btn.textContent=panel.hidden?"实测详情 ▾":"收起 ▴";
  }
@@ -705,24 +876,85 @@ function scoreFor(site){var sc=site.score&&site.score[state.scene];return (sc==n
  state.scene=btn.getAttribute("data-scene");
  Array.prototype.forEach.call(seg.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",String(b===btn));});
  render();
+ var fpop0=$("fx-pop");if(fpop0&&!fpop0.hidden)fxRender(state.scene);   // 浮层开着时跟随切换场景
+ });
+ /* 场景公式浮层(2026-11-03):权重与指标口径唯一来自 data/weights.json(build 随包发布),
+    与 method.html 权重表/score.ts 同源 —— 页面不写死任何权重数值(防第二份公式脱节的铁律)。 */
+ var FXW=null;
+ function fxWeights(){
+ if(FXW)return Promise.resolve(FXW);
+ return fetch("data/weights.json",{cache:"reload"}).then(function(r){return r.ok?r.json():Promise.reject(new Error("http "+r.status))}).then(function(j){FXW=j;return j;}).catch(function(){return null;});
+ }
+ function fxRows(j,scene){
+ var sc=j.scenes&&j.scenes[scene];if(!sc)return "";
+ var rows="";
+ Object.keys(sc).forEach(function(k){
+ if(k==="label"||k==="separate"||k==="note")return;
+ var w=sc[k],m=j.metrics&&j.metrics[k];
+ if(!m||typeof w!=="number")return;
+ var full=typeof m.normalize==="string"?m.normalize:(m.normalize?JSON.stringify(m.normalize):"");
+ var desc=m.data_source||(typeof full==="string"&&full?full.slice(0,42)+(full.length>42?"…":""):"");
+ rows+='<tr><th scope="row">'+esc(m.name)+'</th><td>'+w+'%</td><td title="'+esc(full||desc||"")+'">'+esc(desc||"—")+'</td></tr>';
+ });
+ return rows;
+ }
+ function fxRender(scene){
+ var pop=$("fx-pop");if(!pop)return;
+ fxWeights().then(function(j){
+ if(!j){pop.innerHTML='<div class="recon-note">权重数据加载失败。完整公式见 <a href="method.html#scores">方法论③</a></div>';return;}
+ var rows=fxRows(j,scene),sc=j.scenes&&j.scenes[scene]||{},sum=0;
+ Object.keys(sc).forEach(function(k){if(typeof sc[k]==="number")sum+=sc[k];});
+ pop.innerHTML='<div class="recon-head"><span class="fx-scene">'+esc(SCENE_LABEL[scene]||scene)+'</span>场景 · 评分公式(权重版本 '+esc(j.version)+')</div>'
+ +'<table class="recon-table"><thead><tr><th>指标</th><th>权重</th><th>口径摘要(悬停看全文)</th></tr></thead>'+rows+'</table>'
+ +'<div class="recon-note">总分 = Σ(归一化得分 × 权重) × 置信度因子;未测指标不惩罚,权重由已测项重归一化;覆盖率&lt;60% 不出分。权重合计 '+sum+'%。归一化规则与数据源见 <a href="method.html#scores">方法论③</a>,各站逐项得分见对应行的评分构成。</div>';
  });
  }
+ var fxb=$("fx-btn");
+ if(fxb){
+ fxb.addEventListener("click",function(ev){
+ ev.stopPropagation();
+ var pop=$("fx-pop");if(!pop)return;
+ if(pop.hidden){
+ var r=fxb.getBoundingClientRect(),lw=Math.min(560,window.innerWidth-24);
+ pop.style.top=(r.bottom+6)+"px";
+ pop.style.left=Math.max(12,Math.min(r.left,window.innerWidth-lw-12))+"px";
+ pop.style.width=lw+"px";
+ pop.hidden=false;fxb.setAttribute("aria-expanded","true");
+ fxRender(state.scene);
+ }else{pop.hidden=true;fxb.setAttribute("aria-expanded","false");}
+ });
+ document.addEventListener("click",function(ev){
+ var pop=$("fx-pop");
+ if(pop&&!pop.hidden&&!pop.contains(ev.target)&&ev.target!==fxb&&!fxb.contains(ev.target)){
+ /* 点场景页签不关浮层:seg 处理器(先触发)已刷新为该场景公式,让用户直接对照切场景 */
+ var sb2=ev.target&&ev.target.closest?ev.target.closest("[data-scene]"):null;
+ if(!sb2){pop.hidden=true;fxb.setAttribute("aria-expanded","false");}
+ }
+ });
+ document.addEventListener("keydown",function(ev){
+ if(ev.key==="Escape"){var pop=$("fx-pop");if(pop&&!pop.hidden){pop.hidden=true;fxb.setAttribute("aria-expanded","false");}}
+ });
+ }
+ }
 
- fetch("data/sites.json",{cache:"reload"}).then(function(r){return r.ok?r.json():Promise.reject(new Error("http "+(r.status||"?")));})
+ fetch("data/sites.json?v="+Date.now(),{cache:"reload"}).then(function(r){return r.ok?r.json():Promise.reject(new Error("http "+(r.status||"?")));})
  .then(function(j){
- SITES=j.realSites||[];REFS=j.referenceSites||[];TABS=(j.compare&&j.compare.tabs)||[];
+ SITES=j.realSites||[];TABS=(j.compare&&j.compare.tabs)||[];
  DETAILS=j.details||{};[].concat(j.evidence||[]).forEach(function(ev){if(ev&&ev.site)EVID[ev.site]=ev;});
- buildModelSelect();fillStats(j);renderRefs();render();bind();
+ DATA_VER=(j.meta&&j.meta.updated)||'';
+ buildModelSelect();fillStats(j);render();bind();
  setTxt("last-check","");
  })
  .catch(function(e){
  // 取不到数据:保持静态「—」,不写任何假数
- setHtml("provider-rows",'<tr><td colspan="11" style="padding:30px;text-align:center;color:#75817c">数据加载失败,请稍后强刷重试。我们不展示编造的示例数据。</td></tr>');
+ setHtml("provider-rows",'<tr><td colspan="10" style="padding:30px;text-align:center;color:#75817c">数据加载失败,请稍后强刷重试。我们不展示编造的示例数据。</td></tr>');
  setTxt("result-count","数据加载失败");
  toast("数据加载失败");
  });
 })();
 </script>
 <script src="assets/speedprobe.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/global-actions.js"></script>
 </body>
 </html>

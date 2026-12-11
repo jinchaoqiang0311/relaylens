@@ -2,8 +2,8 @@
  "slice": "details/uuapi.json",
  "site": "uuapi",
  "meta": {
-  "updated": "2026-11-02T06:28:49.090Z",
-  "weightsVersion": "2026-10-22.2",
+  "updated": "2026-12-11T13:16:53.601Z",
+  "weightsVersion": "2026-11-05.1",
   "license": "CC-BY-4.0",
   "source": "relaylens-probe",
   "fx": {
@@ -76,18 +76,18 @@
   },
   "stats": {
    "sitesRegistered": 12,
-   "sitesPaidMeasured": 2,
-   "sitesMonitored": 7,
-   "priceLineItems": 510,
-   "distinctModels": 199,
-   "reconcileVerified": 138,
+   "sitesPaidMeasured": 4,
+   "sitesMonitored": 5,
+   "priceLineItems": 511,
+   "distinctModels": 176,
+   "reconcileVerified": 1934,
    "reconcileMismatched": 0,
-   "reconcileAmountUsd": 1.382,
-   "reconcileAmountCny": 9.81,
+   "reconcileAmountUsd": 2.6074,
+   "reconcileAmountCny": 18.51,
    "maxSingleRequestTokens": 405338,
-   "batchesToday": 36,
-   "healthChecksTotal": 2970,
-   "batchesTotal": 3536,
+   "batchesToday": 13,
+   "healthChecksTotal": 3025,
+   "batchesTotal": 3662,
    "since": "2026-09-29",
    "referenceCount": 3
   }
@@ -98,33 +98,165 @@
    "real": true,
    "dataLayer": "p2",
    "status": "r",
-   "level": "passive",
+   "level": "billing",
    "score": {
-    "all": null,
-    "code": null,
+    "all": 79,
+    "code": 74,
     "office": null,
-    "drama": null,
+    "drama": 65,
     "biz": null
    },
+   "scoreComponents": {
+    "all": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 30
+     },
+     "MA": {
+      "value": 88.3,
+      "weightUsed": 25
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 25
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 5
+     },
+     "EP": {
+      "value": 20,
+      "weightUsed": 15
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    },
+    "code": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 20
+     },
+     "MA": {
+      "value": 88.3,
+      "weightUsed": 20
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "EP": {
+      "value": 20,
+      "weightUsed": 20
+     },
+     "SR": {
+      "value": 100,
+      "weightUsed": 10
+     }
+    },
+    "office": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 10
+     },
+     "MA": {
+      "value": 88.3,
+      "weightUsed": 15
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 25
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "EP": {
+      "value": 20,
+      "weightUsed": 30
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    },
+    "drama": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 15
+     },
+     "MA": {
+      "value": 88.3,
+      "weightUsed": 25
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 15
+     },
+     "EP": {
+      "value": 20,
+      "weightUsed": 25
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    },
+    "biz": {
+     "BH": {
+      "value": 100,
+      "weightUsed": 25
+     },
+     "MA": {
+      "value": 88.3,
+      "weightUsed": 15
+     },
+     "ST": {
+      "value": null,
+      "weightUsed": 30
+     },
+     "PF": {
+      "value": null,
+      "weightUsed": 20
+     },
+     "EP": {
+      "value": 20,
+      "weightUsed": 10
+     },
+     "SR": {
+      "value": null,
+      "weightUsed": 0
+     }
+    }
+   },
    "coverage": {
-    "all": 0.4,
-    "code": 0.5,
-    "office": 0.45,
-    "drama": 0.5,
-    "biz": 0.25
+    "all": 0.7,
+    "code": 0.7,
+    "office": 0.55,
+    "drama": 0.65,
+    "biz": 0.5
    },
    "confidence": {
-    "all": 0,
-    "code": 0,
+    "all": 0.28,
+    "code": 0.28,
     "office": 0,
-    "drama": 0,
+    "drama": 0.26,
     "biz": 0
    },
    "lowConfidence": {
-    "all": false,
-    "code": false,
+    "all": true,
+    "code": true,
     "office": false,
-    "drama": false,
+    "drama": true,
     "biz": false
    },
    "tier": {
@@ -138,15 +270,15 @@
     {
      "key": "BH",
      "label": "扣费对账",
-     "n": 0,
+     "n": 1783,
      "need": 20,
-     "ok": false
+     "ok": true
     },
     {
      "key": "ST",
      "label": "稳定性",
-     "n": 1,
-     "need": 12,
+     "n": 0,
+     "need": 6,
      "ok": false
     },
     {
@@ -171,24 +303,26 @@
      "ok": true
     }
    ],
-   "dev": null,
-   "avail": 0,
+   "dev": 100,
+   "avail": null,
    "ttft": null,
+   "modelsAvailable": 9,
+   "modelsTotal": 9,
    "ttftMs": null,
    "ttftWorkMs": null,
    "ttftOffMs": null,
    "ttftPartialBucket": null,
    "ttftReasoningMs": null,
    "ttftReasoningModel": null,
-   "cache": null,
+   "cache": 83.8,
    "inject": null,
    "injectSplit": null,
-   "timeout": 0,
+   "timeout": 12.5,
    "stream": 0,
    "tls": {
     "host": "uuapi.io",
     "port": 443,
-    "checkedAt": "2026-11-02T05:00:13.661Z",
+    "checkedAt": "2026-11-04T21:01:19.542Z",
     "handshakeOk": true,
     "chainValid": true,
     "errorCode": null,
@@ -196,12 +330,12 @@
     "subject": "uuapi.io",
     "issuer": "WE1 / Google Trust Services",
     "notAfter": "2027-01-09T06:22:09.000Z",
-    "daysLeft": 68,
+    "daysLeft": 65,
     "protocol": "TLSv1.3"
    },
    "tlsVerdict": {
     "level": "ok",
-    "label": "证书有效 · 剩余 68 天 · TLSv1.3"
+    "label": "证书有效 · 剩余 65 天 · TLSv1.3"
    },
    "context": null,
    "contextVerdict": {
@@ -209,51 +343,62 @@
     "label": "未测(标记码探针需显式触发,会产生真实 token 消耗)"
    },
    "fp": "pass",
-   "price": "¥0.65/M",
-   "priceV": 0.65,
+   "price": "¥0.4/M",
+   "priceV": 0.4,
    "priceSrc": {
     "src": "USD",
     "fxApplied": false
    },
-   "priceBase": 0.65,
+   "priceBase": 0.4,
    "priceBaseCur": "USD",
-   "priceGroup": "国模-openai协议",
-   "priceModel": "deepseek-v4.1-flash",
+   "priceGroup": "Codex-GPT Pro号池",
+   "priceModel": "gpt-6.1-terra",
    "priceCalib": "page",
    "priceCalibFactor": null,
    "models": [
     "gpt",
     "grok",
-    "gemini",
     "claude",
-    "deepseek",
     "glm",
-    "kimi"
+    "deepseek",
+    "kimi",
+    "gemini"
    ],
    "audit": {
-    "matchPct": null,
-    "verified": 0,
+    "matchPct": 100,
+    "verified": 1776,
     "consistency": null,
-    "lastAt": ""
+    "lastAt": "2026-11-04"
    },
    "promo": null,
    "directions": [],
    "groups": null,
    "measuredGroup": {
-    "group": null,
-    "ratio": null,
-    "models": []
+    "group": "Codex-GPT Pro号池",
+    "ratio": 0.4,
+    "models": [
+     "gpt-5.6-sol",
+     "gpt-6.1-terra",
+     "gpt-5.6",
+     "codex-auto-review",
+     "gpt-5.6-terra",
+     "gpt-6.1-sol",
+     "gpt-6-sol",
+     "gpt-6-astra",
+     "gpt-6",
+     "gpt-5.5"
+    ]
    },
    "probe": {
     "origin": "https://uuapi.io",
     "endpoint": "https://uuapi.io/v1/chat/completions",
     "archived": {
-     "batchId": "RL-RC-20261010-045",
-     "probedAt": "2026-10-10T14:45:38.744Z",
+     "batchId": "RL-RC-20261113-009",
+     "probedAt": "2026-11-13T02:57:31.799Z",
      "model": "gpt-5.6",
-     "medianTtftMs": 9238,
-     "successRate": 100,
-     "timeoutRate": 0,
+     "medianTtftMs": 3240,
+     "successRate": 87.5,
+     "timeoutRate": 12.5,
      "bufferedRate": 0,
      "streamVerdict": "stream",
      "streamCheck": {
@@ -270,9 +415,9 @@
       {
        "seq": 1,
        "ok": true,
-       "ttftMs": 12512,
-       "totalMs": 12512,
-       "inTok": 12,
+       "ttftMs": 11529,
+       "totalMs": 11613,
+       "inTok": 4394,
        "outTok": 5,
        "buffered": false,
        "httpStatus": 200,
@@ -282,10 +427,10 @@
       {
        "seq": 2,
        "ok": true,
-       "ttftMs": 8763,
-       "totalMs": 8763,
-       "inTok": 12,
-       "outTok": 22,
+       "ttftMs": 3333,
+       "totalMs": 3384,
+       "inTok": 4394,
+       "outTok": 5,
        "buffered": false,
        "httpStatus": 200,
        "error": null,
@@ -294,9 +439,9 @@
       {
        "seq": 3,
        "ok": true,
-       "ttftMs": 20716,
-       "totalMs": 20718,
-       "inTok": 12,
+       "ttftMs": 3240,
+       "totalMs": 3307,
+       "inTok": 4394,
        "outTok": 5,
        "buffered": false,
        "httpStatus": 200,
@@ -305,22 +450,22 @@
       },
       {
        "seq": 4,
-       "ok": true,
-       "ttftMs": 9238,
-       "totalMs": 9248,
-       "inTok": 12,
-       "outTok": 5,
-       "buffered": false,
-       "httpStatus": 200,
-       "error": null,
-       "failureType": null
+       "ok": false,
+       "ttftMs": null,
+       "totalMs": null,
+       "inTok": null,
+       "outTok": null,
+       "buffered": null,
+       "httpStatus": null,
+       "error": "This operation was aborted",
+       "failureType": "timeout"
       },
       {
        "seq": 5,
        "ok": true,
-       "ttftMs": 8770,
-       "totalMs": 8770,
-       "inTok": 12,
+       "ttftMs": 19031,
+       "totalMs": 19111,
+       "inTok": 4394,
        "outTok": 5,
        "buffered": false,
        "httpStatus": 200,
@@ -330,9 +475,9 @@
       {
        "seq": 6,
        "ok": true,
-       "ttftMs": 6674,
-       "totalMs": 6674,
-       "inTok": 12,
+       "ttftMs": 2639,
+       "totalMs": 3401,
+       "inTok": 4394,
        "outTok": 5,
        "buffered": false,
        "httpStatus": 200,
@@ -342,9 +487,9 @@
       {
        "seq": 7,
        "ok": true,
-       "ttftMs": 11092,
-       "totalMs": 11092,
-       "inTok": 12,
+       "ttftMs": 1818,
+       "totalMs": 1893,
+       "inTok": 4394,
        "outTok": 5,
        "buffered": false,
        "httpStatus": 200,
@@ -354,9 +499,9 @@
       {
        "seq": 8,
        "ok": true,
-       "ttftMs": 7732,
-       "totalMs": 8102,
-       "inTok": 12,
+       "ttftMs": 2204,
+       "totalMs": 2381,
+       "inTok": 4394,
        "outTok": 5,
        "buffered": false,
        "httpStatus": 200,
@@ -366,71 +511,72 @@
      ]
     }
    },
+   "referral": null,
    "slaSeries": [
     {
-     "h": "10-30 12:00",
+     "h": "12-08 18:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-30 18:00",
+     "h": "12-09 00:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 00:00",
+     "h": "12-09 06:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 06:00",
+     "h": "12-09 12:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 12:00",
+     "h": "12-09 18:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "10-31 18:00",
+     "h": "12-10 00:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 00:00",
+     "h": "12-10 06:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 06:00",
+     "h": "12-10 12:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 12:00",
+     "h": "12-10 18:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-01 18:00",
+     "h": "12-11 00:00",
      "pct": null,
      "n": 0
     },
     {
-     "h": "11-02 00:00",
-     "pct": 0,
-     "n": 1
+     "h": "12-11 06:00",
+     "pct": null,
+     "n": 0
     },
     {
-     "h": "11-02 06:00",
+     "h": "12-11 12:00",
      "pct": null,
      "n": 0
     }
    ],
    "perf": {
-    "successRate": 100,
-    "timeoutRate": 0,
+    "successRate": 87.5,
+    "timeoutRate": 12.5,
     "bufferedRate": 0,
     "streamVerdict": "stream",
     "streamCheck": {
@@ -444,7 +590,7 @@
     },
     "iters": 8,
     "model": "gpt-5.6",
-    "at": "2026-10-10T14:45:38.744Z"
+    "at": "2026-11-13T02:57:31.799Z"
    },
    "fpDetail": {
     "similarity": 88.3,
@@ -454,7 +600,7 @@
     "at": "2026-10-02T10:19:03.590Z",
     "note": null
    },
-   "checks": 1,
+   "checks": 0,
    "commerce": {
     "pay": null,
     "ratio": "¥1 = 1 美元额度",
@@ -466,37 +612,37 @@
     "at": "2026-10-17"
    },
    "effRatio": 1,
-   "effPrice": 0.65
+   "effPrice": 0.4
   }
  ],
  "details": {
   "uuapi": {
    "score": {
-    "all": null,
-    "code": null,
+    "all": 79,
+    "code": 74,
     "office": null,
-    "drama": null,
+    "drama": 65,
     "biz": null
    },
    "coverage": {
-    "all": 0.4,
-    "code": 0.5,
-    "office": 0.45,
-    "drama": 0.5,
-    "biz": 0.25
+    "all": 0.7,
+    "code": 0.7,
+    "office": 0.55,
+    "drama": 0.65,
+    "biz": 0.5
    },
    "confidence": {
-    "all": 0,
-    "code": 0,
+    "all": 0.28,
+    "code": 0.28,
     "office": 0,
-    "drama": 0,
+    "drama": 0.26,
     "biz": 0
    },
    "lowConfidence": {
-    "all": false,
-    "code": false,
+    "all": true,
+    "code": true,
     "office": false,
-    "drama": false,
+    "drama": true,
     "biz": false
    },
    "promo": null,
@@ -510,20 +656,50 @@
     "src": "manual",
     "at": "2026-10-17"
    },
+   "cacheBars": [
+    89.7,
+    97.3,
+    85.9,
+    82.1,
+    83.8
+   ],
+   "cacheDetail": {
+    "rate": 83.8,
+    "trials": 6,
+    "promptTokens": [
+     5396,
+     5396,
+     5396,
+     5396,
+     1014,
+     5396
+    ],
+    "cachedTokens": [
+     4224,
+     4224,
+     5248,
+     5248,
+     0,
+     4224
+    ],
+    "note": "同 prompt 重复请求命中率 83.8%(第2~6轮,token 加权) · 检测到 2 路渠道(prompt 长度不同),命中率因路由而异,此值为各渠道按 token 占比加权",
+    "model": "gpt-5.6",
+    "at": "2026-11-13T02:57:31.799Z"
+   },
    "audit": {
-    "matchPct": null,
-    "verified": 0,
+    "matchPct": 100,
+    "verified": 1776,
     "inject": null,
     "stream": 0,
     "consistency": null,
-    "lastAt": ""
+    "lastAt": "2026-11-04"
    },
    "metrics": {
-    "avail7d": 0,
-    "checks": 1,
+    "avail7d": null,
+    "checks": 0,
     "ttft": null,
     "ttftSamples": 0,
-    "timeoutRate": 0,
+    "timeoutRate": 12.5,
     "bufferedRate": 0,
     "fingerprint": {
      "similarity": 88.3,
@@ -532,12 +708,83 @@
     },
     "inject": null,
     "measuredGroup": {
-     "group": null,
-     "ratio": null,
-     "models": []
-    }
+     "group": "Codex-GPT Pro号池",
+     "ratio": 0.4,
+     "models": [
+      "gpt-5.6-sol",
+      "gpt-6.1-terra",
+      "gpt-5.6",
+      "codex-auto-review",
+      "gpt-5.6-terra",
+      "gpt-6.1-sol",
+      "gpt-6-sol",
+      "gpt-6-astra",
+      "gpt-6",
+      "gpt-5.5"
+     ]
+    },
+    "modelsAvailable": 9,
+    "modelsTotal": 9
    }
   }
  },
- "evidence": []
+ "evidence": [
+  {
+   "site": "uuapi",
+   "batchId": "RL-RC-20261104-036",
+   "ranAt": "2026-11-04T11:14:34.182Z",
+   "rows": [
+    {
+     "model": "gpt-5.6-sol",
+     "at": "2026-11-04T10:48:03.686Z",
+     "inTok": 4935,
+     "cacheTok": 4736,
+     "outTok": 91,
+     "actualQuota": 1218.6,
+     "expectedQuota": 1218.6,
+     "diffPct": 0,
+     "mode": "sub2api",
+     "groupRatio": 0.4
+    },
+    {
+     "model": "gpt-6-sol",
+     "at": "2026-10-24T10:40:58.238Z",
+     "inTok": 4389,
+     "cacheTok": 4352,
+     "outTok": 12,
+     "actualQuota": 212.88,
+     "expectedQuota": 212.88,
+     "diffPct": 0,
+     "mode": "sub2api",
+     "groupRatio": 0.4
+    },
+    {
+     "model": "codex-auto-review",
+     "at": "2026-11-04T10:11:02.277Z",
+     "inTok": 7,
+     "cacheTok": 0,
+     "outTok": 5,
+     "actualQuota": 14.8,
+     "expectedQuota": 14.8,
+     "diffPct": 0,
+     "mode": "sub2api",
+     "groupRatio": 0.4
+    },
+    {
+     "model": "codex-auto-review",
+     "at": "2026-10-07T09:31:45.288Z",
+     "inTok": 13,
+     "cacheTok": 0,
+     "outTok": 5,
+     "actualQuota": 17.2,
+     "expectedQuota": 17.2,
+     "diffPct": 0,
+     "mode": "sub2api",
+     "groupRatio": 0.4
+    }
+   ],
+   "matched": 1776,
+   "total": 1783
+  }
+ ]
 }

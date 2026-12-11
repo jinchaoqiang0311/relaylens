@@ -199,8 +199,14 @@ footer .fine{padding-top:18px;font-size:12px;line-height:1.9;color:#aab8b0}
  <div class="wrap nav">
  <a class="logo" href="index.html"><span class="mark">◎</span>RelayLens</a>
  <nav class="nav-links" aria-label="主导航"><a href="index.html">选站比价</a><a href="/price/">模型比价</a><a href="selector.html">选型顾问</a><a href="blacklist.html">避雷黑名单</a><a href="pitfalls.html">避坑指南</a><a href="method.html">方法论</a><a href="tools.html">自测工具箱</a></nav>
- <a class="btn btn-ghost btn-sm" href="#">登录</a>
- <a class="btn btn-primary btn-sm" href="#">注册</a>
+<!-- global-actions -->
+<div class="rl-actions" role="group" aria-label="全站快捷入口">
+ <a class="rl-act" href="api.html">数据 API</a>
+ <a class="rl-act" href="onboarding.html">站长入驻</a>
+ <a class="rl-act" href="claim.html">认领站点</a>
+ <button class="rl-act rl-act-primary" type="button" data-rl-login>登录 / 注册</button>
+</div>
+<!-- /global-actions -->
  </div>
 </header>
 
@@ -311,6 +317,7 @@ footer .fine{padding-top:18px;font-size:12px;line-height:1.9;color:#aab8b0}
  <p class="cap">每根柱 = 一个批次的缓存命中率;绿色≥50%、黄色 35-50%、红色&lt;35%</p>
  <div class="bars" id="cacheBars"></div>
  <p class="summary-txt" id="cacheEmpty" style="display:none;margin:6px 0 2px">缓存命中率未测:该站未声明缓存计费或样本不足;实测后此处展示近 30 批次分布,不做任何臆测填充。</p>
+<p class="cap" id="cacheNote" style="display:none"></p>
  </div>
 
  <!-- 模型报价 -->
@@ -552,7 +559,7 @@ function buildDetailFromSync(name,det){
  ab:name==="aixoras"?"AX":"AC",
  color:name==="aixoras"?"linear-gradient(135deg,#0e7c66,#0a4f40)":"linear-gradient(135deg,#1d8a71,#0e5746)",
  status:"正常运营(实测)",
- band:[["综合分",String(sc.all!==null?sc.all:"—"),"v-brand","hl"],["编程榜",String(sc.code!==null?sc.code:"—"),"v-brand",""],["对账匹配",(au.matchPct!==null?au.matchPct:"—")+"%","v-ok",""],["缓存命中","未测","",""],["可用率7d",m.avail7d!==null?m.avail7d+"%(" + m.checks + "次)":"—","v-ok",""],["首字延迟(实测)",ttftS,"v-warn",""]],
+ band:[["综合分",String(sc.all!==null?sc.all:"—"),"v-brand","hl"],["编程榜",String(sc.code!==null?sc.code:"—"),"v-brand",""],["对账匹配",(au.matchPct!==null?au.matchPct:"—")+"%","v-ok",""],["缓存命中",(det.cacheDetail&&det.cacheDetail.rate!=null)?det.cacheDetail.rate+"%":"未测","",""],["可用率7d",m.avail7d!==null?m.avail7d+"%(" + m.checks + "次)":"—","v-ok",""],["模型可用",(m.modelsAvailable!=null&&m.modelsTotal!=null)?(m.modelsAvailable+"/"+m.modelsTotal+" 可调用"):"未测","",""],["首字延迟(实测)",ttftS,"v-warn",""]],
  tags:[["实测数据","ok"],["逐笔对账"+(au.matchPct!==null?au.matchPct+"%":"—"),"ok"],["号池注入 "+(m.inject||"—")+" tok","warn"],["假流式率 "+(m.bufferedRate!==null?m.bufferedRate+"%":"—"),"bad"]],
  risk:{level: m.bufferedRate>=100?"中":"低",items:[["运营时长","未知",""],["注入开销",(m.inject||"—")+" tok/请求",""],["30天价格波动","未监测",""],["稳定性样本",m.checks+" 次",""]]},
  basic:(function(){
@@ -571,21 +578,24 @@ function buildDetailFromSync(name,det){
  ["SLA 承诺","未声明(待站方入驻填写)"]
  ];
  })(),
- availSeries:Array.from({length:20},function(_,i){return m.avail7d!==null?Math.max(70,m.avail7d+Math.sin(i)*2):null}).filter(function(v){return v!==null}),
- ttftSeries:Array.from({length:20},function(_,i){return m.ttft!==null?m.ttft/1000*(0.85+Math.sin(i/3)*0.15):null}).filter(function(v){return v!==null}),
- priceSeries:Array.from({length:20},function(){return 1}),
- cacheBars:Array.from({length:12},function(){return 0}), // 缓存未测
+ /* 折线只认可回溯的历史批次序列;没有就留空,由 drawChart 出诚实空态。
+    旧实现用 Math.sin 把单点实测摊成 20 点、价格序列全填 1,等于编造证据。 */
+ availSeries:Array.isArray(det.availSeries)?det.availSeries:[],
+ ttftSeries:Array.isArray(det.ttftSeries)?det.ttftSeries:[],
+ priceSeries:Array.isArray(det.priceSeries)?det.priceSeries:[],
+ cacheBars:det.cacheBars||[], // 缓存命中:sync 输出的近 30 批次真实序列(空=未测,柱状图降级为说明)
+ cacheDetail:det.cacheDetail||null, // 最新批次明细(轮次 tokens/渠道 note/实测模型)
  rounds:det.rounds||[], // 逐轮明细:管理面真实消费日志(update-aicost-rounds.cjs 回填);无则诚实空态
  prices:det.prices||[], // 报价:探针价格快照回填(主口径=默认/中位倍率组);无则空数组走指向比价页的兜底
  timeline:[
- ["t-ok",au.lastAt||"2026-09-29","逐笔对账 "+(au.verified||0)+" 笔","匹配率 "+(au.matchPct!==null?au.matchPct+"%":"—")+",证据批次可溯源",""],
- m.fingerprint?["t-ok",au.lastAt||"2026-09-29","指纹比对 "+m.fingerprint.similarity+"% ("+(m.fingerprint.baseline==="openrouter"?"官方基线":"跨站差分")+")","判定:"+m.fingerprint.verdict+"",""]:null,
- ["t-warn",au.lastAt||"2026-09-29","检出号池注入 +"+(m.inject||"—")+" tok/请求","30 字短请求成本被放大约 "+Math.round((30+(m.inject||0))/30)+" 倍(按实测注入量折算);长请求影响小",""],
- m.bufferedRate!==null&&m.bufferedRate>=50?["t-warn",au.lastAt||"2026-09-29","假流式率 "+m.bufferedRate+"%","答案整段生成完才一次性下发,逐 token 渲染客户端体验受限",""]:null
+ au.verified!=null?["t-ok",au.lastAt||"—","逐笔对账 "+au.verified+" 笔","匹配率 "+(au.matchPct!==null?au.matchPct+"%":"—")+",证据批次可溯源",""]:null,
+ m.fingerprint?["t-ok",au.lastAt||"—","指纹比对 "+m.fingerprint.similarity+"% ("+(m.fingerprint.baseline==="openrouter"?"官方基线":"跨站差分")+")","判定:"+m.fingerprint.verdict+"",""]:null,
+ (m.inject!=null&&m.inject>0)?["t-warn",au.lastAt||"—","检出号池注入 +"+m.inject+" tok/请求","30 字短请求成本被放大约 "+Math.round((30+m.inject)/30)+" 倍(按实测注入量折算);长请求影响小",""]:null,
+ m.bufferedRate!==null&&m.bufferedRate>=50?["t-warn",au.lastAt||"—","假流式率 "+m.bufferedRate+"%","答案整段生成完才一次性下发,逐 token 渲染客户端体验受限",""]:null
  ].filter(Boolean),
  promo:null,
  audit:Object.assign({},au,{group:(m.measuredGroup&&m.measuredGroup.group)||null,gRatio:(m.measuredGroup&&m.measuredGroup.ratio)||null}),
- batches:au.verified,bill:"—",since:au.lastAt||"2026-09-29"
+ batches:au.verified!=null?au.verified:"—",bill:"—",since:au.lastAt||"—"
  };
 }
 function applySyncDetail(payload){
@@ -610,7 +620,11 @@ function applySyncDetail(payload){
  fillPerf(det);
  var rsR=(payload.realSites||[]).filter(function(x){return x.name===requested})[0];
  fillEndpoints(rsR,requested);
- if(rsR&&rsR.probe&&rsR.probe.origin)document.getElementById("visitBtn").href=rsR.probe.origin;
+ /* 推广跳转:站方配了 referral_url(带 aff 的注册页)时优先用它,并按中立性规则明示「含推广链接」;
+    否则退回探针收录的主站域名 */
+ var _vb=document.getElementById("visitBtn"), _ref=rsR&&rsR.referral?String(rsR.referral):"";
+ if(_ref){ _vb.href=_ref; _vb.textContent="访问站点（含推广链接）↗"; }
+ else if(rsR&&rsR.probe&&rsR.probe.origin){ _vb.href=rsR.probe.origin; }
  /* 修复存量 bug:真实路径此前不重填侧栏基础信息,导致示例站的支付/SLA 数据冒充真实站声明 */
  document.getElementById("basicInfo").innerHTML=D.basic.map(function(b){
  return '<div class="kv"><span class="k">'+b[0]+'</span><span class="v" style="max-width:170px;white-space:normal">'+esc(b[1])+'</span></div>';
@@ -651,7 +665,7 @@ function applySyncDetail(payload){
  if(cap){
  cap.innerHTML=(SITE_CUR==="CNY"
  ? "价格为站方价格页直接公示的人民币单价(不参与充值比例折算)"
- : "价格已按充值比例折算")+";缓存列标注是否达到官方 10% 基准"+(det.prices&&det.prices.length?" · 主口径分组:默认组优先,无默认组取中位倍率组(规则#3,永不取最低价组) · 指纹/可用率待逐模型实测":"");
+ : "价格已按充值比例折算")+";缓存列标注是否达到官方 10% 基准"+(det.prices&&det.prices.length?" · 本站不再选单一主价:全部分组报价见首页「实测分组」列(点展开)与比价页,请按自己 key 绑定的分组对号入座 · 评分 EP 按同一模型全组价中位数取价(权重 2026-11-05.1),不选单一主价 · 指纹/可用率待逐模型实测":"");
 }
 /* 确定性证据两行(证书 / 长上下文):措辞来自后端,页面只上色。
    取不到就保留 HTML 里的「未采集 / 未测」,绝不回退成"通过"或空字符串。 */
@@ -675,7 +689,9 @@ function applySyncDetail(payload){
  var card=document.getElementById("auditCard"); if(card)card.style.display="block";
  var am=document.getElementById("aMatch"); if(am){am.textContent=D.audit.matchPct+"%";am.style.color=D.audit.matchPct>=99?"var(--ok)":"var(--warn)"}
  var av=document.getElementById("aVerified"); if(av)av.textContent=D.audit.verified+" 笔";
- var ai=document.getElementById("aInject"); if(ai){var inv=D.audit.inject;ai.textContent=inv?"+"+inv+" tok":"无注入";ai.title=inv?"站点在每个请求里塞进你看不见的固定内容(上游脚手架),你为这些 token 付费":"未检出注入";ai.style.color=inv?"var(--bad)":"var(--ok)"}
+ var ai=document.getElementById("aInject"); if(ai){var inv=D.audit.inject;
+ if(inv!=null){ai.textContent=(inv>0?"+":"")+inv+" tok";ai.title="站点在每个请求里塞进你看不见的固定内容(上游脚手架),你为这些 token 付费";ai.style.color=inv>0?"var(--bad)":"var(--ok)";}
+ else{ai.textContent="未测";ai.title="该站尚无注入探针实测数据,不下「无注入」结论";ai.style.color="var(--faint)";}}
  var ac=document.getElementById("aCons"); if(ac)ac.textContent=D.audit.consistency||"未测";
  /* 补全真实路径审计卡:示例说明残留根因 = 此前只填数字不填 cap/note/假流式 */
  var as2=document.getElementById("aStream"); if(as2){as2.textContent=D.audit.stream===0?"0% ✓":D.audit.stream+"%";as2.style.color=D.audit.stream===0?"var(--ok)":D.audit.stream>=50?"var(--bad)":"var(--warn)"}
@@ -701,12 +717,18 @@ function applySyncDetail(payload){
 }
  /* 数据源:优先单站切片 data/details/<站>.json(几 KB,演进#2);切片缺失(示例站/未收录站)回退全量 sites.json。
     切片结构与全量 payload 同构(meta/realSites/details/evidence 四键),下游装配代码零改动。 */
- fetch("data/details/" + encodeURIComponent(requested) + ".json", { cache: "reload" })
+ fetch("data/details/" + encodeURIComponent(requested) + ".json?v=" + Date.now(), { cache: "reload" })
  .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error("no slice")); })
  .catch(function(){
- return fetch("data/sites.json", { cache: "reload" }).then(function(r){ return r.ok ? r.json() : Promise.reject(); });
+ return fetch("data/sites.json?v=" + Date.now(), { cache: "reload" }).then(function(r){ return r.ok ? r.json() : Promise.reject(); });
  })
- .then(applySyncDetail).catch(function(){/* 静默保持演示 */});
+ .then(applySyncDetail).catch(function(){
+/* 未实测收录站：回退价格看板单站报价（/price/api/station），渲染「价格概览」详情 */
+return fetch("https://aipaihangbang.cn/price/api/station?name=" + encodeURIComponent(requested), { cache: "reload" })
+.then(function(r){ return r.ok ? r.json() : Promise.reject(new Error("no price station")); })
+.then(function(d){ if(d && d.name) renderPriceStation(d); })
+.catch(function(){/* 静默保持演示 */});
+});
 
 /* ===== 测评表现 / 接口链接 / 支付图标(参照 OkkMax 站详情,数据诚实口径) ===== */
 function fillPerf(det){
@@ -716,7 +738,9 @@ function fillPerf(det){
  /* 三格取不与分数带重复的维度:覆盖/核验/注入(可用率与首字延迟已在分数带) */
  if(pm)pm.innerHTML=mm.length?mm.length+'<span class="pu"> 个</span>':"未测";
  if(pv)pv.innerHTML=au.verified!=null?au.verified+'<span class="pu"> 笔</span>':"未核验";
- if(pi){var iv=m.inject;pi.innerHTML=iv?("+"+iv+' <span class="pu">tok</span>'):"无注入";pi.style.color=iv?"var(--warn)":"var(--ok)";}
+ if(pi){var iv=m.inject;
+ if(iv!=null){pi.innerHTML=(iv>0?"+":"")+iv+' <span class="pu">tok</span>';pi.style.color=iv>0?"var(--warn)":"var(--ok)";}
+ else{pi.innerHTML="未测";pi.style.color="var(--faint)";}}
  var st=document.getElementById("summaryTxt");
  if(st){
  if(!det){st.textContent="当前为示例数据结构展示;接入探针后此处自动生成该站摘要。";}
@@ -824,6 +848,17 @@ function renderCacheBars(){
  var cls=v>=50?"":(v>=35?"b-warn":"b-bad");
  return '<div class="bar '+cls+'" style="height:'+Math.max(4,v)+'%"><span class="tip">'+v+'%</span></div>';
  }).join("");
+ /* 口径说明:最新批次实测模型 + 轮次明细(摊开证据,渠道不一致时如实披露) */
+ var nd=document.getElementById("cacheNote");
+ if(nd){
+  var cd=D.cacheDetail;
+  if(cd){
+   var pt=(cd.promptTokens||[]),ct=(cd.cachedTokens||[]),pairs=[];
+   for(var i=0;i<pt.length;i++)pairs.push(pt[i]+"/"+ct[i]);
+   nd.textContent="口径:"+(cd.note||"")+(cd.model?" · 实测模型 "+cd.model:"")+(cd.at?" · 批次 "+String(cd.at).slice(0,16).replace("T"," "):"")+(pairs.length?" · 各轮 prompt/cached: "+pairs.join(", "):"");
+   nd.style.display="";
+  }else{nd.style.display="none"}
+ }
 }
 renderCacheBars();
 
@@ -855,9 +890,9 @@ if(D.audit){
  am.style.color=a.matchPct>=99?"var(--ok)":a.matchPct>=90?"var(--warn)":"var(--bad)";
  document.getElementById("aVerified").textContent=a.verified+" 笔";
  var ai=document.getElementById("aInject");
- ai.textContent=a.inject===0?"无注入":"+"+a.inject+" tok";
- ai.title=a.inject===0?"未检出注入":"站点在每个请求里塞进你看不见的固定内容(上游脚手架),你为这些 token 付费";
- ai.style.color=a.inject===0?"var(--ok)":"var(--bad)";
+ ai.textContent=a.inject==null?"未测":(a.inject===0?"无注入":"+"+a.inject+" tok");
+ ai.title=a.inject==null?"该站尚无注入探针实测数据,不下「无注入」结论":(a.inject===0?"未检出注入":"站点在每个请求里塞进你看不见的固定内容(上游脚手架),你为这些 token 付费");
+ ai.style.color=a.inject==null?"var(--faint)":(a.inject===0?"var(--ok)":"var(--bad)");
  document.getElementById("aCons").textContent=a.consistency;
  var as=document.getElementById("aStream");
  as.textContent=a.stream===0?"0% ✓":a.stream+"%";
@@ -901,6 +936,12 @@ var chartMode="avail";
 function drawChart(){
  var svg=document.getElementById("chart");
  var series=chartMode==="avail"?D.availSeries:chartMode==="ttft"?D.ttftSeries:D.priceSeries;
+ if(!series||series.length===0){
+  svg.innerHTML='<text x="320" y="94" text-anchor="middle" fill="#8a9a94" font-size="13">暂无可回溯的历史批次序列 · 不出图</text>';
+  var lg=document.getElementById("chartLegend");
+  if(lg)lg.innerHTML='<span>该指标暂无历史批次序列(单点实测见上方分数带与审计卡)</span>';
+  return;
+ }
  var W=640,H=180,pad=8;
  var min=Math.min.apply(null,series),max=Math.max.apply(null,series);
  var range=(max-min)||1;min-=range*0.15;max+=range*0.15;
@@ -947,6 +988,63 @@ function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeo
 function copyCode(c){
  var f=function(){toast("优惠码 "+c+" 已复制")};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(f,f)}else{f()}
+}
+
+/* ===== 未实测收录站：渲染价格看板单站报价（价格概览详情） ===== */
+function renderPriceStation(d){
+ var nf=function(v){ if(v==null||!isFinite(v))return "—"; return (Math.abs(v)>=10?Math.round(v):parseFloat(v.toFixed(3))); };
+ var rows=d.rows||[];
+ var models=d.models||0, groups=d.groups||0;
+ var t0=rows.length?(String(rows[0]["数据时间(UTC)"]||"").slice(0,10)):"";
+ siteName=d.name;
+ document.title=d.name+" 价格概览 · RelayLens";
+ document.getElementById("shName").textContent=d.name;
+ var lg=document.getElementById("shLogo"); if(lg){lg.textContent=String(d.name||"?").slice(0,2).toUpperCase();lg.style.background="linear-gradient(135deg,#1d8a71,#0e5746)";}
+ document.getElementById("shTags").innerHTML='<span class="sh-tag warn">价格看板收录</span><span class="sh-tag">RelayLens 未实测</span>';
+ document.getElementById("scoreBand").innerHTML=
+  '<div class="sb-cell hl"><div class="v v-brand num">'+models+'</div><div class="k">模型数</div></div>'+
+  '<div class="sb-cell"><div class="v num">'+groups+'</div><div class="k">分组数</div></div>'+
+  '<div class="sb-cell"><div class="v num">'+(d.offline_count!=null?d.offline_count:"—")+'</div><div class="k">离线模型</div></div>'+
+  '<div class="sb-cell"><div class="v num">'+(t0||"—")+'</div><div class="k">抓取日期</div></div>';
+ document.getElementById("batchCap").textContent="价格看板抓取数据 · 非 RelayLens 实测 · 最近 "+(t0||"—");
+ var keep={};
+ rows.forEach(function(r){
+   var m=r["模型规范名"]; if(!m) return;
+   var gin=parseFloat(r["实付输入(¥/M)"]), gout=parseFloat(r["实付输出(¥/M)"]), gcr=parseFloat(r["实付缓存读(¥/M)"]);
+   var cmp=r["较官方价(%)"];
+   if(!(m in keep) || (isFinite(gin) && gin < keep[m].gin)) keep[m]={gin:isFinite(gin)?gin:Infinity, gout:gout, gcr:gcr, cmp:cmp, group:r["分组"]};
+ });
+ var trs=Object.keys(keep).map(function(m){
+   var k=keep[m];
+   return '<tr><td><b>'+esc(m)+'</b><div style="font-size:10.5px;color:var(--faint)">'+esc(k.group||"")+'</div></td>'+
+     '<td>'+(isFinite(k.gin)?nf(k.gin):"—")+'</td><td>'+(k.gout!=null&&isFinite(k.gout)?nf(k.gout):"—")+'</td><td>'+(k.gcr!=null&&isFinite(k.gcr)?nf(k.gcr):"—")+'</td>'+
+     '<td>'+(k.cmp!=null?nf(k.cmp)+"%":"—")+'</td><td>—</td><td>—</td></tr>';
+ });
+ document.getElementById("priceTbody").innerHTML=trs.length?trs.join(""):'<tr><td colspan="7" style="color:var(--faint);padding:18px">价格看板暂无该站报价</td></tr>';
+ var cap=document.getElementById("priceBasisCap"); if(cap)cap.textContent="以下为价格看板抓取的报价（¥ 实付价，按模型最低实付分组展示）；对账/指纹/可用率等 RelayLens 实测维度暂无";
+ document.getElementById("basicInfo").innerHTML=
+  '<div class="kv"><span class="k">数据来源</span><span class="v">价格看板（未实测）</span></div>'+
+  '<div class="kv"><span class="k">充值比例</span><span class="v">'+(d.exchange_rate!=null?d.exchange_rate+" ¥/$":"未知")+'</span></div>'+
+  '<div class="kv"><span class="k">分组数</span><span class="v">'+groups+'</span></div>'+
+  '<div class="kv"><span class="k">模型数</span><span class="v">'+models+'</span></div>'+
+  '<div class="kv"><span class="k">实测状态</span><span class="v">未实测（仅价格看板收录）</span></div>';
+ var st=document.getElementById("summaryTxt");
+ if(st) st.innerHTML="<b>"+esc(d.name)+"</b> 尚未被 RelayLens 实测收录，以下为价格看板自动抓取的报价（¥ 实付到手价，按模型最低实付分组展示）。逐笔对账、模型指纹、可用率曲线等实测维度暂无数据。";
+ var tl=document.getElementById("timeline"); if(tl)tl.innerHTML='<div style="color:var(--faint);font-size:12.5px">未实测：暂无证据时间线</div>';
+ var ac=document.getElementById("auditCard"); if(ac)ac.style.display="none";
+ var pm=document.getElementById("promiseMatrix"); if(pm)pm.style.display="none";
+ var pb=document.getElementById("panelBody");
+ if(pb)pb.innerHTML='<div class="prow"><span class="k" style="grid-column:1/-1;color:var(--amber);font-weight:600">逐轮对账：未实测</span></div><div class="prow"><span class="v" style="grid-column:1/-1;color:var(--sub)">该站未被 RelayLens 实测，无逐轮应扣/实扣样本。</span></div>';
+ var pbt=document.getElementById("panelBatch"); if(pbt)pbt.textContent="未实测";
+ var rv=document.getElementById("riskV"); if(rv){rv.textContent="未实测";rv.style.color="var(--faint)";}
+ var ri=document.getElementById("riskItems"); if(ri)ri.innerHTML='<div class="risk-item"><span style="color:var(--faint)">状态</span><span class="s">仅价格看板收录</span></div>';
+ var ben=document.querySelector(".benefit"); if(ben)ben.innerHTML='<div class="bt" style="color:var(--faint)">未实测收录</div><p style="font-size:12px;color:var(--sub);margin-top:6px">该站尚未被 RelayLens 实测收录，暂不提供推荐位与实测评分。</p>';
+ var bc=document.getElementById("batchCount"); if(bc)bc.textContent="0 批";
+ var bill=document.getElementById("billCount"); if(bill)bill.textContent="—";
+ var sd=document.getElementById("sinceDate"); if(sd)sd.textContent="—";
+ if(typeof D!=="undefined"&&D){ D.availSeries=[]; D.ttftSeries=[]; D.priceSeries=[]; }
+ if(typeof drawChart==="function")drawChart();
+ var ft=document.getElementById("fallbackTip"); if(ft){ft.style.display="block"; var fn=document.getElementById("fbName"); if(fn)fn.textContent=d.name; var fd=document.getElementById("fbDemo"); if(fd)fd.textContent="价格看板收录（未实测）";}
 }
 </script>
 <script src="assets/auth.js"></script>
@@ -1000,5 +1098,6 @@ function copyCode(c){
 })();
 </script>
 <script src="assets/speedprobe.js"></script>
+<script src="assets/global-actions.js"></script>
 </body>
 </html>

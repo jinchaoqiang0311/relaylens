@@ -52,3 +52,21 @@ header .logo,header .brand{flex:0 0 auto!important;min-width:150px!important;gap
   font-size:17px!important;font-weight:700!important}
 header .logo .mark,header .brand-mark{width:30px!important;height:30px!important;flex:none!important;
   border-radius:7px!important;font-size:15px!important}
+/* 全站顶部快捷入口(2026-11-05):与构建期注入的 .rl-actions 配套。
+   flex:0 0 auto 保证 .nav-links 的 flex:1 + 横向滚动不会把这四个按钮挤出视口;
+   !important 压过各页 theme-relaypick 里对 header a/.btn 的零散覆盖,切页零位移。 */
+.rl-actions{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:8px!important;white-space:nowrap!important}
+.rl-actions .rl-act{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;min-height:32px!important;padding:6px 11px!important;border-radius:6px!important;
+  border:1px solid transparent!important;background:var(--brand-soft,#e3f2eb)!important;color:var(--brand-deep,#0e5746)!important;
+  font-family:inherit!important;font-size:12.5px!important;font-weight:500!important;line-height:1.2!important;
+  text-decoration:none!important;white-space:nowrap!important;cursor:pointer!important}
+.rl-actions .rl-act:hover{background:#d3e8dd!important}
+.rl-actions .rl-act-primary{background:var(--brand,#176b58)!important;color:#fff!important}
+.rl-actions .rl-act-primary:hover{background:var(--brand-deep,#0e5746)!important}
+.rl-actions .rl-act:focus-visible{outline:2px solid var(--brand,#176b58)!important;outline-offset:2px!important}
+@media(max-width:900px){
+  header > .wrap,header > .nav,header > .shell,header > .topbar-inner{gap:12px!important}
+  .rl-actions{gap:5px!important}
+  .rl-actions .rl-act{padding:6px 8px!important;font-size:12px!important}
+}
