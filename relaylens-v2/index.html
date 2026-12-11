@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0c0b">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('rl-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<title>RelayLens — AI 中转站计费诚实度审计 · 一个数字一份证据</title>
+<meta name="description" content="RelayLens 对 AI API 中转站做逐笔扣费对账、模型指纹与流式实测。榜单、比价、证据同源，每个数字可按批次号回溯到原始归档。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="RelayLens 首页">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="12.5" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="16" cy="16" r="6.2" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M16 1.5v5M16 25.5v5M1.5 16h5M25.5 16h5" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="16" cy="16" r="1.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">Relay<span>Lens</span></span>
+      <span class="brand-sub">AUDIT</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html" aria-current="page">榜单</a>
+      <a href="compare.html">比价台</a>
+      <a href="method.html">方法</a>
+    </nav>
+    <div class="top-right">
+      <span class="snap"><i></i><span id="snap-date">数据快照</span></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色背景">
+        <svg class="ico-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3.1" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8H3M13 8h1.8M2.9 2.9l1.3 1.3M11.8 11.8l1.3 1.3M13.1 2.9l-1.3 1.3M4.2 11.8l-1.3 1.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <svg class="ico-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.1 9.6A5.7 5.7 0 0 1 6.4 2.9a5.7 5.7 0 1 0 6.7 6.7Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <span class="theme-label" aria-hidden="true"></span>
+      </button>
+      <a class="btn btn-ghost btn-sm" href="method.html#batch">证据批次</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero wrap">
+    <div class="hero-copy reveal">
+      <div class="kicker">Relay Audit · 中转站计费审计</div>
+      <h1 class="display"><span class="ln">把每一分钱，</span><span class="ln">核到<span class="mark">账上</span>。</span></h1>
+      <div class="latin-serif">Every token, accounted for.</div>
+      <p class="lede">不测广告词，只看账单。对 AI API 中转站做逐笔扣费对账、模型指纹与流式实测——每个数字都能按批次号回查原始归档。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#ranking">查看诚实度榜单
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="method.html">测量方法</a>
+      </div>
+      <div class="hero-meta">
+        <span>2026-09-29 起持续测量</span>
+        <span>三道口径：价格 / 计费 / 模型</span>
+        <span>CC-BY-4.0</span>
+      </div>
+    </div>
+    <aside class="evidence reveal" id="evidence-card" aria-label="逐笔对账证据样本"></aside>
+  </section>
+
+  <div class="wrap">
+    <div class="stats" id="stats-band" aria-label="累计测量指标"></div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+
+  <section class="wrap section" id="ranking">
+    <div class="section-head reveal">
+      <div class="sec-titles">
+        <div class="eyebrow">Ranking / 榜单</div>
+        <h2>按场景排，不按广告排。</h2>
+      </div>
+      <div class="sec-side">综合、编程、办公、剧本、企业五套权重。覆盖率不足 <b>0.6</b> 的站点不出分，只标「监测中」。<br><span class="faint" style="font-family:var(--mono);font-size:10px">点击任意一行展开评分构成与证据链</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
+      <div class="tabs" id="scene-tabs" role="tablist" aria-label="场景切换">
+        <button data-scene="all" aria-selected="true">综合</button>
+        <button data-scene="code" aria-selected="false">编程</button>
+        <button data-scene="office" aria-selected="false">办公</button>
+        <button data-scene="drama" aria-selected="false">剧本创作</button>
+        <button data-scene="biz" aria-selected="false">企业</button>
+      </div>
+      <div class="table-foot" style="border:0;background:none;padding:0" id="ranking-count"></div>
+    </div>
+    <div class="mobile-hint">← 左右滑动查看完整列 →</div>
+    <div class="ledger reveal">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>站点</th>
+              <th>评分</th>
+              <th>计费对账</th>
+              <th>模型真实性</th>
+              <th>首字延迟</th>
+              <th>到手价</th>
+              <th>记录</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="ranking-body"></tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span>空值不编造：<b>不适用</b> / <b>未测</b> / <b>未声明</b> 分开标注</span>
+        <span>主口径 = 默认组 · 特价组仅并列展示</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="price-spread">
+    <div class="section-head reveal">
+      <div class="sec-titles">
+        <div class="eyebrow">Price Spread / 价差</div>
+        <h2>同一模型，不同账单。</h2>
+      </div>
+      <div class="sec-side">主口径取默认组；特价组并列展示、标注组名，<b>从不拿来当主价</b>。到手价 = 官方价 × 组倍率 × 充值比例。</div>
+    </div>
+    <div class="spread-wrap reveal">
+      <div class="spread-head">
+        <div class="model-chips" id="spread-chips"></div>
+        <div class="spread-legend">
+          <span id="spread-mult"></span>
+          <span><i></i>站方到手价</span>
+        </div>
+      </div>
+      <div class="spread-rows" id="spread-rows"></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="principles">
+    <div class="section-head reveal">
+      <div class="sec-titles">
+        <div class="eyebrow">Why Trust / 可信度</div>
+        <h2>数字为什么可信。</h2>
+      </div>
+      <div class="sec-side">不追求「看起来精确」，只保证每个数字都有来源、有口径、有边界。测不到的，就标未测。</div>
+    </div>
+    <div class="principles reveal">
+      <article class="principle">
+        <div class="n">01</div>
+        <h3>逐笔对账，偏差到分</h3>
+        <p>用真实消费日志核对每一笔应扣与实扣。匹配率、偏差、注入前缀全部留档，不靠估算。</p>
+        <div class="more"><a href="method.html#reconcile">对账口径 →</a></div>
+      </article>
+      <article class="principle">
+        <div class="n">02</div>
+        <h3>三因子，可当场验算</h3>
+        <p>到手价 = 官方价 × 组倍率 × 充值比例。三个因子在页面上摊开，任何人都能重算一遍。</p>
+        <div class="more"><a href="method.html#price">价格口径 →</a></div>
+      </article>
+      <article class="principle">
+        <div class="n">03</div>
+        <h3>空值不编造</h3>
+        <p>不适用、未测、未声明严格区分；空值沉底、不参与打分。覆盖率不足 0.6，宁可不出分。</p>
+        <div class="more"><a href="method.html#null">空值语义 →</a></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-word">Relay<em>Lens</em></div>
+        <div class="footer-tag">一个数字，一份证据。</div>
+      </div>
+      <div class="footer-col">
+        <h4>数据</h4>
+        <a href="index.html#ranking">诚实度榜单</a>
+        <a href="compare.html">比价台</a>
+        <a href="method.html#weights">评分权重</a>
+      </div>
+      <div class="footer-col">
+        <h4>方法</h4>
+        <a href="method.html#reconcile">逐笔对账</a>
+        <a href="method.html#price">价格口径</a>
+        <a href="method.html#batch">批次回溯</a>
+      </div>
+      <div class="footer-col">
+        <h4>关于</h4>
+        <a href="method.html#boundary">边界与承诺</a>
+        <a href="method.html#license">许可 CC-BY-4.0</a>
+        <a href="https://github.com/jinchaoqiang0311/relaylens" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> RelayLens · 测量结果反映测量时点与探测节点，不构成购买建议</span>
+      <span>BATCH RL-RC-20261104-036 · 前端预览 v2</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0c0b">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('rl-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<title>比价台 — RelayLens</title>
+<meta name="description" content="同一模型横向比较 AI 中转站的公示价、组倍率、充值比例与到手价，附逐笔对账结果。三因子可当场验算。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-page="compare">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="RelayLens 首页">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="12.5" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="16" cy="16" r="6.2" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M16 1.5v5M16 25.5v5M1.5 16h5M25.5 16h5" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="16" cy="16" r="1.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">Relay<span>Lens</span></span>
+      <span class="brand-sub">AUDIT</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">榜单</a>
+      <a href="compare.html" aria-current="page">比价台</a>
+      <a href="method.html">方法</a>
+    </nav>
+    <div class="top-right">
+      <span class="snap"><i></i><span id="snap-date">数据快照</span></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色背景">
+        <svg class="ico-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3.1" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8H3M13 8h1.8M2.9 2.9l1.3 1.3M11.8 11.8l1.3 1.3M13.1 2.9l-1.3 1.3M4.2 11.8l-1.3 1.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <svg class="ico-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.1 9.6A5.7 5.7 0 0 1 6.4 2.9a5.7 5.7 0 1 0 6.7 6.7Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <span class="theme-label" aria-hidden="true"></span>
+      </button>
+      <a class="btn btn-ghost btn-sm" href="method.html#batch">证据批次</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+  <div class="page-head">
+    <div class="crumb"><a href="index.html">首页</a><i></i><span>比价台</span></div>
+    <h1>把同一模型，<br>放到同一张账本上。</h1>
+    <p class="lede">公示价、组倍率、充值比例三列并排，到手价可当场重算。对账列告诉你：这家报的价，账单是不是也这么扣。</p>
+    <div class="formula" aria-label="到手价计算公式">
+      <div class="formula-part"><div class="k">官方锚价</div><div class="v">OpenRouter /M tokens</div></div>
+      <div class="formula-op">×</div>
+      <div class="formula-part"><div class="k">组倍率</div><div class="v">站方分组倍率</div></div>
+      <div class="formula-op">×</div>
+      <div class="formula-part"><div class="k">充值比例</div><div class="v">¥ / 1 美元额度</div></div>
+      <div class="formula-op">=</div>
+      <div class="formula-part"><div class="k">到手价</div><div class="v" style="color:var(--lime)">¥ / M tokens</div></div>
+    </div>
+    <div class="head-meta">
+      <span>主口径：<b>默认组优先，无默认组取中位组</b></span>
+      <span>特价组：<b>仅并列展示，不作主价</b></span>
+      <span>汇率：<b>1 USD = ¥7.1</b>（2026-10-02）</span>
+    </div>
+  </div>
+
+  <div class="compare-layout">
+    <aside class="model-list" id="model-list" aria-label="模型列表"></aside>
+    <section class="compare-main">
+      <div class="anchor-bar" id="anchor-bar"></div>
+      <div class="table-bar">
+        <div class="seg" id="cmp-sort" aria-label="排序方式">
+          <button data-sort="out" aria-pressed="true">按输出价</button>
+          <button data-sort="in" aria-pressed="false">按输入价</button>
+          <button data-sort="match" aria-pressed="false">按对账匹配</button>
+        </div>
+        <div class="note" id="compare-note"></div>
+      </div>
+      <div class="mobile-hint" style="padding:0 16px">← 左右滑动查看完整列 →</div>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>站点</th>
+              <th>分组</th>
+              <th>站方公示价 /M</th>
+              <th>组倍率</th>
+              <th>到手价 ¥/M</th>
+              <th>相对官方</th>
+              <th>缓存计费</th>
+              <th>对账匹配</th>
+              <th>渠道</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span>点击任意一行展开全部渠道与计费证据</span>
+        <span>空值语义：<b>未声明</b> = 站方没给比例 · <b>未对账</b> = 尚无逐笔日志</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-word">Relay<em>Lens</em></div>
+        <div class="footer-tag">一个数字，一份证据。</div>
+      </div>
+      <div class="footer-col">
+        <h4>数据</h4>
+        <a href="index.html#ranking">诚实度榜单</a>
+        <a href="compare.html">比价台</a>
+        <a href="method.html#weights">评分权重</a>
+      </div>
+      <div class="footer-col">
+        <h4>方法</h4>
+        <a href="method.html#reconcile">逐笔对账</a>
+        <a href="method.html#price">价格口径</a>
+        <a href="method.html#batch">批次回溯</a>
+      </div>
+      <div class="footer-col">
+        <h4>关于</h4>
+        <a href="method.html#boundary">边界与承诺</a>
+        <a href="method.html#license">许可 CC-BY-4.0</a>
+        <a href="https://github.com/jinchaoqiang0311/relaylens" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> RelayLens · 测量结果反映测量时点与探测节点，不构成购买建议</span>
+      <span>BATCH RL-RC-20261104-036 · 前端预览 v2</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

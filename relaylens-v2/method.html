@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0c0b">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('rl-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<title>方法 — RelayLens</title>
+<meta name="description" content="RelayLens 的测量方法：到手价三因子、逐笔扣费对账、场景权重、空值语义、批次回溯与已知边界。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-page="method">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="RelayLens 首页">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="12.5" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="16" cy="16" r="6.2" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M16 1.5v5M16 25.5v5M1.5 16h5M25.5 16h5" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="16" cy="16" r="1.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">Relay<span>Lens</span></span>
+      <span class="brand-sub">AUDIT</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">榜单</a>
+      <a href="compare.html">比价台</a>
+      <a href="method.html" aria-current="page">方法</a>
+    </nav>
+    <div class="top-right">
+      <span class="snap"><i></i><span id="snap-date">数据快照</span></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色背景">
+        <svg class="ico-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3.1" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8H3M13 8h1.8M2.9 2.9l1.3 1.3M11.8 11.8l1.3 1.3M13.1 2.9l-1.3 1.3M4.2 11.8l-1.3 1.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <svg class="ico-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.1 9.6A5.7 5.7 0 0 1 6.4 2.9a5.7 5.7 0 1 0 6.7 6.7Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <span class="theme-label" aria-hidden="true"></span>
+      </button>
+      <a class="btn btn-ghost btn-sm" href="#batch">证据批次</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+  <div class="page-head">
+    <div class="crumb"><a href="index.html">首页</a><i></i><span>方法</span></div>
+    <h1>测量，是可以被检查的。</h1>
+    <p class="lede">这份文档解释每个数字怎么来的、什么时候会留空、以及我们明确测不到什么。口径先于结论，证据先于排名。</p>
+    <div class="head-meta" id="method-meta"></div>
+  </div>
+
+  <article class="article">
+    <section id="price">
+      <div class="sec-n">01 / PRICE</div>
+      <h2>到手价：三因子相乘，当场可验算</h2>
+      <p>到手价不是用银行汇率猜出来的，而是把站方自己的两种写法相乘：<b>官方价格 × 组倍率 × 充值比例</b>。三个因子在比价台逐列摊开，任何人都能重算一遍。</p>
+      <div class="big-formula">
+        <span class="factor">官方锚价<small>OpenRouter /M</small></span>
+        <span class="op">×</span>
+        <span class="factor">组倍率<small>站方分组声明</small></span>
+        <span class="op">×</span>
+        <span class="factor">充值比例<small>¥ / 1 美元额度</small></span>
+        <span class="op">=</span>
+        <span class="factor" style="border-color:rgba(217,245,111,.4);color:var(--lime)">到手价<small>¥ / M tokens</small></span>
+      </div>
+      <ul>
+        <li><b>主口径永远取默认组。</b>没有默认组时取中位倍率组；最低倍率组通常是 VIP 或号池价，只在渠道明细里并列展示，并标注组名。</li>
+        <li><b>充值比例必须由站方声明。</b>「¥1 = 1 美元额度」这类信息无法探测，只能人工核实；未声明就不给人民币价，不用汇率替代。</li>
+        <li><b>分层表达式模型</b>的真实价取 billing_expr 第一个 tier 的体系数，而不是用模型倍率乘锚价；表达式解析失败宁缺毋错，直接跳过。</li>
+        <li>站方价格页直接公示人民币单价的，以页面价为准，不再乘充值比例。OpenRouter 官方直连按美元现金支付，参考汇率只适用于它。</li>
+      </ul>
+    </section>
+
+    <section id="reconcile">
+      <div class="sec-n">02 / RECONCILE</div>
+      <h2>计费：价格页可以漂亮，账单不会陪它演</h2>
+      <p>我们用真实账户的逐笔消费日志，核对「按站方公示倍率应扣」与「实际扣费」，同时记录缓存读写、常驻前缀注入等细节。匹配率与偏差按批次归档；对账只出验证角标，<b>不修改站方公示价</b>。</p>
+      <blockquote>
+        “2026-11-01 全量逐笔对账：3,617 笔真实账单，整体匹配率 99.78%，总偏差 0.0001%。少数 2–8% 的差异来自最低扣费粒度的整数舍入，金额可忽略。”
+        <small>aixoras · 全量对账批次 RL-RC-20261101 · 原文见站点档案</small>
+      </blockquote>
+      <p id="method-stats"></p>
+    </section>
+
+    <section id="weights">
+      <div class="sec-n">03 / SCORE</div>
+      <h2>评分：只回答「按你的场景，值不值得信」</h2>
+      <p>不同场景对计费、真实性、稳定性、性能的侧重不同，所以有五套权重。权重唯一事实源是 <b>shared/weights.json</b>，带版本号与 changelog；改权重必须经过沙盘模拟、拍板、升版本三步。</p>
+      <div class="table-scroll" style="border:1px solid var(--line);margin:24px 0">
+        <table class="weight-table">
+          <thead>
+            <tr>
+              <th>场景</th>
+              <th>计费诚实度 BH</th>
+              <th>模型真实性 MA</th>
+              <th>稳定性 ST</th>
+              <th>性能 PF</th>
+              <th>流式真实性 SR</th>
+              <th>有效价格 EP</th>
+              <th>合计</th>
+            </tr>
+          </thead>
+          <tbody id="weights-body"></tbody>
+        </table>
+      </div>
+      <ul>
+        <li><b>未测指标重归一化，而不是记零分。</b>某个指标还没测到，就把它从分母里拿掉，剩下的权重重新分配。</li>
+        <li><b>覆盖率低于 0.6 不出分。</b>数据不足时宁可标「监测中」，也不给一个看起来精确的数字。</li>
+        <li>被动监测站（没有实扣对账的站）只称「监测中」，不给综合分数，避免把「没测」误读成「不好」。</li>
+      </ul>
+    </section>
+
+    <section id="null">
+      <div class="sec-n">04 / NULL</div>
+      <h2>空值：三种「没有」，意思完全不同</h2>
+      <div class="semantics">
+        <div class="sem">
+          <span class="tag gray">不适用 · N/A</span>
+          <p>这个指标对这类站点没有意义。例如官方直连站点不存在「充值比例」。</p>
+        </div>
+        <div class="sem">
+          <span class="tag amber">未测 · UNMEASURED</span>
+          <p>还没测到，或者样本不足。不猜、不补、不拿同类站代替。</p>
+        </div>
+        <div class="sem">
+          <span class="tag copper">未声明 · UNDECLARED</span>
+          <p>需要站方提供的信息，但站方没给。例如充值比例、发票与退款条款。</p>
+        </div>
+      </div>
+      <p>空值在表格里排序沉底、不参与打分。任何把空值当零分、或把「未声明」写成「无」的做法，都会让比较失真。</p>
+    </section>
+
+    <section id="batch">
+      <div class="sec-n">05 / BATCH</div>
+      <h2>批次：每个数字都有出生证明</h2>
+      <p>批次号格式为 <b>RL-RC-YYYYMMDD-NNN</b>：日期加当日序号。原始响应、请求参数与扣费记录写入归档，并做哈希链校验。页面上的数字、图表和排名都指回批次。</p>
+      <div class="big-formula">
+        <span class="factor">RL<span class="op">–</span>RC<small>Relay Check</small></span>
+        <span class="op">–</span>
+        <span class="factor">20261104<small>测量日期</small></span>
+        <span class="op">–</span>
+        <span class="factor">036<small>当日序号</small></span>
+      </div>
+      <p>示例：批次 <b>RL-RC-20261104-036</b> 对 uuapi 的 1,783 笔请求做了逐笔核对，其中 1,776 笔匹配。这个数字来自归档，不是事后补记。</p>
+    </section>
+
+    <section id="boundary">
+      <div class="sec-n">06 / BOUNDARY</div>
+      <h2>边界：我们明确测不到什么</h2>
+      <ul class="boundary-list">
+        <li>所有测量反映<b>测量时点、我们的探测节点与所用分组</b>，不代表站点全部线路。</li>
+        <li>「疑似掉包」是复核信号，不是终局定论；没有官方基线时，措辞不会升级。</li>
+        <li>掉包的终局判定需要官方基线（例如 OpenRouter 官方 key）作为参照。</li>
+        <li>缓存命中率只来自消费日志对账；没有日志的站点，这一列保持未测。</li>
+        <li>商务条款无法探测，只能站方声明或人工核实，来源与日期一并标注。</li>
+        <li>价格、倍率与优惠随时可能变化；下单前请以站方页面为准，本站不构成购买建议。</li>
+      </ul>
+    </section>
+
+    <section id="license">
+      <div class="sec-n">07 / LICENSE</div>
+      <h2>数据与许可</h2>
+      <p>聚合数据以 <b>CC-BY-4.0</b> 许可发布，转载或二次分析请保留来源与批次号。评分权重、价格口径与空值语义都随版本号公开。</p>
+      <div class="head-meta" id="method-meta-2" style="margin-top:18px"></div>
+      <div class="detail-actions" style="margin-top:26px">
+        <a href="index.html#ranking">回到榜单 →</a>
+        <a href="compare.html">打开比价台 →</a>
+        <a href="https://github.com/jinchaoqiang0311/relaylens" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-word">Relay<em>Lens</em></div>
+        <div class="footer-tag">一个数字，一份证据。</div>
+      </div>
+      <div class="footer-col">
+        <h4>数据</h4>
+        <a href="index.html#ranking">诚实度榜单</a>
+        <a href="compare.html">比价台</a>
+        <a href="method.html#weights">评分权重</a>
+      </div>
+      <div class="footer-col">
+        <h4>方法</h4>
+        <a href="method.html#reconcile">逐笔对账</a>
+        <a href="method.html#price">价格口径</a>
+        <a href="method.html#batch">批次回溯</a>
+      </div>
+      <div class="footer-col">
+        <h4>关于</h4>
+        <a href="method.html#boundary">边界与承诺</a>
+        <a href="method.html#license">许可 CC-BY-4.0</a>
+        <a href="https://github.com/jinchaoqiang0311/relaylens" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> RelayLens · 测量结果反映测量时点与探测节点，不构成购买建议</span>
+      <span>BATCH RL-RC-20261104-036 · 前端预览 v2</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
